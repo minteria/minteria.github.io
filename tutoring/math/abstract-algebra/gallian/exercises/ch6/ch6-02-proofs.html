@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 2: Find Aut(Z)</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.ln{margin:.7rem 0 .1rem}
+.rs{margin:0 0 .6rem 1rem;color:#444;font-size:.97rem}
+.rs b{font-family:system-ui,sans-serif;font-size:.85rem;color:#555}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 2</span></nav>
+
+<h1>Chapter 6, Problem 2</h1>
+<p class="lead">Find Aut(Z), the set of all automorphisms of the integers under addition. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to find every automorphism of Z, which means every isomorphism from the integers under addition to themselves, and show that there are no others.</li>
+<li>Since every integer is built from copies of 1 (or −1), an automorphism α is completely decided by where it maps 1. If α maps 1 to m, then α must map every integer k to mk.</li>
+<li>For α to be onto, some integer k has to get mapped to 1, so mk = 1. Two integers multiply to 1 only when both are 1 or both are −1, so m is 1 or −1.</li>
+<li>That leaves two candidates: ε, which maps k to k ("do nothing"), and β, which maps k to −k ("flip the sign").</li>
+<li>Both pass the four checks, which are mapping, one-to-one, onto and operation-preserving, so both are automorphisms. Therefore Aut(Z) = {ε, β}.</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Let α ∈ Aut(Z) with α(1) = m. Then α(k) = km for all k ∈ Z. Since α is onto, km = 1 for some k, so m = ±1. Thus α(k) = k or α(k) = −k, and both are automorphisms. So Aut(Z) = {ε, β}, where ε(k) = k and β(k) = −k. ∎</p></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><strong>Every automorphism is ε or β.</strong> Let α be an automorphism of Z, and let m = α(1).</p>
+<ul><li>α(k) = α(k · 1) [k = k · 1, meaning 1 added to itself k times]</li>
+<li>α(k · 1) = k · α(1) [Theorem 6.2, property 2, written in additive notation]</li>
+<li>k · α(1) = km [α(1) = m]</li></ul>
+<p>Since α is onto, some integer k has α(k) = 1.</p>
+<ul><li>km = 1 [α(k) = km]</li>
+<li>m = 1 or m = −1 [two integers multiply to 1 only when both are 1 or both are −1]</li></ul>
+<p>So α(k) = k for all k, or α(k) = −k for all k. That is, α = ε or α = β.</p>
+<p><strong>ε is an automorphism.</strong> ε(k) = k is clearly a one-to-one, onto mapping from Z to Z, and ε(a + b) = a + b = ε(a) + ε(b).</p>
+<p><strong>β is an automorphism.</strong> β(k) = −k is a mapping from Z to Z.</p>
+<ul><li>One-to-one: if β(a) = β(b), then −a = −b, so a = b.</li>
+<li>Onto: for any y in Z, β(−y) = −(−y) = y.</li>
+<li>Operation-preserving: β(a + b) = −(a + b) = (−a) + (−b) = β(a) + β(b).</li></ul>
+<p>Therefore Aut(Z) = {ε, β}. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to do</summary><div class="cb">
+<ul><li><strong>Z</strong> is the integers {…, −2, −1, 0, 1, 2, …}, combined with ordinary addition.</li>
+<li>An <strong>automorphism</strong> of a group is an isomorphism from the group to itself. It's a function that starts and lands in the same group, is one-to-one, is onto, and is operation-preserving. You can picture it as a reshuffle of the group's elements that keeps its structure.</li>
+<li><strong>Aut(Z)</strong> means "the set of all automorphisms of Z."</li></ul>
+<p><strong>What we have to do.</strong> "Find Aut(Z)" means two jobs:</p>
+<ol><li>Find every automorphism of Z, and show there are no others.</li>
+<li>Check that each one we found really is an automorphism.</li></ol></div></details><details class="sub2"><summary>Words that mean the same thing</summary><div class="cb">
+<p>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output. Books switch between the three words all the time.</p>
+<p>If α(1) = 3, all of these say the same thing:</p>
+<ul><li>α <strong>sends</strong> 1 to 3.</li><li>α <strong>maps</strong> 1 to 3.</li><li>1 <strong>gets mapped to</strong> 3.</li><li>The <strong>image</strong> of 1 is 3.</li><li>1 <strong>lands on</strong> 3 (our picture word).</li></ul></div></details><details class="sub2"><summary>A quick refresher: linear maps from R to R</summary><div class="cb">
+<p>A linear map T from R to R is a function with two properties:</p>
+<ul><li>T(x + y) = T(x) + T(y): adding first and then mapping gives the same answer as mapping first and then adding.</li>
+<li>T(cx) = c · T(x): scaling first and then mapping gives the same answer as mapping first and then scaling.</li></ul>
+<p><strong>Example 1.</strong> T(x) = 5x.</p>
+<ul><li>T(1) = 5</li><li>T(2) = 10</li><li>T(−3) = −15</li></ul>
+<p>Every output is just "5 times the input," and 5 is exactly where 1 gets mapped.</p>
+<p><strong>Example 2.</strong> Suppose all we know is that T is linear and T maps 1 to −2. Where does 4 get mapped?</p><div class="math">T(4) = T(4 · 1)</div><p class="rs"><b>Reason:</b> 4 = 4 · 1.</p><div class="math">T(4 · 1) = 4 · T(1)</div><p class="rs"><b>Reason:</b> the second property, T(cx) = c · T(x), with c = 4 and x = 1.</p><div class="math">4 · T(1) = 4 · (−2)</div><p class="rs"><b>Reason:</b> T(1) = −2.</p><div class="math">4 · (−2) = −8</div><p class="rs"><b>Reason:</b> multiply.</p>
+<p>So knowing only the image of 1 told us the image of 4. The same works for any number, so the whole map is T(x) = −2x.</p>
+<p><strong>The lesson:</strong> for a linear map from R to R, where 1 gets mapped decides everything. We're about to see the same thing happen for automorphisms of Z.</p></div></details><details class="sub2"><summary>The plan: why we follow 1, and how to pick the element to follow</summary><div class="cb">
+<p><strong>The problem.</strong> We want to find every automorphism α of Z. But α could be any rule at all, and we can't check infinitely many rules one by one. So we need a shortcut.</p>
+<p><strong>The shortcut.</strong> Find one element whose image decides the whole function. Once we know where that one element gets mapped, the rest is forced, just like the linear map T where knowing T(1) gave us T(4). Then, instead of searching through every possible rule, we only ask: where can that one element go?</p>
+<p><strong>Which element do we follow?</strong> We want an element that can build every other element of the group using only the group's operation and its "undo" (the inverse). Such an element is called a <strong>generator</strong>, and a group built from one generator is called <strong>cyclic</strong>. Gallian writes G = ⟨a⟩, read as "G is generated by a."</p>
+<p>In Z the generator is 1, because every integer can be built from 1 using + and its undo:</p>
+<ul><li>3 = 1 + 1 + 1</li><li>0 = 1 + (−1)</li><li>−2 = (−1) + (−1)</li></ul>
+<p>Why this works: α is operation-preserving, so if 3 = 1 + 1 + 1, then α(3) = α(1) + α(1) + α(1). Wherever 1 gets mapped, everything built from 1 gets mapped to the same build of α(1).</p>
+<p><strong>The element changes from group to group.</strong> It is not always 1:</p>
+<ul><li><strong>Z under addition:</strong> 1 works. So does −1, since you can build everything from −1 too.</li>
+<li><strong>U(10) = {1, 3, 7, 9} under multiplication mod 10:</strong> 1 doesn't work, because multiplying 1 by itself only gives 1. But 3 does: 3, 3 · 3 = 9, 9 · 3 = 27 = 7 (mod 10), and 7 · 3 = 21 = 1 (mod 10). Those are all four elements.</li>
+<li><strong>The identity never works.</strong> Combining the identity (0 in Z) with itself only gives the identity, so it builds nothing new. We also already know where it goes, because an automorphism always maps the identity to the identity.</li>
+<li><strong>Some groups have no single generator.</strong> Those need two or more elements to follow, and the same idea still applies.</li></ul>
+<p><strong>How to choose in a new problem:</strong> look for an element you can combine with itself (and undo) to reach every element. If one exists, follow that one.</p></div></details><details class="sub2"><summary>Step 1: A trial run. Where does everything go if α maps 1 to 3?</summary><div class="cb">
+<p>Here's the plan in action. We don't know where α maps 1 yet. So let's pretend, just to see what happens, that α maps 1 to 3, and follow where everything else is forced to go. This trial is not a guess at the answer. It's a test run to see what one choice forces, and whether that choice can work.</p><div class="math">α(1) = 3</div><p class="rs"><b>Reason:</b> this is our trial choice.</p>
+<p><strong>Where must 2 go?</strong> Write 2 as 1 + 1.</p><div class="math">α(2) = α(1 + 1)</div><p class="rs"><b>Reason:</b> 2 = 1 + 1.</p><div class="math">α(1 + 1) = α(1) + α(1)</div><p class="rs"><b>Reason:</b> α is operation-preserving.</p><div class="read"><span>Read it as:</span> "adding 1 and 1 and then applying α gives the same answer as applying α to each 1 and then adding."</div><div class="math">α(1) + α(1) = 3 + 3</div><p class="rs"><b>Reason:</b> α(1) = 3.</p><div class="math">3 + 3 = 6</div><p class="rs"><b>Reason:</b> add.</p>
+<p>So α(2) = 6.</p>
+<p><strong>Where must −1 go? First we need 0.</strong> The only tool we have is that α is operation-preserving, which talks about sums. So we need a sum that involves −1, and the simplest one is:</p><div class="math">1 + (−1) = 0</div>
+<p>To use that, we need to know where 0 gets mapped. Let's work it out. 0 is the identity of Z, the "do nothing" number, and it has a special property:</p><div class="math">0 + 0 = 0</div><p class="rs"><b>Reason:</b> adding 0 does nothing.</p><p>Apply α to both sides:</p><div class="math">α(0 + 0) = α(0)</div><p class="rs"><b>Reason:</b> same input, so same output.</p><div class="math">α(0) + α(0) = α(0)</div><p class="rs"><b>Reason:</b> α is operation-preserving.</p><div class="math">α(0) = 0</div><p class="rs"><b>Reason:</b> subtract α(0) from both sides.</p>
+<p>So α maps 0 to 0. Gallian states this in general as Theorem 6.2, property 1: an isomorphism always maps the identity to the identity. We just saw why for Z. Now we can find α(−1):</p><div class="math">α(1) + α(−1) = α(0)</div><p class="rs"><b>Reason:</b> α is operation-preserving, and 1 + (−1) = 0.</p><div class="math">3 + α(−1) = 0</div><p class="rs"><b>Reason:</b> α(1) = 3, and α(0) = 0 from just above.</p><div class="math">α(−1) = −3</div><p class="rs"><b>Reason:</b> subtract 3 from both sides.</p>
+<p><strong>Where must −2 go?</strong> It's built from −1 the same way 2 is built from 1.</p><div class="math">α(−2) = α((−1) + (−1))</div><p class="rs"><b>Reason:</b> −2 = (−1) + (−1), so we can rewrite the input.</p><div class="math">α((−1) + (−1)) = α(−1) + α(−1)</div><p class="rs"><b>Reason:</b> α is operation-preserving.</p><div class="read"><span>Read it as:</span> "adding −1 and −1 in Z and then mapping gives the same answer as mapping each −1 and then adding."</div><div class="math">α(−1) + α(−1) = (−3) + (−3)</div><p class="rs"><b>Reason:</b> we found α(−1) = −3 above.</p><div class="math">(−3) + (−3) = −6</div><p class="rs"><b>Reason:</b> add.</p>
+<p>Here's what the trial has forced so far:</p>
+<ul><li>1 gets mapped to 3</li><li>2 gets mapped to 6</li><li>0 gets mapped to 0</li><li>−1 gets mapped to −3</li><li>−2 gets mapped to −6</li></ul>
+<p>Every image is 3 times the input. That's no accident. Every integer k is built from copies of 1 (or copies of −1 if k is negative), and each copy of 1 gets mapped to 3. So:</p><div class="math">α(k) = 3k</div><div class="read"><span>Read it as:</span> "under the trial, α sends each integer k to 3 times k."</div>
+<p><strong>The official version.</strong> Gallian states this as Theorem 6.2, property 2: for every integer n, α(aⁿ) = (α(a))ⁿ. That's written in multiplication notation, where aⁿ means "a combined with itself n times." In Z the operation is +, so "1 combined with itself n times" is 1 + 1 + … + 1 = n · 1. In Z, property 2 reads:</p><div class="math">α(n · 1) = n · α(1)</div><div class="read"><span>Read it as:</span> "the image of n is n times the image of 1."</div>
+<p><strong>Why this matters.</strong> The whole automorphism is decided by one number, α(1), just like the linear map T(x) = x · T(1). So our search shrinks from "every possible rule" to one question: which numbers can α(1) be?</p></div></details><details class="sub2"><summary>Step 2: Is the trial map really an automorphism?</summary><div class="cb">
+<p><strong>Where we are.</strong> In Step 1 we pretended that α maps 1 to 3, and we found that this choice forces the whole map:</p><div class="math">α(k) = 3k</div><div class="read"><span>Read it as:</span> "if α maps 1 to 3, then α must send every integer k to 3 times k."</div>
+<p><strong>What Step 1 did not check.</strong> To get α(k) = 3k, we used only one of the four requirements, which is operation-preserving. But an automorphism of Z has to pass all four checks, which are:</p>
+<ol><li>It's a mapping (function) from Z to Z.</li><li>It's one-to-one (injective).</li><li>It's onto (surjective).</li><li>It's operation-preserving.</li></ol>
+<p><strong>The question for Step 2.</strong> Does the map α(k) = 3k pass all four checks? If it does, then "multiply by 3" is an automorphism of Z. If it fails even one check, then it isn't, and that tells us no automorphism can map 1 to 3.</p>
+<p><strong>Check 1, mapping from Z to Z.</strong> Every integer k gives exactly one output, 3k, and 3k is an integer. For example, 4 gets mapped to 12, and 12 is in Z. So this check passes.</p>
+<p><strong>Check 2, one-to-one.</strong></p><div class="formal"><div class="ft">Official definition</div><p>If α(a) = α(b), then a = b.</p></div><div class="read"><span>Read it as:</span> "no two different integers get mapped to the same integer."</div><p>For example, which integers get mapped to 12?</p><div class="math">3k = 12</div><p class="rs"><b>Reason:</b> we want α(k) = 12, and α(k) means 3k.</p><div class="math">k = 4</div><p class="rs"><b>Reason:</b> divide both sides by 3.</p>
+<p>Only 4 gets mapped to 12. The same thing happens for every output, because dividing by 3 gives one answer. So this check passes.</p>
+<p><strong>Check 4, operation-preserving.</strong></p><div class="formal"><div class="ft">Official definition</div><p>α(a + b) = α(a) + α(b) for all integers a and b.</p></div><div class="read"><span>Read it as:</span> "adding first and then mapping gives the same answer as mapping first and then adding."</div><p>Try a = 2 and b = 5. Add first, then map:</p><div class="math">α(2 + 5) = α(7)</div><p class="rs"><b>Reason:</b> 2 + 5 = 7.</p><div class="math">α(7) = 21</div><p class="rs"><b>Reason:</b> α(k) means 3k.</p><p>Now map first, then add:</p><div class="math">α(2) + α(5) = 6 + 15</div><p class="rs"><b>Reason:</b> α(2) = 6 and α(5) = 15.</p><div class="math">6 + 15 = 21</div><p class="rs"><b>Reason:</b> add.</p>
+<p>Both ways give 21. In general, 3(a + b) = 3a + 3b, so this check passes. (That's no surprise, since Step 1 built the map out of this very rule.)</p>
+<p><strong>Check 3, onto.</strong> I saved this one for last because it's where things break.</p><div class="formal"><div class="ft">Official definition</div><p>For every integer y, there is some integer k with α(k) = y.</p></div><div class="read"><span>Read it as:</span> "every integer is the image of some integer" (every integer gets landed on).</div>
+<p>So let's list the images and see if every integer shows up:</p>
+<ul><li>… −2 gets mapped to −6</li><li>−1 gets mapped to −3</li><li>0 gets mapped to 0</li><li>1 gets mapped to 3</li><li>2 gets mapped to 6 …</li></ul>
+<p>The images are only the multiples of 3: {…, −6, −3, 0, 3, 6, …}. The images jump in steps of 3, so the integers in between, like 1, 2, 4 and 5, are never reached.</p>
+<p>To see it with algebra, ask which integer gets mapped to 1:</p><div class="math">α(k) = 1</div><p class="rs"><b>Reason:</b> we're looking for some k whose image is 1.</p><div class="math">3k = 1</div><p class="rs"><b>Reason:</b> α(k) means 3k.</p><div class="math">k = 1/3</div><p class="rs"><b>Reason:</b> divide both sides by 3.</p>
+<p>But 1/3 isn't an integer, so it isn't in the domain Z (the starting side). No integer gets mapped to 1. So this check fails.</p>
+<p><strong>What Step 2 tells us.</strong> The map α(k) = 3k passes three checks (mapping, one-to-one, operation-preserving) but fails onto. An automorphism must pass all four, so "multiply by 3" is not an automorphism of Z. And since mapping 1 to 3 forces exactly this map, no automorphism of Z can map 1 to 3.</p>
+<p><strong>What we learned from the failure.</strong> The problem was the step size. Mapping 1 to 3 made the images jump by 3, so integers got skipped. That suggests asking: which images of 1 make the images jump by a step small enough to hit every integer? That's Step 3.</p></div></details><details class="sub2"><summary>Step 3: Which choices for α(1) can work?</summary><div class="cb">
+<p><strong>Where we are.</strong> Step 2 showed that mapping 1 to 3 can't work, because the map it forces, α(k) = 3k, fails the onto check. The images jump in steps of 3, so integers like 1 and 2 are never reached (never landed on).</p>
+<p><strong>The question for Step 3.</strong> 3 failed, but what about other numbers? Which integers can α(1) be, so that the map it forces still has a chance of being an automorphism?</p>
+<p><strong>Give the unknown a name.</strong> We don't know α(1) yet, so call it m.</p><div class="math">α(1) = m</div><div class="read"><span>Read it as:</span> "α maps 1 to some integer m, which we haven't figured out yet."</div>
+<p>By the same building argument as Step 1 (every integer k is built from copies of 1, and each copy gets mapped to m), the whole map is forced:</p><div class="math">α(k) = mk</div><div class="read"><span>Read it as:</span> "α sends each integer k to m times k."</div>
+<p><strong>Which check should we test?</strong> In Step 2, onto was the check that broke. So we test onto again: for α to be onto, every integer has to be an image, including 1. If 1 is never reached, the map fails right away.</p>
+<p><strong>Try a few values of m first.</strong> Let's list the images for each choice:</p>
+<ul><li><strong>m = 0:</strong> every integer gets mapped to 0. The only image is 0, so 1 is never reached. Fails onto (and one-to-one too, since 2 and 5 both get mapped to 0).</li>
+<li><strong>m = 2:</strong> the images are {…, −4, −2, 0, 2, 4, …}, the even integers. The images jump in steps of 2, so 1 is never reached. Fails onto.</li>
+<li><strong>m = −3:</strong> the images are {…, 6, 3, 0, −3, −6, …}, the multiples of 3 again. Steps of 3, so 1 is never reached. Fails onto.</li>
+<li><strong>m = 1:</strong> the images are {…, −2, −1, 0, 1, 2, …}. Steps of 1, so nothing is skipped. 1 gets mapped to 1.</li>
+<li><strong>m = −1:</strong> the images are {…, 2, 1, 0, −1, −2, …}. Steps of 1 again, just in the other direction. −1 gets mapped to 1.</li></ul>
+<p>The pattern: the step size between images is the size of m. Only a step size of 1 hits every integer.</p>
+<p><strong>Now the algebra, for every m at once.</strong> We need some integer k that gets mapped to 1:</p><div class="math">α(k) = 1</div><p class="rs"><b>Reason:</b> for onto, 1 has to be the image of something.</p><div class="math">mk = 1</div><p class="rs"><b>Reason:</b> α(k) means mk.</p>
+<p>So we need two integers, m and k, whose product is 1. Which pairs of integers multiply to 1?</p>
+<ul><li>If k = 0, then mk = 0, not 1.</li>
+<li>If m is 2 or more in size (like 2, −2, 3, −3, …) and k isn't 0, then mk is at least 2 in size, not 1.</li>
+<li>The only pairs left are m = 1 with k = 1, and m = −1 with k = −1.</li></ul>
+<p>So m must be 1 or −1.</p>
+<p><strong>What Step 3 tells us.</strong> Every choice for α(1) other than 1 and −1 fails onto. That leaves exactly two candidates.</p>
+<p><strong>Why we're about to use new letters.</strong> Up to now, α has stood for "some automorphism of Z that we don't know yet." It was a placeholder, like the unknown x in an equation. Now we have two specific maps in hand, and we'll need to talk about both at once, so each gets its own name. Using α for both would be like calling two different solutions "x."</p>
+<p><strong>Candidate 1: α(1) = 1.</strong> This forces α(k) = k. Every integer gets mapped to itself. We give this map its own name, ε (the Greek letter epsilon, pronounced "EP-sih-lon"):</p><div class="math">ε(k) = k</div><div class="read"><span>Read it as:</span> "ε sends each integer k to k itself."</div>
+<p>Gallian uses ε for the identity map, the map that changes nothing. In plain words, it's "do nothing." For example, ε(4) = 4 and ε(−7) = −7.</p>
+<p><strong>Candidate 2: α(1) = −1.</strong> This forces α(k) = −k. Every integer gets mapped to its negative, which is its inverse in Z. We give this map its own name, β (the Greek letter beta, pronounced "BAY-tuh"):</p><div class="math">β(k) = −k</div><div class="read"><span>Read it as:</span> "β sends each integer k to negative k."</div>
+<p>In plain words, it's "flip the sign." For example, β(4) = −4 and β(−7) = 7.</p>
+<p>From here on, ε always means "do nothing" and β always means "flip the sign." When the page needs to talk about an unknown automorphism again, it goes back to α.</p>
+<p><strong>Why ε and β are only candidates.</strong> Step 3 tested one check, onto, and only at the integer 1. That rules out every other map, but it doesn't prove that ε (do nothing) and β (flip the sign) pass all four checks. Remember the two jobs, which are: (1) find every automorphism and show there are no others, and (2) check that each one we found really is an automorphism. Step 3 finishes job 1. Step 4 does job 2: it runs ε and β through the four checks, which are mapping, one-to-one, onto and operation-preserving.</p></div></details><details class="sub2"><summary>Step 4: Do ε (do nothing) and β (flip the sign) really pass all four checks?</summary><div class="cb">
+<p><strong>Where we are.</strong> Step 3 showed that the only possible automorphisms of Z are ε (do nothing), with ε(k) = k, and β (flip the sign), with β(k) = −k. Every other map failed onto.</p>
+<p><strong>The question for Step 4.</strong> Being the only candidates isn't enough. Each one still has to pass the four checks, which are: mapping from Z to Z, one-to-one, onto, and operation-preserving. If either one fails a check, it's not an automorphism.</p>
+<h3>Part A: β (flip the sign), β(k) = −k</h3>
+<p><strong>Check 1, mapping from Z to Z.</strong> Every integer k gives exactly one output, −k, and −k is an integer. For example, 4 gets mapped to −4, and −4 is in Z. So β (flip the sign) passes check 1.</p>
+<p><strong>Check 2, one-to-one.</strong></p><div class="formal"><div class="ft">Official definition</div><p>If β(a) = β(b), then a = b.</p></div><div class="read"><span>Read it as:</span> "no two different integers get mapped to the same integer."</div><p>Example first. Which integers get mapped to −4?</p><div class="math">β(k) = −4</div><p class="rs"><b>Reason:</b> we're looking for every k whose image is −4.</p><div class="math">−k = −4</div><p class="rs"><b>Reason:</b> β(k) means −k.</p><div class="math">k = 4</div><p class="rs"><b>Reason:</b> multiply both sides by −1.</p><p>Only 4 gets mapped to −4. Now the general case. Suppose two integers a and b get mapped to the same place:</p><div class="math">β(a) = β(b)</div><p class="rs"><b>Reason:</b> this is what we're supposing.</p><div class="math">−a = −b</div><p class="rs"><b>Reason:</b> β(a) means −a, and β(b) means −b.</p><div class="math">a = b</div><p class="rs"><b>Reason:</b> multiply both sides by −1.</p><div class="read"><span>Read it as:</span> "a and b were the same integer all along."</div>
+<p>So β (flip the sign) passes check 2.</p>
+<p><strong>Check 3, onto.</strong></p><div class="formal"><div class="ft">Official definition</div><p>For every integer y, there is some integer k with β(k) = y.</p></div><div class="read"><span>Read it as:</span> "every integer is the image of some integer" (every integer gets landed on).</div><p>Example first. Which integer gets mapped to 4?</p><div class="math">β(k) = 4</div><p class="rs"><b>Reason:</b> we're looking for some k whose image is 4.</p><div class="math">−k = 4</div><p class="rs"><b>Reason:</b> β(k) means −k.</p><div class="math">k = −4</div><p class="rs"><b>Reason:</b> multiply both sides by −1.</p><p>−4 is an integer, so 4 is reached. Now any integer y. The example suggests trying −y as the input:</p><div class="math">β(−y) = −(−y)</div><p class="rs"><b>Reason:</b> β(k) means −k, with k = −y.</p><div class="math">−(−y) = y</div><p class="rs"><b>Reason:</b> flipping the sign twice brings you back where you started.</p>
+<p>So every integer y is the image of −y. β (flip the sign) passes check 3.</p>
+<p><strong>Check 4, operation-preserving.</strong></p><div class="formal"><div class="ft">Official definition</div><p>β(a + b) = β(a) + β(b) for all integers a and b.</p></div><div class="read"><span>Read it as:</span> "adding first and then mapping gives the same answer as mapping first and then adding."</div><p>Example first, with a = 2 and b = 5. Add first, then map:</p><div class="math">β(2 + 5) = β(7)</div><p class="rs"><b>Reason:</b> 2 + 5 = 7.</p><div class="math">β(7) = −7</div><p class="rs"><b>Reason:</b> β(k) means −k.</p><p>Now map first, then add:</p><div class="math">β(2) + β(5) = (−2) + (−5)</div><p class="rs"><b>Reason:</b> β(2) = −2 and β(5) = −5.</p><div class="math">(−2) + (−5) = −7</div><p class="rs"><b>Reason:</b> add.</p><p>Both ways give −7. Now any a and b:</p><div class="math">β(a + b) = −(a + b)</div><p class="rs"><b>Reason:</b> β(k) means −k, with k = a + b.</p><div class="math">−(a + b) = (−a) + (−b)</div><p class="rs"><b>Reason:</b> the minus sign distributes over the sum, since −1 · (a + b) = (−1 · a) + (−1 · b).</p><div class="math">(−a) + (−b) = β(a) + β(b)</div><p class="rs"><b>Reason:</b> β(a) means −a, and β(b) means −b.</p>
+<p>So β (flip the sign) passes check 4. It passes all four checks, so it is an automorphism of Z.</p>
+<h3>Part B: ε (do nothing), ε(k) = k</h3>
+<p>Each check is quick, because ε changes nothing.</p>
+<ul><li><strong>Check 1, mapping.</strong> Every integer k gives exactly one output, k itself. For example, ε(4) = 4. Passes.</li>
+<li><strong>Check 2, one-to-one.</strong> If ε(a) = ε(b), then a = b, because ε(a) is just a and ε(b) is just b. Passes.</li>
+<li><strong>Check 3, onto.</strong> Every integer y is the image of y itself, since ε(y) = y. For example, 4 is the image of 4. Passes.</li>
+<li><strong>Check 4, operation-preserving.</strong> With a = 2 and b = 5: ε(2 + 5) = ε(7) = 7, and ε(2) + ε(5) = 2 + 5 = 7. In general, ε(a + b) = a + b = ε(a) + ε(b). Passes.</li></ul>
+<p>ε (do nothing) passes all four checks, so it is an automorphism of Z too.</p></div></details><div class="concl"><p><strong>The answer.</strong> Both jobs are done. Job 1, which was to find every automorphism and show there are no others, was finished in Step 3. Job 2, which was to check that each one really is an automorphism, was finished in Step 4. So:</p><div class="math">Aut(Z) = {ε, β}</div><div class="read"><span>Read it as:</span> "the automorphisms of Z are exactly two maps: ε (do nothing) and β (flip the sign)."</div></div><div class="note"><div class="nt">Notice: Aut(Z) has the shape of a two-element group</div>
+<p>Automorphisms can be combined by doing one and then the other. Try doing β (flip the sign) twice, starting from 4: β(4) = −4, then β(−4) = 4.</p>
+<p>Flipping the sign twice brings you back where you started, so doing β twice is the same as ε (do nothing). That's the same pattern as Z₂ = {0, 1} under addition mod 2, where 1 + 1 = 0. So Aut(Z) behaves like Z₂, with ε playing the part of 0 and β playing the part of 1.</p></div></div></details>
+</body></html>

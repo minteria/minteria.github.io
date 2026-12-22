@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 11: composing two inner automorphisms</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style><style>
+table.mx{display:inline-table;border-collapse:collapse;vertical-align:middle;border-left:2px solid #333;border-right:2px solid #333;margin:0 .15em}
+table.mx td{padding:0 .35em;text-align:center;border:none}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 11</span></nav>
+
+<h1>Chapter 6, Problem 11</h1>
+<p class="lead">If g and h are elements from a group, prove that φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>The problem gives us the inner automorphisms φ<sub>g</sub>(x) = gxg⁻¹, and asks us to show that doing the function φ<sub>h</sub> and then the function φ<sub>g</sub> is the same function as φ<sub>gh</sub>.</li>
+<li>Two functions are equal when they give the same output for every input, so we feed both sides any element x of G and compare what comes out.</li>
+<li>Doing φ<sub>h</sub> and then φ<sub>g</sub> turns x into g(hxh⁻¹)g⁻¹, which regroups to (gh)x(h⁻¹g⁻¹).</li>
+<li>Doing φ<sub>gh</sub> turns x into (gh)x(gh)⁻¹.</li>
+<li>Theorem 2.4 (Socks–Shoes) says (gh)⁻¹ = h⁻¹g⁻¹, so the two outputs are the same for every x, which means φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p>
+<table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we show</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>, by comparing what each side does to any x in G.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Left side</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">(φ<sub>g</sub>φ<sub>h</sub>)(x) = φ<sub>g</sub>(hxh⁻¹) = g(hxh⁻¹)g⁻¹ = (gh)x(h⁻¹g⁻¹), by regrouping (associativity).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Right side</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Theorem 2.4</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">(gh)⁻¹ = h⁻¹g⁻¹ (Socks–Shoes).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">both sides give the same output for every x, so φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>. ∎</td></tr></table>
+<p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p>
+<p>For every x ∈ G, (φ<sub>g</sub>φ<sub>h</sub>)(x) = φ<sub>g</sub>(hxh⁻¹) = g(hxh⁻¹)g⁻¹ = (gh)x(h⁻¹g⁻¹) = (gh)x(gh)⁻¹ = φ<sub>gh</sub>(x), using Theorem 2.4. So φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>. ∎</p>
+<p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p>
+<div class="shortnote"><strong>A note on notation.</strong> This proof uses letters only: g and h for any two elements of the group G, and x for any input. That's because the claim is about every pair of elements in every group, so one example can't prove it. φ<sub>g</sub>φ<sub>h</sub> is read right to left: do φ<sub>h</sub> first, then φ<sub>g</sub>. The learning proof below starts with one concrete example in a warm-up, then does the general proof.</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p>Let x ∈ G.</p>
+<ul><li>(φ<sub>g</sub>φ<sub>h</sub>)(x) = φ<sub>g</sub>(φ<sub>h</sub>(x)) [composition: do φ<sub>h</sub> first]</li>
+<li>= φ<sub>g</sub>(hxh⁻¹) [the rule for φ<sub>h</sub>]</li>
+<li>= g(hxh⁻¹)g⁻¹ [the rule for φ<sub>g</sub>, with input hxh⁻¹]</li>
+<li>= (gh)x(h⁻¹g⁻¹) [associativity: regroup]</li>
+<li>= (gh)x(gh)⁻¹ [Theorem 2.4 (Socks–Shoes): (gh)⁻¹ = h⁻¹g⁻¹]</li>
+<li>= φ<sub>gh</sub>(x) [the rule for φ<sub>gh</sub>]</li></ul>
+<p>Both functions give the same output for every x in G, so φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to prove</summary><div class="cb">
+<ul><li><strong>G</strong> is any group, and <strong>e</strong> is its identity element (the "do nothing" element): ex = x and xe = x.</li>
+<li><strong>g⁻¹</strong> is the inverse element of g (its "undo"): gg⁻¹ = e and g⁻¹g = e.</li>
+<li><strong>φ<sub>g</sub></strong>, said "fee sub g", is a function from G to G. The little g underneath tells you which element it uses. Its rule is:</li></ul><div class="math">φ<sub>g</sub>(x) = gxg⁻¹</div><div class="read"><span>Read it as:</span> "the function fee sub g takes x, multiplies by g on the left and by g inverse on the right."</div><p>Think of it as a sandwich: x goes in the middle, g goes on the left, and g⁻¹ goes on the right. The official name is the <strong>inner automorphism of G induced by g</strong> (Gallian's definition just before Example 11). So φ<sub>h</sub> uses h: φ<sub>h</sub>(x) = hxh⁻¹, and φ<sub>gh</sub> uses the element gh: φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹.</p>
+<p><strong>Words that mean the same thing.</strong> A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output.</p>
+<p><strong>Doing one function after another (composition).</strong> φ<sub>g</sub>φ<sub>h</sub> means: do the function φ<sub>h</sub> first, then do the function φ<sub>g</sub> to the result. We read it right to left, the same way Gallian does.</p><div class="math">(φ<sub>g</sub>φ<sub>h</sub>)(x) = φ<sub>g</sub>(φ<sub>h</sub>(x))</div><div class="read"><span>Read it as:</span> "apply the function fee sub h to x, then apply the function fee sub g to what comes out."</div><p><strong>When are two functions equal?</strong> Two functions are the same function when they send every element to the same place. So to show two functions are equal, we feed them any element x and check that the outputs match.</p><div class="note"><div class="nt">Two levels: functions and elements</div><table class="cmp"><tr><th>Level</th><th>What lives there</th></tr><tr><td class=l>Function level</td><td class=l>the functions φ<sub>g</sub>, φ<sub>h</sub>, φ<sub>gh</sub>, and the composition φ<sub>g</sub>φ<sub>h</sub></td></tr><tr><td class=l>Element level</td><td class=l>the elements g, h, gh, x of G</td></tr></table><p>This problem is a claim about functions. The elements are how we test it: we feed both functions the same input x and compare the outputs.</p></div><p><strong>What we're given:</strong> a group G, two elements g and h of G, and the inner automorphisms φ<sub>g</sub>(x) = gxg⁻¹ and φ<sub>h</sub>(x) = hxh⁻¹.</p>
+<p><strong>What we have to prove:</strong> φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub>. In words: doing the function φ<sub>h</sub> and then the function φ<sub>g</sub> is the same function as φ<sub>gh</sub>.</p></div></details><details class="sub2"><summary>Warm-up: one example with 2 × 2 matrices</summary><div class="cb"><div class="remind"><div class="rt">This is a warm-up, not the proof</div><p>This section tries the claim on one example with real numbers, so you can see what it says. If you're already comfortable with it, feel free to skip to Step 1.</p></div>
+<p><strong>The group.</strong> We use GL(2, R): the 2 × 2 matrices with nonzero determinant, combined by matrix multiplication. Its identity element is the identity matrix I. This group is not Abelian (the order of multiplying matters), which is what makes the example interesting. In an Abelian group, every φ<sub>g</sub> just gives x back.</p>
+<p><strong>Our three elements</strong> (you can check each inverse by multiplying: you get I):</p><table class="cmp"><tr><th>Element</th><th>Matrix</th><th>Its inverse</th></tr><tr><td>g</td><td><table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table></td><td><table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>0</td><td>1</td></tr></table></td></tr><tr><td>h</td><td><table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table></td><td><table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>−1</td><td>1</td></tr></table></td></tr><tr><td>x (the input)</td><td><table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table></td><td></td></tr></table><p><strong>Route 1: do φ<sub>h</sub> first, then φ<sub>g</sub>.</strong></p><div class="blk"><div class="bt">Move 1: φ<sub>h</sub>(x) = hxh⁻¹</div><div class="math">hx = <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table> <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table> = <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>2</td><td>1</td></tr></table></div><div class="math">(hx)h⁻¹ = <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>2</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>−1</td><td>1</td></tr></table> = <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table></div><p class="because">So φ<sub>h</sub>(x) = <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table>.</p><p class="side"><b>Which side?</b> everything here is a matrix in GL(2, R); there is only one group.</p></div><div class="blk"><div class="bt">Move 2: φ<sub>g</sub> of that result</div><div class="math">g · <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table> = <table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table> <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table> = <table class="mx"><tr><td>3</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table></div><div class="math"><table class="mx"><tr><td>3</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table> · g⁻¹ = <table class="mx"><tr><td>3</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>0</td><td>1</td></tr></table> = <table class="mx"><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>0</td></tr></table></div><p class="because">So (φ<sub>g</sub>φ<sub>h</sub>)(x) = <table class="mx"><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>0</td></tr></table>.</p></div><p><strong>Route 2: do φ<sub>gh</sub> in one go.</strong></p><div class="blk"><div class="bt">Move 1: the element gh and its inverse</div><div class="math">gh = <table class="mx"><tr><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td></tr></table> = <table class="mx"><tr><td>2</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table></div><div class="math">(gh)⁻¹ = <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>−1</td><td>2</td></tr></table></div><p class="because">Check: <table class="mx"><tr><td>2</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>−1</td><td>2</td></tr></table> = I.</p></div><div class="blk"><div class="bt">Move 2: φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹</div><div class="math">(gh)x = <table class="mx"><tr><td>2</td><td>1</td></tr><tr><td>1</td><td>1</td></tr></table> <table class="mx"><tr><td>2</td><td>0</td></tr><tr><td>0</td><td>1</td></tr></table> = <table class="mx"><tr><td>4</td><td>1</td></tr><tr><td>2</td><td>1</td></tr></table></div><div class="math"><table class="mx"><tr><td>4</td><td>1</td></tr><tr><td>2</td><td>1</td></tr></table> (gh)⁻¹ = <table class="mx"><tr><td>4</td><td>1</td></tr><tr><td>2</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>−1</td><td>2</td></tr></table> = <table class="mx"><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>0</td></tr></table></div></div><p class="result"><strong>Result:</strong> both routes give <table class="mx"><tr><td>3</td><td>−2</td></tr><tr><td>1</td><td>0</td></tr></table>. So for this x, doing φ<sub>h</sub> then φ<sub>g</sub> gives the same output as φ<sub>gh</sub>.</p><div class="note"><div class="nt">Notice</div><p>In Route 2 we needed (gh)⁻¹. Multiplying the inverses in the order h⁻¹g⁻¹ gives <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>−1</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>0</td><td>1</td></tr></table> = <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>−1</td><td>2</td></tr></table>, which is (gh)⁻¹. The other order, g⁻¹h⁻¹, gives <table class="mx"><tr><td>1</td><td>−1</td></tr><tr><td>0</td><td>1</td></tr></table> <table class="mx"><tr><td>1</td><td>0</td></tr><tr><td>−1</td><td>1</td></tr></table> = <table class="mx"><tr><td>2</td><td>−1</td></tr><tr><td>−1</td><td>1</td></tr></table>, which is not. Keep this in mind: it comes back in Step 3.</p></div></div></details><details class="sub2"><summary>Step 1: what φ<sub>g</sub>φ<sub>h</sub> does to x</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that doing the function φ<sub>h</sub> and then the function φ<sub>g</sub> is the same function as φ<sub>gh</sub>.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we work out the output of the left side, φ<sub>g</sub>φ<sub>h</sub>, for any input x. This is at the function level: we test it with one input x.</li></ul></div><p class="goal"><strong>Goal:</strong> find (φ<sub>g</sub>φ<sub>h</sub>)(x), written as simply as possible.</p><div class="blk"><div class="bt">Move 1: do φ<sub>h</sub> first</div><div class="math">(φ<sub>g</sub>φ<sub>h</sub>)(x) = φ<sub>g</sub>(φ<sub>h</sub>(x))</div><p class="because">composition is read right to left.</p></div><div class="blk"><div class="bt">Move 2: use the rule for φ<sub>h</sub></div><div class="math">= φ<sub>g</sub>(hxh⁻¹)</div><p class="because">φ<sub>h</sub> puts x in an h-sandwich: h on the left, h⁻¹ on the right.</p></div><div class="blk"><div class="bt">Move 3: use the rule for φ<sub>g</sub></div><div class="math">= g(hxh⁻¹)g⁻¹</div><p class="because">φ<sub>g</sub> puts its input in a g-sandwich. Here the input is the whole thing hxh⁻¹.</p></div><div class="blk"><div class="bt">Move 4: regroup</div><div class="math">= (gh)x(h⁻¹g⁻¹)</div><p class="because">associativity lets us move brackets without changing the order of anything.</p></div><div class="read"><span>Read it as:</span> "doing fee sub h and then fee sub g puts x between gh on the left and h inverse g inverse on the right."</div><p class="result"><strong>Result:</strong> (φ<sub>g</sub>φ<sub>h</sub>)(x) = (gh)x(h⁻¹g⁻¹).</p></div></details><details class="sub2"><summary>Step 2: what φ<sub>gh</sub> does to x</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that doing the function φ<sub>h</sub> and then the function φ<sub>g</sub> is the same function as φ<sub>gh</sub>.</li><li><strong>Done so far:</strong> Step 1 found (φ<sub>g</sub>φ<sub>h</sub>)(x) = (gh)x(h⁻¹g⁻¹).</li><li><strong>Now:</strong> we work out the output of the right side, φ<sub>gh</sub>, for the same input x.</li></ul></div><p class="goal"><strong>Goal:</strong> find φ<sub>gh</sub>(x).</p><div class="blk"><div class="bt">Use the rule for φ, with gh in place of g</div><div class="math">φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹</div><p class="because">the sandwich now uses the element gh on the left and its inverse (gh)⁻¹ on the right.</p></div><p class="result"><strong>Result:</strong> φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹.</p></div></details><details class="sub2"><summary>Step 3: compare the two outputs</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that doing the function φ<sub>h</sub> and then the function φ<sub>g</sub> is the same function as φ<sub>gh</sub>.</li><li><strong>Done so far:</strong> Step 1: (φ<sub>g</sub>φ<sub>h</sub>)(x) = (gh)x(h⁻¹g⁻¹). Step 2: φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹.</li><li><strong>Now:</strong> we check that these two outputs are the same.</li></ul></div><p class="goal"><strong>Goal:</strong> show (gh)x(h⁻¹g⁻¹) = (gh)x(gh)⁻¹.</p><table class="cmp"><tr><th></th><th>Left side</th><th>Right side</th></tr><tr><td class=l>Output</td><td>(φ<sub>g</sub>φ<sub>h</sub>)(x) = (gh)x(h⁻¹g⁻¹)</td><td>φ<sub>gh</sub>(x) = (gh)x(gh)⁻¹</td></tr><tr><td class=l>Left piece</td><td>gh</td><td>gh ✓</td></tr><tr><td class=l>Middle</td><td>x</td><td>x ✓</td></tr><tr><td class=l>Right piece</td><td>h⁻¹g⁻¹</td><td>(gh)⁻¹ ?</td></tr></table><p>The left pieces and middles match. We are stuck on the right pieces: is h⁻¹g⁻¹ the same element as (gh)⁻¹? We need a fact about the inverse of a product.</p><div class="remind"><div class="rt">Box: Theorem 2.4 (Socks–Shoes): the inverse of a product</div><p><strong>What the theorem says.</strong> For any elements g and h of a group, (gh)⁻¹ = h⁻¹g⁻¹. The book gives it the nickname Socks–Shoes. Your class may not have used that name.</p><p><strong>Why the order flips.</strong> You put on socks, then shoes. To undo that, you take off the shoes first, then the socks. In gh, h acts first and g second (the same right-to-left reading as before), so undoing it means undoing g first, then h: h⁻¹g⁻¹.</p><p><strong>Checking it.</strong> To be the inverse of gh, the element h⁻¹g⁻¹ must give e when multiplied by gh.</p><div class="blk"><div class="bt">Move 1</div><div class="math">(gh)(h⁻¹g⁻¹) = g(hh⁻¹)g⁻¹</div><p class="because">regroup (associativity).</p></div><div class="blk"><div class="bt">Move 2</div><div class="math">= geg⁻¹</div><p class="because">hh⁻¹ = e.</p></div><div class="blk"><div class="bt">Move 3</div><div class="math">= gg⁻¹ = e</div><p class="because">multiplying by e changes nothing, and gg⁻¹ = e.</p></div><p>The other order works the same way: (h⁻¹g⁻¹)(gh) = h⁻¹(g⁻¹g)h = h⁻¹eh = h⁻¹h = e. A group element has only one inverse (Theorem 2.3), so h⁻¹g⁻¹ is (gh)⁻¹. The other order, g⁻¹h⁻¹, does not work in general, as the warm-up showed.</p></div><p class="result"><strong>Result:</strong> the right pieces match: h⁻¹g⁻¹ = (gh)⁻¹. So (gh)x(h⁻¹g⁻¹) = (gh)x(gh)⁻¹ for every x in G.</p><p><strong>Back to the two levels.</strong> We tested one input x at a time, with x standing for any element of G, to learn a fact about functions: φ<sub>g</sub>φ<sub>h</sub> and φ<sub>gh</sub> are the same function.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">φ<sub>g</sub>φ<sub>h</sub> = φ<sub>gh</sub></div><div class="read"><span>Read it as:</span> "doing the sandwich with h and then the sandwich with g is the same as one sandwich with gh." ∎</div></div></div></details>
+</body></html>

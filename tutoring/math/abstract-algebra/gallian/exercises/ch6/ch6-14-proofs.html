@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 14: find Aut(Z₆)</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 14</span></nav>
+
+<h1>Chapter 6, Problem 14</h1>
+<p class="lead">Find Aut(Z₆). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: where to start</summary><div class="cb"><p>This problem says "find", so we have to come up with the answer ourselves and then show it is right. Here's where to start, and why.</p>
+<ol>
+<li><strong>An automorphism of Z₆ is decided by one number: where it sends 1.</strong> That is because every element of Z₆ is 1 added to itself some number of times. So instead of looking at every function from Z₆ to Z₆, we only have to look at the six choices for where 1 goes.</li>
+<li><strong>1 can only go to an element with the same order as 1.</strong> An automorphism keeps the order of every element (Theorem 6.2, property 5), and 1 has order 6 in Z₆. That cuts the six choices down to two: 1 and 5.</li>
+<li><strong>Check both choices, then see how they combine.</strong> Both turn out to be automorphisms, so Aut(Z₆) has two elements, and we finish by writing its table.</li>
+</ol></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to list every automorphism of Z₆ and describe the group Aut(Z₆) that they form.</li>
+<li>An automorphism α of Z₆ keeps the operation, so α(k) = α(1 + 1 + ⋯ + 1) = kα(1), which means α is completely decided by where it sends 1.</li>
+<li>Following the book’s Example 13, we name each automorphism by where it sends 1, so α₁ sends 1 to 1 (it is the identity) and α₅ sends 1 to 5, which means α₅(k) = 5k.</li>
+<li>An automorphism keeps the order of every element, and 1 has order 6, so α(1) must also have order 6, and the only elements of Z₆ with order 6 are 1 and 5.</li>
+<li>Both α₁ and α₅ really are automorphisms, because each one sends the six elements to six different places and keeps addition.</li>
+<li>So Aut(Z₆) = {α₁, α₅}, and since α₅ done twice is 25k = k, the identity, the group has the same table as Z₂ (and as U(6) = {1, 5}).</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we find</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">All automorphisms of Z₆, and the shape of Aut(Z₆).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Decided by 1</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">α(k) = kα(1) for every automorphism α of Z₆.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Where 1 can go</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">α(1) must have order 6 [Theorem 6.2, property 5], so α(1) = 1 or 5.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Both work</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">α₁(k) = k and α₅(k) = 5k are one-to-one, onto and keep addition.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">The table</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">α₅α₅ = α₁, because 5 · 5k = 25k = k in Z₆.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Aut(Z₆) = {α₁, α₅}, a group of order 2, so Aut(Z₆) ≈ Z₂ ≈ U(6). ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Let α ∈ Aut(Z₆). Since α preserves addition, α(k) = kα(1) for all k, so α is determined by α(1). By Theorem 6.2, |α(1)| = |1| = 6, so α(1) ∈ {1, 5}. The maps α₁(k) = k and α₅(k) = 5k are both automorphisms, so Aut(Z₆) = {α₁, α₅}. Since α₅α₅(k) = 25k = k, α₅ has order 2, and Aut(Z₆) ≈ Z₂. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> Z₆ is {0, 1, 2, 3, 4, 5} under addition mod 6. Aut(Z₆) is the set of all automorphisms of Z₆, combined by doing one after another. Following the book’s Example 13, α with a small number underneath (a subscript) names an automorphism by where it sends 1: α₁ sends 1 to 1, so it is the identity mapping, α₁(k) = k, and α₅ sends 1 to 5, so α₅(k) = 5k. The subscript is a label, not a power. |α(1)| means the order of the element α(1). ∈ means "is an element of".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Naming.</em> As in the book’s Example 13, α<sub>k</sub> (said "alpha k") is the automorphism that sends 1 to k. So α₁ is the identity, α₁(k) = k, and α₅(k) = 5k.</p>
+<p><em>Every automorphism is decided by where 1 goes.</em> Let α be an automorphism of Z₆.</p>
+<ul><li>α(k) = α(1 + ⋯ + 1) [k copies of 1]</li>
+<li>= α(1) + ⋯ + α(1) [α keeps the operation]</li>
+<li>= kα(1) [k copies of α(1)]</li></ul>
+<p><em>Where 1 can go.</em></p>
+<ul><li>1 has order 6 in Z₆ [you have to add six 1’s to get back to 0]</li>
+<li>so α(1) has order 6 [Theorem 6.2, property 5: automorphisms keep orders]</li>
+<li>the elements of order 6 in Z₆ are 1 and 5 [checked one by one in the learning proof]</li>
+<li>so α(1) = 1 or α(1) = 5, which means α = α₁ or α = α₅</li></ul>
+<p><em>Both are automorphisms.</em> α₁ is the identity mapping, which is always an automorphism. α₅ sends 0, 1, 2, 3, 4, 5 to 0, 5, 4, 3, 2, 1, so it is one-to-one and onto, and α₅(a + b) = 5(a + b) = 5a + 5b = α₅(a) + α₅(b), so it keeps the operation.</p>
+<p><em>The group.</em> (α₅α₅)(k) = α₅(5k) = 25k = k [25 = 24 + 1], so α₅α₅ = α₁. So Aut(Z₆) = {α₁, α₅} has the table of Z₂, and Aut(Z₆) ≈ Z₂. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to find</summary><div class="cb"><ul><li><strong>Z₆</strong>, said "zee six", is the group {0, 1, 2, 3, 4, 5} with addition mod 6: add, then keep the remainder after dividing by 6. For example, 4 + 5 = 3 in Z₆, because 9 has remainder 3 after dividing by 6.</li>
+<li>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing. As in the book, we write a function by its rule, like α₅(k) = 5k: "α₅ sends k to 5k".</li>
+<li>An <strong>automorphism</strong> of a group is an isomorphism from the group to itself: a function from the group to the same group that is one-to-one, onto, and keeps the operation.</li>
+<li><strong>Aut(Z₆)</strong>, said "aut of zee six", is the set of all automorphisms of Z₆. Its operation is doing one function after another (composition). Theorem 6.4 says it is a group.</li>
+<li><strong>α</strong> (the Greek letter alpha, said "AL-fuh") is the book’s usual letter for an automorphism. You will see it with a small number underneath, like α₁ and α₅. Step 1 explains what that number means, at the point where we need it.</li>
+<li>The <strong>order</strong> of an element is how many times you have to add it to itself to get back to 0, the identity element of Z₆.</li></ul><div class="note"><div class="nt">Two levels: elements and functions</div><p>The elements of Z₆ are numbers. The elements of Aut(Z₆) are functions. We find the functions by testing them on numbers.</p></div><p><strong>What we're given:</strong> the group Z₆.</p>
+<p><strong>What we have to find:</strong> every automorphism of Z₆, and the group Aut(Z₆) they form. A "find" problem has two parts: give the answer, then show it is right. Our answer will be Aut(Z₆) = {α₁, α₅}, which has the same table as Z₂.</p></div></details><details class="sub2"><summary>Reading the notation: how α₅ works (skip if you already get it)</summary><div class="cb"><p>Before the proof, let's practice reading one of these functions. This section has no new ideas, only practice reading the symbols.</p><table class="cmp"><tr><th>Piece</th><th>Said aloud</th><th>What it means</th></tr><tr><td>α₅</td><td class=l>"alpha five"</td><td class=l>the name of one particular function from Z₆ to Z₆; the 5 says where it sends 1</td></tr><tr><td>α₅(k)</td><td class=l>"alpha five of k"</td><td class=l>the output when k is the input</td></tr><tr><td>5k</td><td class=l>"five k"</td><td class=l>the recipe: multiply k by 5, then keep the remainder after dividing by 6</td></tr></table><div class="math">α₅(2) = 4</div><div class="read"><span>Read it as:</span> "alpha five of two equals four": the function α₅ sends the element 2 to the element 4, because 5 · 2 = 10, and 10 has remainder 4 after dividing by 6.</div><p>Here is the whole function, one input at a time. The top row is the input k, the bottom row is where k goes.</p><table class="cmp"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td><strong>α₅(k) = 5k</strong></td><td>0</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table><div class="note"><div class="nt">Notice</div><p>α₅ sends every element k to 6 − k (and 0 to 0). In Z₆, 6 − k is the same as −k, the element that undoes k. So α₅ is the "flip the sign" function.</p></div></div></details><details class="sub2"><summary>Step 1: an automorphism is decided by where it sends 1</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find every automorphism of Z₆, and describe the group Aut(Z₆) they form.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we look for a way to avoid checking every function from Z₆ to Z₆.</li></ul></div><p class="goal"><strong>Goal:</strong> show that once we know α(1), we know α(k) for every k.</p><p><strong>Where we get stuck.</strong> There are 6⁶ = 46,656 functions from Z₆ to Z₆. We can't check them all. So we look for something that pins an automorphism down.</p><div class="try"><div class="tt">Try this first</div><p>Every element of Z₆ can be built from one element by adding it to itself. Which element?</p></div><details class="sub2"><summary>Answer (tap to open)</summary><div class="cb"><p>1. For example, 4 = 1 + 1 + 1 + 1. That is what makes 1 special: it is a <strong>generator</strong> of Z₆.</p></div></details><p>Let α be any automorphism of Z₆, and let k be any element. Watch what α does to k.</p><div class="blk"><div class="bt">Move 1: write k as 1 added to itself k times</div><div class="math">α(k) = α(1 + 1 + ⋯ + 1)</div><p class="because">for example, 4 = 1 + 1 + 1 + 1.</p></div><div class="blk"><div class="bt">Move 2: α keeps the operation</div><div class="math">= α(1) + α(1) + ⋯ + α(1)</div><p class="because">an automorphism turns a sum into a sum: α(a + b) = α(a) + α(b). We use this once for each plus sign.</p></div><div class="blk"><div class="bt">Move 3: collect the copies</div><div class="math">= k · α(1)</div><p class="because">k copies of α(1) added together.</p></div><div class="read"><span>Read it as:</span> "once you know where α sends 1, you know where it sends everything."</div><div class="note"><div class="nt">Naming the automorphisms: what α₁ and α₅ mean</div><p>Since an automorphism of Z₆ is completely decided by where it sends 1, the book (Example 13) names each one by that number. The small number underneath, called a <strong>subscript</strong>, is where 1 goes.</p><ul><li><strong>α₁</strong>, said "alpha one", sends 1 to 1. So α₁(k) = k · 1 = k. It is the identity mapping, the "do nothing" function.</li><li><strong>α₅</strong>, said "alpha five", sends 1 to 5. So α₅(k) = k · 5 = 5k.</li></ul><p>The subscript is a <strong>label</strong>, not a power and not multiplication. It tells you where <strong>1</strong> goes, not where every element goes: α₅ sends 1 to 5, but it sends 2 to 4.</p></div><p class="result"><strong>Result:</strong> an automorphism α of Z₆ is decided by α(1), because α(k) = kα(1).</p></div></details><details class="sub2"><summary>Step 2: where 1 is allowed to go</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find every automorphism of Z₆, and describe the group Aut(Z₆) they form.</li><li><strong>Done so far:</strong> Step 1 showed an automorphism α of Z₆ is decided by α(1).</li><li><strong>Now:</strong> we find which values α(1) can take.</li></ul></div><p class="goal"><strong>Goal:</strong> narrow down the six choices for α(1).</p><div class="remind"><div class="rt">A fact we need: Theorem 6.2, property 5</div><p>An isomorphism keeps the order of every element: |α(a)| = |a|. In plain words: if a needs 6 steps to get back to the identity, so does the element it is sent to. An automorphism is an isomorphism, so this applies.</p></div><p><strong>Why this helps.</strong> 1 has order 6, so α(1) must have order 6 too. Let's find the order of every element of Z₆, one at a time.</p><div class="blk"><div class="bt">Order of 1</div><div class="math">1 added to itself: 1, 2, 3, 4, 5, 0</div><p class="because">we first get back to 0 after 6 steps, so 1 has order 6.</p></div><div class="blk"><div class="bt">Order of 2</div><div class="math">2 added to itself: 2, 4, 0</div><p class="because">we first get back to 0 after 3 steps, so 2 has order 3.</p></div><div class="blk"><div class="bt">Order of 3</div><div class="math">3 added to itself: 3, 0</div><p class="because">we first get back to 0 after 2 steps, so 3 has order 2.</p></div><div class="blk"><div class="bt">Order of 4</div><div class="math">4 added to itself: 4, 2, 0</div><p class="because">we first get back to 0 after 3 steps, so 4 has order 3.</p></div><div class="blk"><div class="bt">Order of 5</div><div class="math">5 added to itself: 5, 4, 3, 2, 1, 0</div><p class="because">we first get back to 0 after 6 steps, so 5 has order 6.</p></div><p><strong>Summary.</strong></p><table class="cmp"><tr><th>Element</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>Order</td><td>1</td><td>6</td><td>3</td><td>2</td><td>3</td><td>6</td></tr></table><p>Only 1 and 5 have order 6.</p><p class="result"><strong>Result:</strong> α(1) = 1 or α(1) = 5. So the only possible automorphisms are α₁ and α₅.</p></div></details><details class="sub2"><summary>Step 3: check that α₁ and α₅ really are automorphisms</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find every automorphism of Z₆, and describe the group Aut(Z₆) they form.</li><li><strong>Done so far:</strong> Step 1: α is decided by α(1). Step 2: α(1) is 1 or 5, so α is α₁ or α₅.</li><li><strong>Now:</strong> we check that both candidates pass the tests for an automorphism, which are: a real function, one-to-one, onto, and keeps the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> show α₁ and α₅ are automorphisms of Z₆.</p><p><strong>Why we need this step.</strong> Step 2 only says these are the <strong>only possible</strong> automorphisms. It doesn't say they actually work. We still have to check.</p><p><strong>α₁, the identity mapping.</strong> α₁(k) = k sends every element to itself, so it gives every input exactly one output, no two inputs land in the same place, every element is hit, and α₁(a + b) = a + b = α₁(a) + α₁(b). ✓</p><p><strong>α₅(k) = 5k.</strong></p><table class="cmp"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td><strong>α₅(k) = 5k</strong></td><td>0</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table><ul><li><strong>A real function:</strong> if a and b are the same element of Z₆ (they differ by a multiple of 6), then 5a and 5b differ by a multiple of 30, which is also a multiple of 6, so they are the same element too.</li><li><strong>One-to-one</strong> (injective): the bottom row has no repeats, so no two inputs land in the same place.</li><li><strong>Onto</strong> (surjective): every element of Z₆ appears in the bottom row, so every element is hit.</li><li><strong>Keeps the operation:</strong></li></ul><div class="blk"><div class="bt">Move 1: apply the rule to a + b</div><div class="math">α₅(a + b) = 5(a + b)</div></div><div class="blk"><div class="bt">Move 2: multiply out</div><div class="math">= 5a + 5b</div><p class="because">the distributive law, which works mod 6 too.</p></div><div class="blk"><div class="bt">Move 3: recognize the two outputs</div><div class="math">= α₅(a) + α₅(b)</div><p class="because">5a is α₅(a) and 5b is α₅(b).</p></div><p class="result"><strong>Result:</strong> α₁ and α₅ are both automorphisms, so Aut(Z₆) = {α₁, α₅}.</p></div></details><details class="sub2"><summary>Step 4: what the group Aut(Z₆) looks like</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find every automorphism of Z₆, and describe the group Aut(Z₆) they form.</li><li><strong>Done so far:</strong> Aut(Z₆) = {α₁, α₅}.</li><li><strong>Now:</strong> we work out how the two functions combine, to describe the group.</li></ul></div><p class="goal"><strong>Goal:</strong> write the table of Aut(Z₆).</p><p>The operation in Aut(Z₆) is doing one function after another. The book writes α₅α₅ for "do α₅, then α₅ again", read right to left: (α₅α₅)(k) = α₅(α₅(k)). Anything combined with α₁ stays the same, so the only product to work out is α₅α₅.</p><div class="blk"><div class="bt">Do α₅ twice</div><div class="math">(α₅α₅)(k) = α₅(α₅(k))</div><div class="math">= α₅(5k)</div><div class="math">= 5 · 5k</div><div class="math">= 25k</div><div class="math">= k (mod 6)</div><p class="because">25 = 24 + 1, so 25 has remainder 1 after dividing by 6. So α₅α₅ = α₁, the identity.</p></div><div style="display:flex;gap:1.5rem;flex-wrap:wrap"><table class="cmp"><tr><th>Aut(Z₆)</th><th>α₁</th><th>α₅</th></tr><tr><td><strong>α₁</strong></td><td>α₁</td><td>α₅</td></tr><tr><td><strong>α₅</strong></td><td>α₅</td><td>α₁</td></tr></table><table class="cmp"><tr><th>Z₂</th><th>0</th><th>1</th></tr><tr><td><strong>0</strong></td><td>0</td><td>1</td></tr><tr><td><strong>1</strong></td><td>1</td><td>0</td></tr></table><table class="cmp"><tr><th>U(6)</th><th>1</th><th>5</th></tr><tr><td><strong>1</strong></td><td>1</td><td>5</td></tr><tr><td><strong>5</strong></td><td>5</td><td>1</td></tr></table></div><p>The three tables have the same pattern: rename α₁ as 0 and α₅ as 1, and you get the table of Z₂. Rename α₁ as 1 and α₅ as 5, and you get the table of U(6), the numbers less than 6 that share no factor with 6, under multiplication mod 6.</p><div class="note"><div class="nt">Notice</div><p>The subscripts 1 and 5 are exactly the elements of U(6). That is not luck: Theorem 6.5 says Aut(Zₙ) ≈ U(n) for every n. This problem is a small case of it, worked out by hand.</p></div><p class="result"><strong>Result:</strong> Aut(Z₆) = {α₁, α₅}, and Aut(Z₆) ≈ Z₂ ≈ U(6).</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">Aut(Z₆) = {α₁, α₅} ≈ Z₂</div><div class="read"><span>Read it as:</span> "Z₆ has exactly two automorphisms: the identity α₁, and α₅, which multiplies by 5. Doing α₅ twice gives the identity, so the group they form has the same table as Z₂." ∎</div></div></div></details>
+</body></html>

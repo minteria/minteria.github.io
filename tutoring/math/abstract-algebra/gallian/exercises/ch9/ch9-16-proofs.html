@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 9, Problem 16: the order of R₆₀Z(D₆)</title><meta name="claude:search" content="A worked solution page for an abstract algebra exercise on normal subgroups and factor groups: the order of R₆₀Z(D₆). It has an outline, a shortest proof in two styles, a short proof with reasons, and a folded step-by-step learning proof with notation lessons, like a tutor’s worked example."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+table.cmp td.l{text-align:left}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+.selfc{font-size:.95rem;color:#444;background:#fff;border:1px dashed #cfd5dd;border-radius:10px;padding:.45rem .9rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch9/index.html">Chapter 9</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 16</span></nav>
+<h1>Chapter 9, Problem 16</h1><p class="lead">Recall that Z(D₆) = {R₀, R₁₈₀}. What is the order of the element R₆₀Z(D₆) in the factor group D₆/Z(D₆)? (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 9.)</p><p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p><details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline"><li>D₆ is the group of 12 symmetries of a regular hexagon, and its center Z(D₆) = {R₀, R₁₈₀} is a normal subgroup, so D₆/Z(D₆) is a group whose identity element is the coset Z(D₆) itself.</li><li>The order of R₆₀Z(D₆) is the smallest positive k with (R₆₀)ᵏ in Z(D₆).</li><li>Rotations combine by adding angles, so (R₆₀)ᵏ = R₆₀ₖ: the powers are R₆₀, R₁₂₀, R₁₈₀.</li><li>R₆₀ and R₁₂₀ are not in {R₀, R₁₈₀}, but R₁₈₀ is, so the first power that lands in Z(D₆) is the third.</li><li>So R₆₀Z(D₆) has order 3.</li></ol></div></details><details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we find</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|R₆₀Z| in D₆/Z, where Z = Z(D₆) = {R₀, R₁₈₀}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">k = 1</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">R₆₀ ∉ Z</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">k = 2</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">(R₆₀)² = R₁₂₀ ∉ Z</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">k = 3</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">(R₆₀)³ = R₁₈₀ ∈ Z</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|R₆₀Z| = 3. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Write Z = Z(D₆) = {R₀, R₁₈₀}. The center is a normal subgroup, so (R₆₀Z)ᵏ = (R₆₀)ᵏZ = R₆₀ₖZ, which equals Z exactly when R₆₀ₖ ∈ Z. For k = 1 and 2 we get R₆₀ and R₁₂₀, which are not in Z, and for k = 3 we get R₁₈₀ ∈ Z. So R₆₀Z(D₆) has order 3. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> We shorten Z(D₆) to Z, said "zee", so the lines fit; it is the same set {R₀, R₁₈₀}. k is a positive integer counting how many copies of R₆₀Z we multiply.</div></div></details><details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short"><p><em>Setup.</em> Z(D₆) = {R₀, R₁₈₀} [given]. The center of a group is normal (Z(G) commutes with everything, so xZx⁻¹ = Z), so D₆/Z(D₆) is a group with identity element Z(D₆) [Theorem 9.1, Theorem 9.2].</p><p><em>The test.</em> (R₆₀Z(D₆))ᵏ = (R₆₀)ᵏZ(D₆) [Theorem 9.2], and this is Z(D₆) exactly when (R₆₀)ᵏ ∈ Z(D₆) [Lemma, property 2].</p><p><em>Checking.</em> Rotations add angles, so (R₆₀)ᵏ = R₆₀ₖ: R₆₀, R₁₂₀, R₁₈₀ for k = 1, 2, 3. The first in {R₀, R₁₈₀} is R₁₈₀, at k = 3.</p><p><em>Answer.</em> |R₆₀Z(D₆)| = 3. ∎</p></div></div></details><details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to find</summary><div class="cb"><ul><li><strong>D₆</strong>, said "D six", is the dihedral group of order 12: the symmetries of a regular hexagon (Chapter 1). It has 6 rotations, R₀, R₆₀, R₁₂₀, R₁₈₀, R₂₄₀, R₃₀₀ (R<sub>a</sub> turns the hexagon counterclockwise by a degrees; R₀ does nothing), and 6 reflections (flips).</li><li><strong>Z(D₆)</strong>, said "the center of D six", is the set of elements that commute with every element of D₆ (Chapter 3). The problem tells us Z(D₆) = {R₀, R₁₈₀}: turning by 180° is the only motion, besides doing nothing, that commutes with every symmetry of the hexagon.</li><li><strong>R₆₀Z(D₆)</strong>, said "R sixty Z of D six", is the left coset of Z(D₆) containing R₆₀: {R₆₀R₀, R₆₀R₁₈₀} = {R₆₀, R₂₄₀}.</li></ul><p><strong>What we’re given:</strong> D₆, its center Z(D₆) = {R₀, R₁₈₀}, and the element R₆₀Z(D₆) of D₆/Z(D₆).</p><p><strong>What we have to find:</strong> the order of R₆₀Z(D₆).</p></div></details><details class="sub2"><summary>Reading the notation (skip if you already get it)</summary><div class="cb"><p>This section has no new ideas, only practice reading the symbols.</p><div class="remind"><div class="rt">Rotations combine by adding angles (Chapter 1)</div><p>Turning by a degrees and then by b degrees is the same as turning by a + b degrees, with 360° counted as 0°:</p><div class="math">R<sub>a</sub>R<sub>b</sub> = R<sub>a+b</sub></div><div class="read"><span>Read it as:</span> "R a times R b is R of a plus b." For example R₆₀R₆₀ = R₁₂₀, and R₁₈₀R₂₄₀ = R₄₂₀ = R₆₀ (since 420 − 360 = 60).</div></div><div class="remind"><div class="rt">The tool: Theorem 9.2 (Factor Groups)</div><p>Let H be a normal subgroup of G. The set of left cosets</p><div class="math">G/H = {aH | a ∈ G}</div><div class="read"><span>Read it as:</span> "G mod H (or G over H) is the set of all left cosets a H, where a runs through G." Each coset, which is a whole set of elements of G, counts as <strong>one single element</strong> of the new group G/H.</div><p>is a group, called the <strong>factor group</strong> (or quotient group), under the operation</p><div class="math">(aH)(bH) = abH</div><div class="read"><span>Read it as:</span> "a H times b H equals a b H." To multiply two cosets, multiply their representatives and build the coset of the answer.</div><p>Its identity element is the coset eH = H itself (e is the identity element of G), and the inverse of aH is a⁻¹H.</p></div><div class="remind"><div class="rt">What "the order of an element of G/H" means (Chapter 4 and page 189)</div><p>The <strong>order</strong> of a group element is the smallest positive number of times you must multiply it by itself to reach the identity element. In G/H the identity element is the coset H itself, so the order of aH is the smallest positive integer k with</p><div class="math">(aH)ᵏ = aᵏH = H</div><div class="read"><span>Read it as:</span> "a H to the k equals a to the k H, and we want that to be H itself." The first equal sign is the factor group rule (aH)(bH) = abH used k times.</div><p><strong>Careful (the book warns about this on page 189):</strong> |aH| can mean the size of the set aH, or the order of aH as an element of G/H. Here it always means the order.</p></div><div class="remind"><div class="rt">A fact we need: property 2 of the Lemma "Properties of Cosets" (Chapter 7, page 145)</div><p><strong>aH = H if and only if a ∈ H.</strong> Read it as: "the coset a H is H itself exactly when a is one of the elements of H." The book says H "absorbs" an element exactly when that element belongs to H. The same is true written with +: a + H = H exactly when a ∈ H.</p></div></div></details><details class="sub2"><summary>Step 1: check the factor group exists, and turn "order" into a test</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find the order of the coset R₆₀Z(D₆) in D₆/Z(D₆).</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we decide what to compute.</li></ul></div><p class="goal"><strong>Goal:</strong> find a simple test for when (R₆₀Z(D₆))ᵏ is the identity element Z(D₆).</p><p><strong>Why Z(D₆) is normal.</strong> Every element z of the center commutes with every x, so xzx⁻¹ = zxx⁻¹ = z, which is in Z(D₆). By Theorem 9.1 (Normal Subgroup Test), the center is normal, and Theorem 9.2 makes D₆/Z(D₆) a group. (The book uses this in Theorem 9.3.)</p><div class="blk"><div class="bt">Move 1: multiply k copies</div><div class="math">(R₆₀Z(D₆))ᵏ = (R₆₀)ᵏZ(D₆)</div><p class="because">Theorem 9.2: multiply representatives, then build the coset.</p></div><div class="blk"><div class="bt">Move 2: when is that Z(D₆)?</div><div class="math">(R₆₀)ᵏZ(D₆) = Z(D₆) exactly when (R₆₀)ᵏ ∈ Z(D₆) = {R₀, R₁₈₀}</div><p class="because">property 2 of the Lemma.</p></div><p class="result"><strong>Result:</strong> the order is the smallest positive k with (R₆₀)ᵏ equal to R₀ or R₁₈₀.</p></div></details><details class="sub2"><summary>Step 2: check k = 1, 2, 3, …</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find the order of the coset R₆₀Z(D₆) in D₆/Z(D₆).</li><li><strong>Done so far:</strong> Step 1 turned the question into: smallest k with (R₆₀)ᵏ in {R₀, R₁₈₀}.</li><li><strong>Now:</strong> we try k = 1, 2, 3, … in order.</li></ul></div><p class="goal"><strong>Goal:</strong> find the first k that works.</p><div class="blk"><div class="bt">k = 1</div><div class="math">(R₆₀)¹ = R₆₀</div><p class="because">R₆₀ is not R₀ or R₁₈₀.</p></div><div class="blk"><div class="bt">k = 2</div><div class="math">(R₆₀)² = R₆₀R₆₀ = R₁₂₀</div><p class="because">60 + 60 = 120, and R₁₂₀ is not R₀ or R₁₈₀.</p></div><div class="blk"><div class="bt">k = 3</div><div class="math">(R₆₀)³ = R₁₂₀R₆₀ = R₁₈₀</div><p class="because">120 + 60 = 180, and R₁₈₀ is in Z(D₆).</p></div><table class="cmp"><tr><th>k</th><th>(R₆₀)ᵏ</th><th>In {R₀, R₁₈₀}?</th></tr><tr><td>1</td><td>R₆₀</td><td>no</td></tr><tr><td>2</td><td>R₁₂₀</td><td>no</td></tr><tr><td>3</td><td>R₁₈₀</td><td>yes</td></tr></table><p class="result"><strong>Result:</strong> the first k that works is 3.</p><div class="note"><div class="nt">Notice</div>In D₆ itself, R₆₀ has order 6 (six turns of 60° make a full turn). In the factor group, its coset has order only 3, because R₁₈₀ already counts as "the identity" there. So the order of an element and the order of its coset can be different numbers.</div></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">|R₆₀Z(D₆)| = 3</div><div class="read"><span>Read it as:</span> "The coset R sixty Z of D six has order three in the factor group D six mod its center." ∎</div></div></div></details></body></html>

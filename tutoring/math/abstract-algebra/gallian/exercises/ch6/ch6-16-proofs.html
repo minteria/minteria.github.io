@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 16: isomorphic groups have isomorphic automorphism groups</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 16</span></nav>
+
+<h1>Chapter 6, Problem 16</h1>
+<p class="lead">If a group G is isomorphic to H, prove that Aut(G) is isomorphic to Aut(H). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: what to build</summary><div class="cb"><p>This problem asks you to invent something: an isomorphism from Aut(G) to Aut(H), when all we know is that G and H are isomorphic. Here's where to start.</p>
+<ol>
+<li><strong>Name the isomorphism we are given.</strong> Call it φ, from G to H. It is a perfect dictionary between G and H, and φ⁻¹ translates back.</li>
+<li><strong>Turn an automorphism of G into one of H by translating.</strong> Given α in Aut(G), build a function on H in three moves: translate an element of H back to G (φ⁻¹), do α there, translate the answer to H (φ). In the book’s right-to-left notation that is φαφ⁻¹.</li>
+<li><strong>Check the four properties.</strong> Show φαφ⁻¹ really is an automorphism of H, then show the translating map is one-to-one, onto, and keeps the operation.</li>
+</ol></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We are told G and H are isomorphic, so there is an isomorphism φ from G to H, and we want to build an isomorphism from Aut(G) to Aut(H).</li>
+<li>For each automorphism α of G we define Γ(α) = φαφ⁻¹, which means: translate an element of H back to G, do α, and translate the result to H.</li>
+<li>Γ(α) is an automorphism of H, because it is made of three isomorphisms, φ⁻¹ from H to G, α from G to G, and φ from G to H, and each step keeps the operation.</li>
+<li>Γ is one-to-one, because if φαφ⁻¹ = φβφ⁻¹, we can undo φ on the left and φ⁻¹ on the right to get α = β.</li>
+<li>Γ is onto, because any automorphism γ of H comes from the automorphism φ⁻¹γφ of G.</li>
+<li>Γ keeps the operation, because Γ(αβ) = φαβφ⁻¹ = φαφ⁻¹φβφ⁻¹ = Γ(α)Γ(β), so Γ is an isomorphism and Aut(G) ≈ Aut(H).</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Given</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ is an isomorphism from G to H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Define</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Γ(α) = φαφ⁻¹ for each α in Aut(G).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Lands in Aut(H)</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φαφ⁻¹ is a composition of isomorphisms H → G → G → H, so it is an automorphism of H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">One-to-one</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φαφ⁻¹ = φβφ⁻¹ ⇒ φ⁻¹(φαφ⁻¹)φ = φ⁻¹(φβφ⁻¹)φ ⇒ α = β.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Onto</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">For γ in Aut(H), α = φ⁻¹γφ is in Aut(G) and Γ(α) = γ.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Operation</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Γ(αβ) = φαβφ⁻¹ = φαφ⁻¹φβφ⁻¹ = Γ(α)Γ(β).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Γ is an isomorphism, and Aut(G) ≈ Aut(H). ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Let φ: G → H be an isomorphism and define Γ: Aut(G) → Aut(H) by Γ(α) = φαφ⁻¹. Since φ⁻¹ is an isomorphism (Theorem 6.3), Γ(α) is a composition of isomorphisms from H to H, so Γ(α) ∈ Aut(H). If Γ(α) = Γ(β), composing with φ⁻¹ on the left and φ on the right gives α = β. Given γ ∈ Aut(H), φ⁻¹γφ ∈ Aut(G) and Γ(φ⁻¹γφ) = γ. Finally, Γ(αβ) = φαβφ⁻¹ = (φαφ⁻¹)(φβφ⁻¹) = Γ(α)Γ(β). Hence Γ is an isomorphism. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> φ (the Greek letter phi) is the isomorphism from G to H that we are given, and φ⁻¹ is its inverse, from H back to G. α, β and γ (alpha, beta, gamma) are automorphisms. Γ (capital gamma, said "GAM-uh") is the new map we build, from Aut(G) to Aut(H). A product of functions like φαφ⁻¹ is read right to left: do φ⁻¹ first, then α, then φ. ⇒ means "so" or "implies".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Given.</em> φ is an isomorphism from G to H. By Theorem 6.3, property 1, φ⁻¹ is an isomorphism from H to G.</p>
+<p><em>Define</em> Γ(α) = φαφ⁻¹ for each automorphism α of G.</p>
+<p><em>Γ(α) is in Aut(H).</em></p>
+<ul><li>Γ(α) goes H → G → G → H, so it is a function from H to H</li>
+<li>it is one-to-one and onto [Theorem 0.8: φ⁻¹, α and φ are each one-to-one and onto, and so are their compositions]</li>
+<li>Γ(α)(xy) = φ(α(φ⁻¹(xy))) = φ(α(φ⁻¹(x)φ⁻¹(y))) = φ(α(φ⁻¹(x))α(φ⁻¹(y))) = φ(α(φ⁻¹(x)))φ(α(φ⁻¹(y))) = Γ(α)(x)Γ(α)(y) [φ⁻¹, then α, then φ keep the operation]</li></ul>
+<p><em>Γ is one-to-one.</em> Suppose Γ(α) = Γ(β).</p>
+<ul><li>φαφ⁻¹ = φβφ⁻¹</li>
+<li>φ⁻¹(φαφ⁻¹)φ = φ⁻¹(φβφ⁻¹)φ [compose with φ⁻¹ on the left and φ on the right]</li>
+<li>(φ⁻¹φ)α(φ⁻¹φ) = (φ⁻¹φ)β(φ⁻¹φ) [associativity, Theorem 0.8]</li>
+<li>α = β [φ⁻¹φ is the identity mapping of G]</li></ul>
+<p><em>Γ is onto.</em> Let γ be in Aut(H). Then α = φ⁻¹γφ goes G → H → H → G and, as above, is an automorphism of G. And Γ(α) = φ(φ⁻¹γφ)φ⁻¹ = (φφ⁻¹)γ(φφ⁻¹) = γ.</p>
+<p><em>Γ keeps the operation.</em></p>
+<ul><li>Γ(αβ) = φαβφ⁻¹ [definition of Γ]</li>
+<li>= φα(φ⁻¹φ)βφ⁻¹ [φ⁻¹φ is the identity mapping of G, so inserting it changes nothing]</li>
+<li>= (φαφ⁻¹)(φβφ⁻¹) [associativity]</li>
+<li>= Γ(α)Γ(β) [definition of Γ]</li></ul>
+<p>So Γ is an isomorphism from Aut(G) to Aut(H), and Aut(G) ≈ Aut(H). ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing.</li>
+<li><strong>G ≈ H</strong>, said "G is isomorphic to H", means there is an <strong>isomorphism</strong> from G to H: a function that is one-to-one (injective), onto (surjective), and keeps the operation.</li>
+<li>An <strong>automorphism</strong> of G is an isomorphism from G to G itself. <strong>Aut(G)</strong> is the set of all of them, a group under composition (Theorem 6.4).</li>
+<li><strong>Composition</strong>: αβ means "do β first, then α": (αβ)(x) = α(β(x)). It is read right to left, as in the book. So φαφ⁻¹ means "do φ⁻¹, then α, then φ".</li></ul><div class="note"><div class="nt">Two levels: groups and their automorphism groups</div><p>On the bottom level are G and H, whose elements are elements. On the top level are Aut(G) and Aut(H), whose elements are <strong>functions</strong>. We are given a match on the bottom level and must build a match on the top level.</p></div><p><strong>What we're given:</strong> groups G and H with G ≈ H.</p>
+<p><strong>What we have to prove:</strong> Aut(G) ≈ Aut(H), that is, there is a function from Aut(G) to Aut(H) that is one-to-one, onto, and keeps the operation.</p></div></details><details class="sub2"><summary>Warm-up: one concrete example (skip if you like)</summary><div class="cb"><p>This section is one concrete example, so you can see the translating idea before the general proof. You can skip it.</p><p>Take G = Z₄ = {0, 1, 2, 3} under addition mod 4, and H = {1, i, −1, −i}, the powers of the complex number i, under multiplication. The isomorphism is φ(k) = iᵏ:</p><table class="cmp"><tr><th>k in Z₄</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td><strong>φ(k) in H</strong></td><td>1</td><td>i</td><td>−1</td><td>−i</td></tr></table><p>Z₄ has the automorphism α₃, which sends 1 to 3, so α₃(k) = 3k (mod 4). Following the recipe "translate back, do α₃, translate forward", let's find where Γ(α₃) = φα₃φ⁻¹ sends i:</p><div class="blk"><div class="bt">Move 1: translate i back to Z₄</div><div class="math">φ⁻¹(i) = 1</div><p class="because">φ(1) = i¹ = i.</p></div><div class="blk"><div class="bt">Move 2: do α₃ in Z₄</div><div class="math">α₃(1) = 3</div><p class="because">α₃ multiplies by 3.</p></div><div class="blk"><div class="bt">Move 3: translate 3 forward to H</div><div class="math">φ(3) = i³ = −i</div></div><div class="read"><span>Read it as:</span> "Γ(α₃) sends i to −i."</div><p>Doing the same for every element of H:</p><table class="cmp"><tr><th>z in H</th><th>1</th><th>i</th><th>−1</th><th>−i</th></tr><tr><td><strong>Γ(α₃)(z)</strong></td><td>1</td><td>−i</td><td>−1</td><td>i</td></tr></table><p>So Γ(α₃) swaps i and −i and keeps 1 and −1. That is a genuine automorphism of H (it is "flip the sign of i", which keeps multiplication). The automorphism α₃ of Z₄ has been turned into an automorphism of H, and the general proof shows this translating always works and matches up all of Aut(G) with all of Aut(H).</p></div></details><details class="sub2"><summary>Step 1: building the map Γ</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if G ≈ H, prove that Aut(G) ≈ Aut(H).</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we decide what map from Aut(G) to Aut(H) to use.</li></ul></div><p class="goal"><strong>Goal:</strong> turn each automorphism α of G into a function on H.</p><p>We are given that G ≈ H, so we may name an isomorphism from G to H. Call it <strong>φ</strong> (the Greek letter phi, said "fee" or "fy"), the book’s usual letter for an isomorphism. Because φ is one-to-one and onto, it has an inverse function φ⁻¹ from H back to G that undoes it (Theorem 0.8, part 4).</p><div class="try"><div class="tt">Try this first</div><p>You are standing in H with an element x, and you have a function α that only works on G. How could you use α on x?</p></div><details class="sub2"><summary>Answer (tap to open)</summary><div class="cb"><p>Translate x into G with φ⁻¹, apply α there, then translate the answer back into H with φ.</p></div></details><p>We need a name for the map that does this translating, since it is new. We call it <strong>Γ</strong> (capital gamma, said "GAM-uh"). It takes an automorphism α of G and gives a function Γ(α) on H:</p><div class="math">Γ(α) = φαφ⁻¹</div><div class="read"><span>Read it as:</span> "Gamma of alpha is phi, alpha, phi inverse": do φ⁻¹, then α, then φ. On an element x of H: Γ(α)(x) = φ(α(φ⁻¹(x))).</div><table class="cmp"><tr><th>Move</th><th>From</th><th>To</th></tr><tr><td>φ⁻¹</td><td>H</td><td>G</td></tr><tr><td>α</td><td>G</td><td>G</td></tr><tr><td>φ</td><td>G</td><td>H</td></tr></table><div class="note"><div class="nt">Two kinds of map, again</div><p>φ, φ⁻¹ and α act on <strong>elements</strong>. Γ acts on <strong>functions</strong>: its input is an automorphism α, and its output is another function, Γ(α).</p></div><p class="result"><strong>Result:</strong> Γ(α) = φαφ⁻¹ is a function from H to H. Next we show it is an automorphism of H, so that Γ really goes from Aut(G) to Aut(H).</p></div></details><details class="sub2"><summary>Step 2: Γ(α) is an automorphism of H</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if G ≈ H, prove that Aut(G) ≈ Aut(H).</li><li><strong>Done so far:</strong> Step 1 defined Γ(α) = φαφ⁻¹.</li><li><strong>Now:</strong> we check that Γ(α) is in Aut(H).</li></ul></div><p class="goal"><strong>Goal:</strong> show Γ(α) is one-to-one, onto, and keeps the operation of H.</p><div class="remind"><div class="rt">Facts we need</div><p><strong>Theorem 0.8, parts 2 and 3:</strong> compositions of one-to-one functions are one-to-one, and compositions of onto functions are onto.</p><p><strong>Theorem 6.3, property 1:</strong> if φ is an isomorphism, so is φ⁻¹. In plain words: reading the dictionary backwards is also a perfect dictionary, so φ⁻¹(xy) = φ⁻¹(x)φ⁻¹(y).</p></div><p><strong>One-to-one and onto.</strong> φ⁻¹, α and φ are each one-to-one and onto, so their composition φαφ⁻¹ is too, by Theorem 0.8.</p><p><strong>Keeps the operation.</strong> Take x and y in H.</p><div class="blk"><div class="bt">Move 1: write out Γ(α)</div><div class="math">Γ(α)(xy) = φ(α(φ⁻¹(xy)))</div></div><div class="blk"><div class="bt">Move 2: φ⁻¹ keeps the operation</div><div class="math">= φ(α(φ⁻¹(x)φ⁻¹(y)))</div><p class="because">Theorem 6.3, property 1.</p><p class="side"><b>Which side?</b> inside, φ⁻¹(x) and φ⁻¹(y) are elements of G.</p></div><div class="blk"><div class="bt">Move 3: α keeps the operation</div><div class="math">= φ(α(φ⁻¹(x)) α(φ⁻¹(y)))</div><p class="because">α is an automorphism of G.</p><p class="side"><b>Which side?</b> still in G.</p></div><div class="blk"><div class="bt">Move 4: φ keeps the operation</div><div class="math">= φ(α(φ⁻¹(x))) φ(α(φ⁻¹(y)))</div><p class="because">φ is an isomorphism.</p><p class="side"><b>Which side?</b> now in H.</p></div><div class="blk"><div class="bt">Move 5: recognize Γ(α) twice</div><div class="math">= Γ(α)(x) Γ(α)(y)</div></div><p class="result"><strong>Result:</strong> Γ(α) is an automorphism of H. So Γ is a function from Aut(G) to Aut(H).</p></div></details><details class="sub2"><summary>Step 3: Γ is one-to-one</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if G ≈ H, prove that Aut(G) ≈ Aut(H).</li><li><strong>Done so far:</strong> Step 1 defined Γ(α) = φαφ⁻¹. Step 2 showed Γ goes from Aut(G) to Aut(H).</li><li><strong>Now:</strong> the first of the three checks for Γ, which are: one-to-one, onto, keeps the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> if Γ(α) = Γ(β), show α = β.</p><p><strong>The idea.</strong> φαφ⁻¹ has α wrapped in φ on the left and φ⁻¹ on the right. Unwrap it by putting φ⁻¹ on the left and φ on the right.</p><div class="blk"><div class="bt">Move 1: what we assume</div><div class="math">φαφ⁻¹ = φβφ⁻¹</div></div><div class="blk"><div class="bt">Move 2: compose both sides with φ⁻¹ on the left and φ on the right</div><div class="math">φ⁻¹(φαφ⁻¹)φ = φ⁻¹(φβφ⁻¹)φ</div><p class="because">doing the same thing to equal functions gives equal functions.</p></div><div class="blk"><div class="bt">Move 3: regroup</div><div class="math">(φ⁻¹φ) α (φ⁻¹φ) = (φ⁻¹φ) β (φ⁻¹φ)</div><p class="because">composition is associative (Theorem 0.8, part 1).</p></div><div class="blk"><div class="bt">Move 4: φ⁻¹φ does nothing</div><div class="math">α = β</div><p class="because">φ⁻¹φ means "translate to H and back", which is the identity mapping of G.</p></div><p class="result"><strong>Result:</strong> Γ is one-to-one.</p></div></details><details class="sub2"><summary>Step 4: Γ is onto</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if G ≈ H, prove that Aut(G) ≈ Aut(H).</li><li><strong>Done so far:</strong> Step 3: Γ is one-to-one.</li><li><strong>Now:</strong> the second check: onto.</li></ul></div><p class="goal"><strong>Goal:</strong> for any automorphism γ of H, find an α in Aut(G) with Γ(α) = γ.</p><p>Here γ (lowercase gamma) is just a name for an automorphism of H we want to hit. To find α, run the translating the other way: wrap γ in φ⁻¹ on the left and φ on the right.</p><div class="math">α = φ⁻¹γφ</div><div class="read"><span>Read it as:</span> "do φ (into H), then γ, then φ⁻¹ (back to G)". This goes G → H → H → G.</div><p><strong>It is in Aut(G):</strong> the same reasoning as Step 2, with the roles of G and H swapped, shows it is one-to-one, onto and keeps the operation.</p><div class="blk"><div class="bt">Check: Γ(α) = γ</div><div class="math">Γ(α) = φ(φ⁻¹γφ)φ⁻¹</div><div class="math">= (φφ⁻¹) γ (φφ⁻¹)</div><div class="math">= γ</div><p class="because">φφ⁻¹ means "translate to G and back", the identity mapping of H.</p></div><p class="result"><strong>Result:</strong> Γ is onto.</p></div></details><details class="sub2"><summary>Step 5: Γ keeps the operation</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if G ≈ H, prove that Aut(G) ≈ Aut(H).</li><li><strong>Done so far:</strong> Steps 3 and 4: Γ is one-to-one and onto.</li><li><strong>Now:</strong> the last check: Γ keeps the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> show Γ(αβ) = Γ(α)Γ(β).</p><p>The operation in Aut(G) and Aut(H) is composition. The trick is to insert φ⁻¹φ, which does nothing, between α and β.</p><div class="blk"><div class="bt">Move 1: definition of Γ</div><div class="math">Γ(αβ) = φ(αβ)φ⁻¹</div></div><div class="blk"><div class="bt">Move 2: insert "do nothing"</div><div class="math">= φα(φ⁻¹φ)βφ⁻¹</div><p class="because">φ⁻¹φ is the identity mapping of G.</p></div><div class="blk"><div class="bt">Move 3: regroup</div><div class="math">= (φαφ⁻¹)(φβφ⁻¹)</div><p class="because">associativity.</p></div><div class="blk"><div class="bt">Move 4: definition of Γ again</div><div class="math">= Γ(α)Γ(β)</div></div><p class="result"><strong>Result:</strong> Γ keeps the operation. So Γ is an isomorphism from Aut(G) to Aut(H).</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">Aut(G) ≈ Aut(H)</div><div class="read"><span>Read it as:</span> "Translating with φ turns each automorphism of G into exactly one automorphism of H, matches them all up, and respects composition, so the two automorphism groups are isomorphic." ∎</div></div></div></details>
+</body></html>

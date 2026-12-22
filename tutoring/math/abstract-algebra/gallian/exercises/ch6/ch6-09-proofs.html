@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 9: T_e is the identity, and the inverse of T_g is T_g⁻¹</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 9</span></nav>
+
+<h1>Chapter 6, Problem 9</h1>
+<p class="lead">In the notation of Theorem 6.1, prove that T<sub>e</sub> is the identity and that (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>The problem asks two things about functions on a group G. The first is that the function T<sub>e</sub> is the identity function ε. The second is that the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>.</li>
+<li>Two functions are equal when they give the same output for every input. So for each fact, we feed in any element x of G and compare the outputs.</li>
+<li>For Part 1, the function T<sub>e</sub> multiplies x by the identity element e, and that leaves x unchanged. So the function T<sub>e</sub> does exactly what the identity function ε does.</li>
+<li>For Part 2, we do the function T<sub>g</sub> and then the function T<sub>g⁻¹</sub>. That multiplies x by g and then by g⁻¹, and since g⁻¹g = e, x comes back unchanged.</li>
+<li>Doing them in the other order also brings x back, because gg⁻¹ = e. Since both orders give the identity function ε, the function T<sub>g⁻¹</sub> is the inverse function of T<sub>g</sub>.</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>For every x ∈ G: T<sub>e</sub>(x) = ex = x, so T<sub>e</sub> = ε. Also (T<sub>g⁻¹</sub>T<sub>g</sub>)(x) = g⁻¹(gx) = (g⁻¹g)x = ex = x, and (T<sub>g</sub>T<sub>g⁻¹</sub>)(x) = g(g⁻¹x) = (gg⁻¹)x = ex = x. So T<sub>g⁻¹</sub>T<sub>g</sub> = T<sub>g</sub>T<sub>g⁻¹</sub> = ε, which means (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>. ∎</p>
+<div class="shortnote"><strong>A note on notation.</strong> This proof uses letters only: g for any element of the group G, and x for any input to the functions. That's because the claim is about every element of every group, so one example can't prove it. The learning proof below starts with a warm-up in the concrete group U(10), with the functions T₁, T₃ and T₇, and then does the proof itself in letters.</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Part 1.</em> Let x ∈ G.</p>
+<ul><li>T<sub>e</sub>(x) = ex [the rule for the function T<sub>e</sub>]</li>
+<li>ex = x [e is the identity element of G]</li></ul>
+<p>So the function T<sub>e</sub> gives back every input unchanged. Two functions are equal when they agree on every input, so T<sub>e</sub> = ε.</p>
+<p><em>Part 2.</em> Let x ∈ G.</p>
+<ul><li>(T<sub>g⁻¹</sub>T<sub>g</sub>)(x) = T<sub>g⁻¹</sub>(gx) [do T<sub>g</sub> first, the right-hand function]</li>
+<li>= g⁻¹(gx) [the rule for the function T<sub>g⁻¹</sub>]</li>
+<li>= (g⁻¹g)x [associativity]</li>
+<li>= ex = x [g⁻¹g = e, the identity element]</li></ul>
+<p>In the same way, (T<sub>g</sub>T<sub>g⁻¹</sub>)(x) = g(g⁻¹x) = (gg⁻¹)x = ex = x.</p>
+<p>So both orders give the identity function ε, and the function T<sub>g⁻¹</sub> is the inverse function of T<sub>g</sub>: (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to prove</summary><div class="cb">
+<p>This problem uses functions that Gallian builds in the proof of Theorem 6.1 (Cayley's Theorem). Here's what each symbol means.</p>
+<ul><li><strong>G</strong> is any group, and <strong>e</strong> is its identity element (the "do nothing" element): for every x in G, ex = x.</li>
+<li><strong>g⁻¹</strong> is the inverse element of g (its "undo"): g · g⁻¹ = e and g⁻¹ · g = e.</li>
+<li><strong>T<sub>g</sub></strong>, said "T sub g", is a function from G to G. The little g underneath (the subscript) tells you which element it uses. Its rule is:</li></ul><div class="math">T<sub>g</sub>(x) = gx</div><div class="read"><span>Read it as:</span> "the function T sub g takes any element x and multiplies it by g on the left."</div><p>So there's one function for every element of G: the function T<sub>e</sub> uses e, the function T<sub>g</sub> uses g, and the function T<sub>g⁻¹</sub> uses g⁻¹.</p>
+<p><strong>Words that mean the same thing.</strong> A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output. If T<sub>g</sub>(x) = y, then the function T<sub>g</sub> <strong>sends</strong> x to y, x <strong>gets mapped to</strong> y, the <strong>image</strong> of x is y, and x <strong>lands on</strong> y (our picture word).</p>
+<p><strong>Three new ideas about functions</strong></p>
+<p><strong>1. The identity function, ε.</strong> ε is the Greek letter epsilon, said "EP-sih-lon". ε is the "do nothing" function: it sends every element to itself.</p><div class="math">ε(x) = x for every x in G</div><div class="read"><span>Read it as:</span> "the identity function ε leaves every element where it is."</div><p>It plays the same part for functions that the identity element e plays for elements.</p>
+<p><strong>2. Doing one function after another (composition).</strong> T<sub>g</sub>T<sub>h</sub> means: do the function T<sub>h</sub> first, then do the function T<sub>g</sub> to the result. We read it right to left.</p><div class="math">(T<sub>g</sub>T<sub>h</sub>)(x) = T<sub>g</sub>(T<sub>h</sub>(x))</div><div class="read"><span>Read it as:</span> "apply the function T sub h to x, then apply the function T sub g to what comes out."</div><p><strong>3. The inverse function.</strong> The inverse of a function is the function that undoes it, whichever one you do first:</p><div class="math">(T<sub>g</sub>)⁻¹ is the function with T<sub>g</sub>(T<sub>g</sub>)⁻¹ = ε and (T<sub>g</sub>)⁻¹T<sub>g</sub> = ε</div><div class="read"><span>Read it as:</span> "doing the function T sub g and its inverse function, in either order, is the same as doing the identity function ε."</div><p><strong>When are two functions equal?</strong> Two functions are the same function when they send every element to the same place. So to show two functions are equal, we check what they do to every element x.</p><div class="remind"><div class="rt">Careful: this problem has two different identities</div><table class="cmp"><tr><th></th><th>The identity element</th><th>The identity function</th></tr><tr><td class=l><strong>What it is</strong></td><td class=l>an element of the group</td><td class=l>a function from the group to itself</td></tr><tr><td class=l><strong>Symbol</strong></td><td class=l>e (in U(10), it's the number 1)</td><td class=l>ε (epsilon)</td></tr><tr><td class=l><strong>What it does</strong></td><td class=l>multiplying by it changes nothing: e · x = x</td><td class=l>applying it changes nothing: ε(x) = x</td></tr><tr><td class=l><strong>Plain words</strong></td><td class=l>the "do nothing" element</td><td class=l>the "do nothing" function</td></tr></table><p>They're connected, and that's exactly what Part 1 proves: the function T<sub>e</sub>, which multiplies by the identity element e, turns out to be the identity function ε.</p></div><div class="note"><div class="nt">Two levels: functions and elements</div><table class="cmp"><tr><th>Level</th><th>What lives there</th><th>In U(10)</th></tr><tr><td class=l>Function level</td><td class=l>the functions T₁, T₃, T₇, T₉, the identity function ε</td><td class=l>the function T₃ multiplies its input by 3</td></tr><tr><td class=l>Element level</td><td class=l>the elements 1, 3, 7, 9, the identity element 1</td><td class=l>the element 3 is one input</td></tr></table><p>This whole problem is about functions. The elements are how we test them: we feed a function every input and see what comes out.</p></div><p><strong>What we're given:</strong> a group G with identity element e, and for each g in G, the function T<sub>g</sub>(x) = gx.</p>
+<p><strong>What we have to prove:</strong> two things.</p>
+<ul><li><strong>Part 1:</strong> the function T<sub>e</sub> is the identity function. In symbols, T<sub>e</sub> = ε.</li>
+<li><strong>Part 2:</strong> the inverse function of T<sub>g</sub> is the function T<sub>g⁻¹</sub>. In symbols, (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub>.</li></ul></div></details><details class="sub2"><summary>Warm-up: the whole problem in one small group, U(10)</summary><div class="cb"><div class="remind"><div class="rt">This is a warm-up, not the proof</div><p>This section works through both parts of the problem in one small example, so you can see what the two facts look like with real numbers. If you're already comfortable with the functions T<sub>g</sub>, feel free to skip it and go straight to Part 1. The proof itself starts there.</p></div>
+<p>U(10) = {1, 3, 7, 9} under multiplication mod 10. The identity element of U(10) is the number 1, because multiplying by 1 changes nothing: 1 · 3 = 3, for example. So in U(10), e is 1, and T<sub>e</sub> is T₁.</p>
+<p><strong>The three functions we'll use, spelled out.</strong> Each one comes from the rule T<sub>g</sub>(x) = gx, with a specific element of U(10) in place of g.</p><div class="blk"><div class="bt">The function T₁: put g = 1</div><div class="math">T₁(x) = 1 · x</div></div><div class="read"><span>Read it as:</span> "the function T sub 1 multiplies x by 1."</div><div class="blk"><div class="bt">The function T₃: put g = 3</div><div class="math">T₃(x) = 3 · x (mod 10)</div></div><div class="read"><span>Read it as:</span> "the function T sub 3 multiplies x by 3, then keeps the remainder after dividing by 10."</div><div class="blk"><div class="bt">The function T₇: put g = 7</div><div class="math">T₇(x) = 7 · x (mod 10)</div></div><div class="read"><span>Read it as:</span> "the function T sub 7 multiplies x by 7, then keeps the remainder after dividing by 10."</div><p><strong>Working out one row: the function T₃ on each element</strong></p><table class="cmp"><tr><th>x</th><th>3 · x</th><th>Remainder mod 10</th><th>So T₃(x) =</th></tr><tr><td>1</td><td>3 · 1 = 3</td><td>3</td><td>3</td></tr><tr><td>3</td><td>3 · 3 = 9</td><td>9</td><td>9</td></tr><tr><td>7</td><td>3 · 7 = 21</td><td>1, because 21 ÷ 10 is 2 with remainder 1</td><td>1</td></tr><tr><td>9</td><td>3 · 9 = 27</td><td>7, because 27 ÷ 10 is 2 with remainder 7</td><td>7</td></tr></table><p>The rows for the functions T₁ and T₇ are worked out the same way. Here are all three:</p><table class="cmp"><tr><th>x</th><th>1</th><th>3</th><th>7</th><th>9</th></tr><tr><td><strong>T₁(x) = 1 · x</strong></td><td>1</td><td>3</td><td>7</td><td>9</td></tr><tr><td><strong>T₃(x) = 3 · x</strong></td><td>3</td><td>9</td><td>1</td><td>7</td></tr><tr><td><strong>T₇(x) = 7 · x</strong></td><td>7</td><td>1</td><td>9</td><td>3</td></tr></table><h3>Part 1 in U(10): the function T₁</h3><p>Look at the T₁ row: 1, 3, 7, 9 come out as 1, 3, 7, 9. The function T₁ leaves every element where it is, which is exactly what the identity function ε does.</p><p class="result"><strong>Result:</strong> in U(10), the function T₁ (that is, T<sub>e</sub>) is the identity function ε.</p><h3>Part 2 in U(10): the functions T₃ and T₇</h3><p><strong>The plan.</strong> We want to see that the function T₃ has an undo, and that the undo is the function T₇. In order:</p>
+<ol><li>At the element level, find the inverse element of 3 in U(10): the number you multiply 3 by to get the identity element, 1.</li>
+<li>At the function level, check that the function T₇ undoes the function T₃, by feeding each input through both functions, in both orders.</li></ol><div class="blk"><div class="bt">Step 1: finding 3⁻¹ in U(10)</div><div class="math">3 · 7 = 21</div><div class="math">21 = 1 (mod 10)</div><div class="math">3⁻¹ = 7</div><p class="because">Because 21 ÷ 10 is 2 with remainder 1, so 7 times 3 gives the identity element, 1.</p></div><div class="read"><span>Read it as:</span> "the element 7 undoes the element 3 in U(10)." So the function T₇ should undo the function T₃.</div><p><strong>Step 2, order 1: the function T₃ first, then the function T₇</strong></p><p>In composition notation, this is T₇T₃, read right to left: T₃ acts first.</p><div class="math">(T₇T₃)(x) = T₇(T₃(x))</div><div class="read"><span>Read it as:</span> "apply the function T sub 3 to x, then apply the function T sub 7 to what comes out."</div><table class="cmp"><tr><th>x</th><th>T₃(x) = 3 · x</th><th>T₇ of that = 7 · (3x)</th><th>Back to x?</th></tr><tr><td>1</td><td>3</td><td>21 = 1</td><td>✓</td></tr><tr><td>3</td><td>9</td><td>63 = 3</td><td>✓</td></tr><tr><td>7</td><td>21 = 1</td><td>7</td><td>✓</td></tr><tr><td>9</td><td>27 = 7</td><td>49 = 9</td><td>✓</td></tr></table><p><strong>Step 2, order 2: the function T₇ first, then the function T₃</strong></p><p>In composition notation, this is T₃T₇, read right to left: T₇ acts first.</p><div class="math">(T₃T₇)(x) = T₃(T₇(x))</div><div class="read"><span>Read it as:</span> "apply the function T sub 7 to x, then apply the function T sub 3 to what comes out."</div><table class="cmp"><tr><th>x</th><th>T₇(x) = 7 · x</th><th>T₃ of that = 3 · (7x)</th><th>Back to x?</th></tr><tr><td>1</td><td>7</td><td>21 = 1</td><td>✓</td></tr><tr><td>3</td><td>21 = 1</td><td>3</td><td>✓</td></tr><tr><td>7</td><td>49 = 9</td><td>27 = 7</td><td>✓</td></tr><tr><td>9</td><td>63 = 3</td><td>9</td><td>✓</td></tr></table><p class="result"><strong>Result:</strong> in both orders every element comes back to itself. So the function T₇ is the inverse function of T₃.</p><p><strong>What the warm-up showed.</strong> Multiplying by the identity element does nothing, so the function T₁ is ε. And multiplying by 3 and then by 7 is the same as multiplying by 7 · 3 = 21 = 1, so the function T₇ undoes the function T₃. Now we prove both facts for every element of every group.</p></div></details><details class="sub2"><summary>Part 1: Show that the function T<sub>e</sub> is the identity function ε</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove two facts about functions: the function T<sub>e</sub> is the identity function ε, and the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>.</li><li><strong>Done so far:</strong> nothing yet (the warm-up was only an example).</li><li><strong>Now:</strong> Part 1, at the function level: show that the function T<sub>e</sub> is the identity function ε.</li></ul></div><p class="goal"><strong>Goal:</strong> show that the mapping T<sub>e</sub> hands back every input unchanged, which is exactly what the identity function ε does.</p><p><strong>Why we use letters.</strong> The problem is about every group G, so we can't check a table of numbers. We write x for "any input" and work with the rule itself. (In the warm-up, this was the function T₁ in U(10).)</p><p><strong>Why this step.</strong> Two functions are equal when they give the same output for every input. So we feed the function T<sub>e</sub> any input x and see what comes out.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td>T<sub>e</sub>(x) = ex</td><td class=l>The rule for the function T<sub>e</sub>: multiply on the left by e</td></tr><tr><td>ex = x</td><td class=l>e is the identity element of G, so multiplying by it changes nothing</td></tr><tr><td>T<sub>e</sub>(x) = x</td><td class=l>Put the two lines together</td></tr></table><div class="read"><span>Read it as:</span> "the function T sub e leaves every input x where it is."</div><p class="result"><strong>Result:</strong> the function T<sub>e</sub> hands back every input unchanged, so it is the identity function ε.</p><p><strong>Back to the two levels.</strong> We checked elements, one input x at a time, to learn a fact about functions: the function T<sub>e</sub> and the identity function ε are the same function.</p></div></details><details class="sub2"><summary>Part 2: Show that (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub></summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove two facts about functions: the function T<sub>e</sub> is the identity function ε, and the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>.</li><li><strong>Done so far:</strong> Part 1: the function T<sub>e</sub> is the identity function ε.</li><li><strong>Now:</strong> Part 2, at the function level: show that the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>, in both orders.</li></ul></div><p><strong>Reminder: two levels.</strong> Part 2 is a statement about functions: the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>. We check it at the element level, by feeding the functions any input x and watching it come back. (In the warm-up, this was the function T₇ undoing the function T₃ in U(10).)</p><p class="goal"><strong>Goal:</strong> show that the function T<sub>g⁻¹</sub> undoes the function T<sub>g</sub>.</p><p><strong>Reminder: what "inverse function" means.</strong> A function undoes another one when doing one and then the other gets you back where you started, in either order. In official terms, f⁻¹ is the <strong>inverse function</strong> of f when both of these hold:</p>
+<ul><li>f⁻¹ after f is the identity function ε.</li><li>f after f⁻¹ is the identity function ε.</li></ul>
+<p>So Part 2 is really two checks: the function T<sub>g⁻¹</sub> after the function T<sub>g</sub> gives ε, and the function T<sub>g</sub> after the function T<sub>g⁻¹</sub> gives ε.</p><p><strong>Order 1: the function T<sub>g⁻¹</sub> after the function T<sub>g</sub></strong></p><p>In composition notation, this is written:</p><div class="math">T<sub>g⁻¹</sub>T<sub>g</sub></div><div class="read"><span>Read it as:</span> "do the function T sub g first, then the function T sub g-inverse." Composition is read right to left: the function on the right acts first.</div><div class="math">(T<sub>g⁻¹</sub>T<sub>g</sub>)(x) = T<sub>g⁻¹</sub>(T<sub>g</sub>(x))</div><div class="read"><span>Read it as:</span> "feed x into the right-hand function first, then feed what comes out into the left-hand function."</div><p>Here is that worked out, one change per line:</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td>(T<sub>g⁻¹</sub>T<sub>g</sub>)(x) = T<sub>g⁻¹</sub>(T<sub>g</sub>(x))</td><td class=l>Doing one function after another: do the right one first</td></tr><tr><td>= T<sub>g⁻¹</sub>(gx)</td><td class=l>The rule for the function T<sub>g</sub>: multiply on the left by g</td></tr><tr><td>= g⁻¹(gx)</td><td class=l>The rule for the function T<sub>g⁻¹</sub>: multiply on the left by g⁻¹</td></tr><tr><td>= (g⁻¹g)x</td><td class=l>Associativity: we can move the brackets</td></tr><tr><td>= ex</td><td class=l>g⁻¹g = e, the identity element of G</td></tr><tr><td>= x</td><td class=l>Multiplying by the identity element changes nothing</td></tr><tr><td>= ε(x)</td><td class=l>The identity function ε hands back its input</td></tr></table><div class="read"><span>Read it as:</span> "doing the function T sub g and then the function T sub g-inverse hands back every x unchanged, so it's the identity function ε."</div><p><strong>Order 2: the function T<sub>g</sub> after the function T<sub>g⁻¹</sub></strong></p><p>In composition notation, this is written:</p><div class="math">T<sub>g</sub>T<sub>g⁻¹</sub></div><div class="read"><span>Read it as:</span> "do the function T sub g-inverse first, then the function T sub g." Again, read right to left.</div><div class="math">(T<sub>g</sub>T<sub>g⁻¹</sub>)(x) = T<sub>g</sub>(T<sub>g⁻¹</sub>(x))</div><div class="read"><span>Read it as:</span> "feed x into the right-hand function first, then feed what comes out into the left-hand function."</div><p>Here is that worked out, one change per line:</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td>(T<sub>g</sub>T<sub>g⁻¹</sub>)(x) = T<sub>g</sub>(T<sub>g⁻¹</sub>(x))</td><td class=l>Do the right one first</td></tr><tr><td>= T<sub>g</sub>(g⁻¹x)</td><td class=l>The rule for the function T<sub>g⁻¹</sub></td></tr><tr><td>= g(g⁻¹x)</td><td class=l>The rule for the function T<sub>g</sub></td></tr><tr><td>= (gg⁻¹)x</td><td class=l>Associativity</td></tr><tr><td>= ex</td><td class=l>gg⁻¹ = e, the identity element of G</td></tr><tr><td>= x</td><td class=l>Multiplying by the identity element changes nothing</td></tr><tr><td>= ε(x)</td><td class=l>The identity function ε hands back its input</td></tr></table><div class="read"><span>Read it as:</span> "doing the function T sub g-inverse and then the function T sub g also hands back every x unchanged."</div><p class="result"><strong>Result:</strong> both orders give the identity function ε. So the function T<sub>g⁻¹</sub> is the inverse function of T<sub>g</sub>:</p><div class="math">(T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub></div><div class="read"><span>Read it as:</span> "to undo multiplying by g, multiply by the inverse element of g." ∎</div><p><strong>Back to the two levels.</strong> Again we tested elements, one input x at a time, to learn a fact about functions: the function T<sub>g⁻¹</sub> and the inverse function of T<sub>g</sub> are the same function.</p><div class="note"><div class="nt">Notice</div><p>The same steps show a more general fact from the proof of Cayley's Theorem (Theorem 6.1): doing the function T<sub>h</sub> and then the function T<sub>g</sub> is the same as the function T<sub>gh</sub>. Part 2 is the special case where h is g⁻¹, since T<sub>gg⁻¹</sub> is T<sub>e</sub>, and Part 1 showed T<sub>e</sub> = ε.</p></div></div></details><div class="concl"><p><strong>Conclusion.</strong> Both parts are proved:</p><div class="math">T<sub>e</sub> = ε  and  (T<sub>g</sub>)⁻¹ = T<sub>g⁻¹</sub></div><div class="read"><span>Read it as:</span> "multiplying by the identity element is the identity function, and multiplying by g⁻¹ undoes multiplying by g." ∎</div></div></div></details>
+</body></html>

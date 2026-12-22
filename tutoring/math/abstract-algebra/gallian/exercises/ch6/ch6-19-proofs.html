@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 19: the permutations fixing 1 and those fixing 2 are isomorphic</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 19</span></nav>
+
+<h1>Chapter 6, Problem 19</h1>
+<p class="lead">Let H = {β ∈ S₅ | β(1) = 1} and K = {β ∈ S₅ | β(2) = 2}. Prove that H is isomorphic to K. Is the same true if S₅ is replaced by Sₙ, where n ≥ 3? (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: what map to use</summary><div class="cb"><p>This problem asks you to invent an isomorphism from H to K. Here's where to start.</p>
+<ol>
+<li><strong>H and K differ only by the labels 1 and 2.</strong> A permutation in H keeps 1 in place, and one in K keeps 2 in place. So if we swap the names "1" and "2", H should turn into K.</li>
+<li><strong>The book’s way to rename labels is a sandwich.</strong> Put β between two copies of the swap (12): φ(β) = (12)β(12). This is the inner automorphism induced by (12), which the book writes φ₍₁₂₎.</li>
+<li><strong>Then check the usual list:</strong> φ(β) lands in K, φ is one-to-one, onto, and keeps the operation. Nothing in the argument uses the number 5, so it works in every Sₙ with n ≥ 3.</li>
+</ol></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want an isomorphism from H, the permutations of {1, 2, 3, 4, 5} that keep 1 in place, to K, the ones that keep 2 in place.</li>
+<li>The idea is to swap the roles of 1 and 2, so we define φ(β) = (12)β(12), which first swaps 1 and 2, then does β, then swaps 1 and 2 back.</li>
+<li>If β keeps 1 in place, then φ(β) sends 2 to 1, then 1 to 1, then 1 to 2, so φ(β) keeps 2 in place and lands in K.</li>
+<li>φ is one-to-one because (12)α(12) = (12)β(12) gives α = β after cancelling (12) on both sides, and it is onto because any γ in K comes from (12)γ(12), which is in H.</li>
+<li>φ keeps the operation because (12)(12) is the identity, so (12)αβ(12) = (12)α(12)(12)β(12) = φ(α)φ(β), and so φ is an isomorphism and H ≈ K.</li>
+<li>Nothing in this argument used the number 5, so the same map shows that the two subgroups are isomorphic in Sₙ for every n ≥ 3.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Define</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(β) = (12)β(12) for β in H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Lands in K</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(β)(2) = (12)(β((12)(2))) = (12)(β(1)) = (12)(1) = 2.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">One-to-one</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">(12)α(12) = (12)β(12) ⇒ α = β [Theorem 2.2, cancellation].</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Onto</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">For γ ∈ K, β = (12)γ(12) ∈ H and φ(β) = γ, since (12)(12) = (1).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Operation</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(αβ) = (12)α(12)(12)β(12) = φ(α)φ(β).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">H ≈ K. The proof never uses 5, so it holds in Sₙ for all n ≥ 3. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Define φ: H → K by φ(β) = (12)β(12). If β(1) = 1, then φ(β)(2) = (12)β(1) = (12)(1) = 2, so φ(β) ∈ K. By cancellation, φ is one-to-one. For γ ∈ K, the permutation (12)γ(12) fixes 1, and φ((12)γ(12)) = γ because (12)² = (1), so φ is onto. Finally, φ(αβ) = (12)α(12)(12)β(12) = φ(α)φ(β). Thus H ≈ K. The argument never uses n = 5, so the same is true in Sₙ for every n ≥ 3. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> S₅ is the group of all permutations of {1, 2, 3, 4, 5}. (12) is the permutation that swaps 1 and 2. (1) is the identity permutation, which moves nothing (the book also writes it ε). Products are read right to left, as in the book: (12)β(12) means "do (12), then β, then (12)". φ(β)(2) means "where the permutation φ(β) sends 2". ⇒ means "so" or "implies".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Define</em> φ(β) = (12)β(12) for each β in H.</p>
+<p><em>φ(β) is in K.</em> Let β be in H, so β(1) = 1. Following 2 through the three moves, right to left:</p>
+<ul><li>(12) sends 2 to 1</li><li>β sends 1 to 1 [β is in H]</li><li>(12) sends 1 to 2</li></ul>
+<p>So φ(β)(2) = 2, and φ(β) is in K.</p>
+<p><em>φ is one-to-one.</em> If φ(α) = φ(β), then (12)α(12) = (12)β(12), and cancelling (12) on the left and on the right gives α = β [Theorem 2.2, cancellation].</p>
+<p><em>φ is onto.</em> Let γ be in K, so γ(2) = 2. Then β = (12)γ(12) sends 1 to 2, 2 to 2, 2 to 1, so β(1) = 1 and β is in H. And φ(β) = (12)(12)γ(12)(12) = (1)γ(1) = γ [(12)(12) = (1), since swapping twice changes nothing].</p>
+<p><em>φ keeps the operation.</em> For α, β in H:</p>
+<ul><li>φ(αβ) = (12)αβ(12) [definition of φ]</li>
+<li>= (12)α(1)β(12) [inserting the identity (1) changes nothing]</li>
+<li>= (12)α(12)(12)β(12) [(1) = (12)(12)]</li>
+<li>= φ(α)φ(β) [definition of φ]</li></ul>
+<p>So φ is an isomorphism and H ≈ K.</p>
+<p><em>Sₙ.</em> None of these steps used the number 5, so the same map works in Sₙ for every n ≥ 3: yes, the same is true. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li><strong>S₅</strong>, said "ess five", is the group of all <strong>permutations</strong> of {1, 2, 3, 4, 5}: all ways to rearrange the five numbers. A permutation is a one-to-one and onto function from {1, …, 5} to itself.</li>
+<li><strong>Cycle notation.</strong> (243) means 2 goes to 4, 4 goes to 3, and 3 goes back to 2. Numbers not written (here 1 and 5) stay put. (12) swaps 1 and 2. (1) is the identity permutation, which moves nothing.</li>
+<li><strong>β(1)</strong> (β is the Greek letter beta, said "BAY-tuh") means "where the permutation β sends 1".</li>
+<li><strong>Products are read right to left</strong>, as in the book: αβ means "do β first, then α", because (αβ)(x) = α(β(x)).</li>
+<li><strong>H = {β ∈ S₅ | β(1) = 1}</strong> is read "H is the set of β in S₅ such that β of 1 equals 1": the permutations that keep 1 in place. <strong>K = {β ∈ S₅ | β(2) = 2}</strong> is the set that keeps 2 in place. Both are subgroups of S₅.</li>
+<li><strong>H ≈ K</strong> means there is an isomorphism from H to K: a function that is one-to-one, onto, and keeps the operation.</li></ul><p><strong>What we're given:</strong> the subgroups H and K of S₅.</p>
+<p><strong>What we have to show:</strong> (1) H ≈ K, and (2) whether the same is true in Sₙ for n ≥ 3. Our answer to (2) is yes.</p></div></details><details class="sub2"><summary>Warm-up: one concrete permutation (skip if you like)</summary><div class="cb"><p>This section works one concrete permutation through the map, so you can see what it does. You can skip it.</p><p>Take β = (243). It sends 2 to 4, 4 to 3, 3 to 2, and keeps 1 and 5 in place. Since β(1) = 1, β is in H. Let's compute φ(β) = (12)β(12) by following each number through the three moves, <strong>right to left</strong>: first (12), then β, then (12).</p><table class="cmp"><tr><th>Start</th><th>after (12)</th><th>after β</th><th>after (12)</th></tr><tr><td>1</td><td>2</td><td>4</td><td><strong>4</strong></td></tr><tr><td>2</td><td>1</td><td>1</td><td><strong>2</strong></td></tr><tr><td>3</td><td>3</td><td>2</td><td><strong>1</strong></td></tr><tr><td>4</td><td>4</td><td>3</td><td><strong>3</strong></td></tr><tr><td>5</td><td>5</td><td>5</td><td><strong>5</strong></td></tr></table><p>Reading the last column: 1 goes to 4, 4 goes to 3, 3 goes to 1, and 2 and 5 stay put.</p><div class="math">φ((243)) = (12)(243)(12) = (143)</div><div class="read"><span>Read it as:</span> "sandwiching (243) between two swaps of 1 and 2 gives (143)": the 2 in (243) has been renamed 1.</div><p>And (143) keeps 2 in place, so it is in K, just as we wanted. The map really does rename 1 as 2 and 2 as 1.</p></div></details><details class="sub2"><summary>Step 1: the map, and why it lands in K</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that H, the permutations in S₅ that keep 1 in place, is isomorphic to K, the permutations in S₅ that keep 2 in place, and decide whether the same is true in Sₙ for n ≥ 3.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we choose a map from H to K and check its outputs are in K.</li></ul></div><p class="goal"><strong>Goal:</strong> define φ and show φ(β) keeps 2 in place whenever β keeps 1 in place.</p><div class="try"><div class="tt">Try this first</div><p>A permutation in H "doesn't touch 1". We want a permutation that "doesn't touch 2". If you could rename the numbers before and after, what would you do?</p></div><details class="sub2"><summary>Answer (tap to open)</summary><div class="cb"><p>Swap 1 and 2 before doing β, and swap them back afterwards. Then the spot β leaves alone becomes 2 instead of 1.</p></div></details><p>We call the map <strong>φ</strong> (the Greek letter phi, said "fee" or "fy"), the book’s usual letter for an isomorphism:</p><div class="math">φ(β) = (12)β(12)</div><div class="read"><span>Read it as:</span> "phi of beta is: swap 1 and 2, do β, swap 1 and 2 again" (right to left).</div><p><strong>Does φ(β) keep 2 in place?</strong> Follow 2 through the three moves, right to left.</p><div class="blk"><div class="bt">Move 1: the first (12)</div><div class="math">(12) sends 2 to 1</div></div><div class="blk"><div class="bt">Move 2: β</div><div class="math">β sends 1 to 1</div><p class="because">β is in H, so it keeps 1 in place.</p></div><div class="blk"><div class="bt">Move 3: the last (12)</div><div class="math">(12) sends 1 to 2</div></div><div class="math">φ(β)(2) = 2</div><div class="read"><span>Read it as:</span> "φ(β) sends 2 to 2."</div><div class="note"><div class="nt">Notice</div><p>φ is the book’s <strong>inner automorphism induced by (12)</strong>, φ₍₁₂₎(x) = (12)x(12)⁻¹, because (12)⁻¹ = (12) (swapping twice changes nothing). Here we only use it on the permutations in H.</p></div><p class="result"><strong>Result:</strong> φ is a function from H to K.</p></div></details><details class="sub2"><summary>Step 2: φ is one-to-one</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that H, the permutations in S₅ that keep 1 in place, is isomorphic to K, the permutations in S₅ that keep 2 in place, and decide whether the same is true in Sₙ for n ≥ 3.</li><li><strong>Done so far:</strong> Step 1: φ(β) = (12)β(12) sends H into K.</li><li><strong>Now:</strong> the first of the three checks, which are: one-to-one, onto, keeps the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> if φ(α) = φ(β), show α = β.</p><div class="blk"><div class="bt">Move 1: what we assume</div><div class="math">(12)α(12) = (12)β(12)</div></div><div class="blk"><div class="bt">Move 2: cancel (12) on the left</div><div class="math">α(12) = β(12)</div><p class="because">Theorem 2.2 (cancellation): in a group, ga = gb gives a = b.</p></div><div class="blk"><div class="bt">Move 3: cancel (12) on the right</div><div class="math">α = β</div><p class="because">cancellation again, ag = bg gives a = b.</p></div><p class="result"><strong>Result:</strong> φ is one-to-one.</p></div></details><details class="sub2"><summary>Step 3: φ is onto</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that H, the permutations in S₅ that keep 1 in place, is isomorphic to K, the permutations in S₅ that keep 2 in place, and decide whether the same is true in Sₙ for n ≥ 3.</li><li><strong>Done so far:</strong> Step 2: φ is one-to-one.</li><li><strong>Now:</strong> the second check: onto.</li></ul></div><p class="goal"><strong>Goal:</strong> for any γ in K, find β in H with φ(β) = γ.</p><p>Here γ (gamma, said "GAM-uh") is a permutation that keeps 2 in place. To undo the renaming, use the same sandwich again.</p><div class="math">β = (12)γ(12)</div><div class="blk"><div class="bt">β is in H: follow 1, right to left</div><div class="math">(12) sends 1 to 2</div><div class="math">γ sends 2 to 2</div><div class="math">(12) sends 2 to 1</div><p class="because">so β(1) = 1.</p></div><div class="blk"><div class="bt">φ(β) = γ</div><div class="math">φ(β) = (12)(12)γ(12)(12)</div><div class="math">= (1) γ (1)</div><div class="math">= γ</div><p class="because">(12)(12) = (1), since swapping 1 and 2 twice changes nothing.</p></div><p class="result"><strong>Result:</strong> φ is onto.</p></div></details><details class="sub2"><summary>Step 4: φ keeps the operation</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that H, the permutations in S₅ that keep 1 in place, is isomorphic to K, the permutations in S₅ that keep 2 in place, and decide whether the same is true in Sₙ for n ≥ 3.</li><li><strong>Done so far:</strong> Steps 2 and 3: φ is one-to-one and onto.</li><li><strong>Now:</strong> the last check: φ keeps the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> show φ(αβ) = φ(α)φ(β) for α and β in H.</p><div class="blk"><div class="bt">Move 1: definition of φ</div><div class="math">φ(αβ) = (12)αβ(12)</div></div><div class="blk"><div class="bt">Move 2: insert the identity</div><div class="math">= (12)α(1)β(12)</div><p class="because">doing nothing in the middle changes nothing.</p></div><div class="blk"><div class="bt">Move 3: write (1) as (12)(12)</div><div class="math">= (12)α(12)(12)β(12)</div></div><div class="blk"><div class="bt">Move 4: group into two sandwiches</div><div class="math">= φ(α)φ(β)</div><p class="because">(12)α(12) is φ(α) and (12)β(12) is φ(β).</p></div><p class="result"><strong>Result:</strong> φ keeps the operation. So φ is an isomorphism and H ≈ K.</p></div></details><details class="sub2"><summary>Step 5: what about Sₙ for n ≥ 3?</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that H, the permutations in S₅ that keep 1 in place, is isomorphic to K, the permutations in S₅ that keep 2 in place, and decide whether the same is true in Sₙ for n ≥ 3.</li><li><strong>Done so far:</strong> Steps 1 to 4: H ≈ K in S₅.</li><li><strong>Now:</strong> the second question, about Sₙ.</li></ul></div><p class="goal"><strong>Goal:</strong> decide whether the same holds in Sₙ.</p><p>Look back at Steps 1 to 4. We used only these facts: (12) is a permutation, (12)(12) = (1), cancellation, and where 1 and 2 go. We never used that there are five numbers. So the same map φ(β) = (12)β(12) works in Sₙ.</p><p><strong>Example, n = 3.</strong> In S₃, H = {(1), (23)} and K = {(1), (13)}, and φ sends (23) to (12)(23)(12) = (13).</p><p class="result"><strong>Result:</strong> yes. For every n ≥ 3, the permutations keeping 1 in place form a group isomorphic to the permutations keeping 2 in place.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">H ≈ K, in S₅ and in every Sₙ with n ≥ 3</div><div class="read"><span>Read it as:</span> "Swapping the labels 1 and 2 before and after a permutation turns the ones that keep 1 in place into the ones that keep 2 in place, and respects products." ∎</div></div></div></details>
+</body></html>

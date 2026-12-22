@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 3: √x is an automorphism of R⁺</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.ln{margin:.7rem 0 .1rem}
+.rs{margin:0 0 .6rem 1rem;color:#444;font-size:.97rem}
+.rs b{font-family:system-ui,sans-serif;font-size:.85rem;color:#555}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 3</span></nav>
+
+<h1>Chapter 6, Problem 3</h1>
+<p class="lead">Let R⁺ be the group of positive real numbers under multiplication. Show that the mapping φ(x) = √x is an automorphism of R⁺. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to show that φ(x) = √x is an automorphism of R⁺, the positive real numbers under multiplication. That means showing φ is an isomorphism from R⁺ to itself.</li>
+<li>First we check that φ is a mapping from R⁺ to R⁺: every positive number has exactly one positive square root.</li>
+<li>Next we check that φ is one-to-one: if two positive numbers have the same square root, squaring both sides shows they're the same number.</li>
+<li>Then we check that φ is onto: any positive number y is the square root of y², and y² is positive too.</li>
+<li>Finally we check that φ is operation-preserving. The operation of R⁺ is multiplication, so we need √(ab) = √a · √b, which holds because √a · √b is positive and squares to ab. Since φ passes all four checks, φ is an automorphism of R⁺.</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Let φ: R⁺ → R⁺, φ(x) = √x. If √a = √b, then a = b, so φ is one-to-one. For y ∈ R⁺, φ(y²) = y, so φ is onto. And φ(ab) = √(ab) = √a √b = φ(a)φ(b). So φ is an automorphism of R⁺. ∎</p></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p>Define φ: R⁺ → R⁺ by φ(x) = √x, the positive square root of x.</p>
+<p><strong>Check 1, φ is a mapping into R⁺.</strong> Every positive real number x has exactly one positive square root, so φ(x) is a single element of R⁺.</p>
+<p><strong>Check 2, φ is one-to-one.</strong> Suppose φ(a) = φ(b).</p>
+<ul><li>√a = √b [definition of φ]</li><li>(√a)² = (√b)² [square both sides]</li><li>a = b [(√x)² = x]</li></ul>
+<p><strong>Check 3, φ is onto.</strong> Let y be in R⁺. Then y² is in R⁺ [a positive number times itself is positive].</p>
+<ul><li>φ(y²) = √(y²) [definition of φ]</li><li>√(y²) = y [y is positive]</li></ul>
+<p><strong>Check 4, φ is operation-preserving.</strong> The operation of R⁺ is multiplication, so we need φ(ab) = φ(a)φ(b).</p>
+<ul><li>φ(ab) = √(ab) [definition of φ]</li><li>√(ab) = √a · √b [√a · √b is positive and (√a · √b)² = ab]</li><li>√a · √b = φ(a)φ(b) [definition of φ]</li></ul>
+<p>So φ is a one-to-one, onto, operation-preserving mapping from R⁺ to R⁺. Therefore φ is an automorphism of R⁺. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to do</summary><div class="cb">
+<ul><li><strong>R⁺</strong> is the set of all positive real numbers, like 1, 4, 0.5, 2 and π. It doesn't include 0 or any negative numbers.</li>
+<li><strong>Under multiplication</strong> means the group combines two elements by multiplying them. So in R⁺, "combine 4 and 9" means 4 · 9 = 36. This is different from Z, where the integers combine with +.</li>
+<li><strong>The identity</strong> of R⁺ (the "do nothing" element) is 1, because multiplying by 1 changes nothing: 4 · 1 = 4. Notice it's 1 here, not 0, because the operation is multiplication.</li>
+<li><strong>The inverse</strong> of an element (its "undo") is 1 divided by it. For example, the inverse of 4 is 1/4, because 4 · (1/4) = 1, the identity.</li>
+<li><strong>An automorphism</strong> of a group is an isomorphism from the group to itself. It's a function that starts and lands in the same group, is one-to-one, is onto, and is operation-preserving.</li></ul>
+<p><strong>What we're given:</strong> the group R⁺ under multiplication, and the rule φ(x) = √x.</p>
+<p><strong>What we have to do:</strong> show that φ is an automorphism of R⁺. That means showing φ passes four checks, which are:</p>
+<ol><li>φ is a mapping (function) from R⁺ to R⁺.</li><li>φ is one-to-one (injective).</li><li>φ is onto (surjective).</li><li>φ is operation-preserving.</li></ol></div></details><details class="sub2"><summary>Words that mean the same thing</summary><div class="cb">
+<p>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output. Books switch between the three words all the time.</p>
+<p>Since φ(9) = 3, all of these say the same thing:</p>
+<ul><li>φ <strong>sends</strong> 9 to 3.</li><li>φ <strong>maps</strong> 9 to 3.</li><li>9 <strong>gets mapped to</strong> 3.</li><li>The <strong>image</strong> of 9 is 3.</li><li>9 <strong>lands on</strong> 3 (our picture word).</li></ul></div></details><details class="sub2"><summary>The rule in plain words</summary><div class="cb">
+<p>φ takes a positive number and gives back its square root.</p><div class="math">φ(x) = √x</div><div class="read"><span>Read it as:</span> "φ sends each positive real number x to its square root."</div>
+<p>Some examples:</p><ul><li>φ(9) = 3</li><li>φ(4) = 2</li><li>φ(1/4) = 1/2</li><li>φ(2) = √2, which is about 1.414</li></ul>
+<p>The symbol √ always means the positive square root. So φ(9) is 3, not −3.</p></div></details><details class="sub2"><summary>Check 1: φ is a mapping from R⁺ to R⁺</summary><div class="cb">
+<p><strong>Why we need this check.</strong> "From R⁺ to R⁺" says two things: φ has to work on every positive number we feed it (the domain, or starting side), and every answer has to be a positive number again (the codomain, or landing side). If φ ever gave a negative number, or no answer at all, it would leave the group.</p>
+<p>Try one number first:</p><div class="math">φ(9) = √9</div><p class="rs"><b>Reason:</b> the rule for φ.</p><div class="math">√9 = 3</div><p class="rs"><b>Reason:</b> 3 · 3 = 9, and 3 is positive.</p>
+<p>3 is a positive real number, so 9 gets mapped back into R⁺.</p>
+<p><strong>Now any positive number x.</strong> Every positive real number has exactly one positive square root. So φ(x) is one number, and it's positive. This is also why the problem uses only positive numbers: √(−4) isn't a real number, so φ wouldn't work on negatives at all.</p>
+<p>So φ passes check 1.</p></div></details><details class="sub2"><summary>Check 2: φ is one-to-one (injective)</summary><div class="cb">
+<div class="formal"><div class="ft">Official definition</div><p>For all a and b in R⁺, if φ(a) = φ(b), then a = b.</p></div><div class="read"><span>Read it as:</span> "no two different positive numbers get mapped to the same square root."</div>
+<p><strong>Try it with a number first.</strong> Which positive numbers get mapped to 3?</p><div class="math">φ(x) = 3</div><p class="rs"><b>Reason:</b> this is what we're looking for.</p><div class="math">√x = 3</div><p class="rs"><b>Reason:</b> φ(x) means √x.</p><div class="math">x = 9</div><p class="rs"><b>Reason:</b> square both sides, since squaring undoes the square root.</p>
+<p>Only 9 gets mapped to 3.</p>
+<p><strong>Now the general case.</strong> Suppose two positive numbers a and b get mapped to the same place.</p><div class="math">φ(a) = φ(b)</div><p class="rs"><b>Reason:</b> this is what we're supposing.</p><div class="read"><span>Read it as:</span> "a and b have the same image."</div><div class="math">√a = √b</div><p class="rs"><b>Reason:</b> φ(a) means √a, and φ(b) means √b.</p><div class="math">(√a)² = (√b)²</div><p class="rs"><b>Reason:</b> square both sides.</p><div class="math">a = b</div><p class="rs"><b>Reason:</b> squaring a square root gives back the number you started with.</p><div class="read"><span>Read it as:</span> "a and b were the same number all along."</div>
+<p>So φ passes check 2.</p></div></details><details class="sub2"><summary>Check 3: φ is onto (surjective)</summary><div class="cb">
+<div class="formal"><div class="ft">Official definition</div><p>For every y in R⁺, there is some x in R⁺ with φ(x) = y.</p></div><div class="read"><span>Read it as:</span> "every positive number is the image of some positive number" (every positive number gets landed on).</div>
+<p><strong>Why we need this check.</strong> Check 2 (one-to-one) showed that no two numbers share an image. Check 3 is the other half: no positive number is left out. Together they mean φ pairs up R⁺ with itself, one for one.</p>
+<p><strong>Try it with a number first.</strong> Pick the positive number 3. Which positive number gets mapped to 3?</p><div class="math">φ(x) = 3</div><p class="rs"><b>Reason:</b> this is what we're looking for.</p><div class="math">√x = 3</div><p class="rs"><b>Reason:</b> φ(x) means √x.</p><div class="math">x = 9</div><p class="rs"><b>Reason:</b> square both sides.</p>
+<p>9 is a positive real number, so it's in R⁺ (the starting side). So 3 is reached.</p>
+<p><strong>Now any positive number y.</strong> The example shows the trick: to get mapped to y, start from y². Let's check that it works.</p><div class="math">φ(y²) = √(y²)</div><p class="rs"><b>Reason:</b> φ(x) means √x, with x = y².</p><div class="math">√(y²) = y</div><p class="rs"><b>Reason:</b> y is positive, and the positive square root of y² is y.</p><div class="read"><span>Read it as:</span> "the number y² gets mapped exactly to y."</div>
+<p>Two more things to make sure of:</p>
+<ul><li><strong>y² is in R⁺.</strong> A positive number times itself is positive, so y² really is in the starting side.</li>
+<li><strong>Why "y is positive" matters.</strong> For a negative number this would break: √((−3)²) = √9 = 3, not −3. Because every y in R⁺ is positive, we're safe.</li></ul>
+<p>So every positive number is reached, and φ passes check 3.</p></div></details><details class="sub2"><summary>Check 4: φ is operation-preserving</summary><div class="cb">
+<p><strong>Why we need this check at all.</strong> Checks 1 to 3 (φ is a mapping, φ is one-to-one, φ is onto) only show that φ pairs up the elements of R⁺ with themselves, one for one. A group is more than its elements, though. It also has a way of combining them, called its operation. For φ to be an automorphism, the pairing has to respect that combining too.</p>
+<p><strong>How the definition is written in general.</strong> Each group has its own operation, and in general the starting group and the landing group can have different ones. Some books show this with a different symbol for each group:</p><div class="math">φ(a ∗ b) = φ(a) ⋄ φ(b)</div><div class="read"><span>Read it as:</span> "combine a and b using the starting group's operation ∗, then apply φ. You get the same answer as applying φ to a and b first, then combining them with the landing group's operation ⋄."</div>
+<ul><li><strong>Left side, φ(a ∗ b):</strong> a and b are combined in the starting group (the domain). Only then does φ map the result.</li>
+<li><strong>Right side, φ(a) ⋄ φ(b):</strong> φ maps a and b first, and the images are combined in the landing group (the codomain).</li></ul>
+<p>Gallian drops the symbols and writes φ(ab) = φ(a)φ(b). Writing two things side by side means "use whichever group's operation they live in."</p>
+<p><strong>What that means here.</strong> An automorphism starts and lands in the same group, so both ∗ and ⋄ are the operation of R⁺, which is multiplication. The definition becomes:</p><div class="math">φ(a · b) = φ(a) · φ(b)</div><div class="read"><span>Read it as:</span> "multiply first and then take the square root, or take square roots first and then multiply. The answers have to match."</div>
+<p>In this problem, Gallian's side-by-side writing φ(ab) = φ(a)φ(b) is literally multiplication, because that's the operation of R⁺.</p>
+<p><strong>Try it with numbers first: a = 4 and b = 9.</strong></p>
+<p>Left side (multiply in R⁺, then map):</p><div class="math">φ(4 · 9) = φ(36)</div><p class="rs"><b>Reason:</b> multiply first, and 4 · 9 = 36.</p><div class="math">φ(36) = 6</div><p class="rs"><b>Reason:</b> √36 = 6.</p><p>Right side (map, then multiply in R⁺):</p><div class="math">φ(4) · φ(9) = 2 · 3</div><p class="rs"><b>Reason:</b> √4 = 2 and √9 = 3.</p><div class="math">2 · 3 = 6</div><p class="rs"><b>Reason:</b> multiply.</p>
+<p>Both sides give 6.</p>
+<p><strong>Now for any positive numbers a and b.</strong> We want to show √(ab) = √a · √b. Here's one way to see it. √(ab) means "the positive number whose square is ab." So we check that √a · √b is a positive number whose square is ab.</p><div class="math">(√a · √b)² = (√a · √b) · (√a · √b)</div><p class="rs"><b>Reason:</b> squaring means multiplying a number by itself.</p><div class="math">(√a · √b) · (√a · √b) = (√a · √a) · (√b · √b)</div><p class="rs"><b>Reason:</b> in multiplication of real numbers, we can reorder and regroup the factors.</p><div class="math">(√a · √a) · (√b · √b) = a · b</div><p class="rs"><b>Reason:</b> √a · √a = a, and √b · √b = b.</p>
+<p>So √a · √b squares to ab. It's also positive, since it's a product of two positive numbers. That makes it the positive square root of ab:</p><div class="math">√(ab) = √a · √b</div><p>Now put it in φ's language:</p><div class="math">φ(a · b) = √(ab)</div><p class="rs"><b>Reason:</b> φ(x) means √x, with x = ab.</p><div class="math">√(ab) = √a · √b</div><p class="rs"><b>Reason:</b> what we just showed.</p><div class="math">√a · √b = φ(a) · φ(b)</div><p class="rs"><b>Reason:</b> √a is φ(a), and √b is φ(b).</p>
+<p>So φ(a · b) = φ(a) · φ(b), and φ passes check 4.</p></div></details><div class="concl"><p><strong>Conclusion.</strong> φ(x) = √x passes all four checks, which are: it's a mapping from R⁺ to R⁺, it's one-to-one, it's onto, and it's operation-preserving. So φ is an automorphism of R⁺.</p></div><div class="note"><div class="nt">Notice: the operation really matters</div>
+<p>If we had used + by mistake, the check would fail. Try a = 4 and b = 9: φ(4 + 9) = √13, which is about 3.6, but φ(4) + φ(9) = 2 + 3 = 5. Square root respects multiplication, not addition. That's why it's an automorphism of R⁺ under multiplication. It would not be one for a group under addition.</p></div></div></details>
+</body></html>

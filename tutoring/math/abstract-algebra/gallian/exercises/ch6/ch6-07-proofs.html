@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 7: S₄ is not isomorphic to D₁₂</title><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 7</span></nav>
+
+<h1>Chapter 6, Problem 7</h1>
+<p class="lead">Prove that S₄ is not isomorphic to D₁₂. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+
+<details class="card" id="bigpic" open><summary>The big picture: where to start</summary><div class="cb">
+<p>To show two groups <strong>are</strong> isomorphic, you build a map. To show they are <strong>not</strong>, there is no map to build. Instead, you look for a feature that one group has and the other does not, where the feature is something an isomorphism would have to keep.</p>
+<ol>
+<li><strong>Size does not help here.</strong> S₄ and D₁₂ both have 24 elements.</li>
+<li><strong>The feature that works: the order of each element.</strong> The order of an element is how many times you repeat it to get back to "do nothing" (the identity element). An isomorphism keeps orders (Theorem 6.2).</li>
+<li><strong>Compare the two groups.</strong> D₁₂ has a rotation, R₃₀, of order 12. Every element of S₄ has order 4 or less. So nothing in S₄ can be R₃₀'s partner.</li>
+</ol>
+<p>The learning proof below walks through how you would find this feature, step by step.</p></div></details>
+<details class="card" id="outline" open><summary>The plan: an outline</summary><div class="cb"><ol>
+<li>We want to show that no isomorphism exists between S₄ and D₁₂, so we look for a feature that an isomorphism would have to keep but that the two groups do not share.</li>
+<li>Counting elements does not work, because both groups have 24 elements.</li>
+<li>The order of an element does work: an isomorphism sends each element to an element with the same order (Theorem 6.2).</li>
+<li>In D₁₂, the rotation R₃₀ has order 12, but every element of S₄ has order 1, 2, 3 or 4.</li>
+<li>So an isomorphism would have nowhere to send R₃₀, which means S₄ is not isomorphic to D₁₂.</li></ol></div></details>
+<details class="card" id="shortest" open><summary>Shortest proof</summary><div class="cb">
+<p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p>
+<table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Same size?</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">S₄ and D₁₂ both have 24 elements, so size does not decide it.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">In D₁₂</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">the rotation R₃₀ has order 12: it takes 12 repeats to get back to R₀.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">In S₄</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">every element is ε, a 2-cycle, two disjoint 2-cycles, a 3-cycle or a 4-cycle, so its order is 1, 2, 2, 3 or 4 (Theorem 5.3).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">An isomorphism</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">keeps the order of every element (Theorem 6.2).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">R₃₀ would have to go to an element of order 12 in S₄. There is none, so S₄ ≉ D₁₂. ∎</td></tr></table>
+<p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p>
+<p>Both groups have order 24. In D₁₂, |R₃₀| = 12. Every element of S₄ is a product of disjoint cycles whose lengths add to 4, so by Theorem 5.3 its order is 1, 2, 3 or 4. An isomorphism preserves orders (Theorem 6.2), so it would send R₃₀ to an element of order 12 in S₄, and there is none. So S₄ ≉ D₁₂. ∎</p>
+<p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p>
+<p style="font-size:.95rem;color:#444"><strong>A note on notation.</strong> |R₃₀| means "the order of R₃₀", how many repeats it takes to get back to the identity element. ≉ means "is not isomorphic to". ε is the identity element of S₄, the rearrangement that moves nothing.</p>
+</div></details>
+<details class="card" id="longer"><summary>Learning proof and longer proofs (tap to open)</summary><div class="cb">
+<nav class="toc"><h2>Contents</h2><ol>
+<li><a href="#proof1">Step-by-step proof with explanations</a><ol><li><a href="#given">Given and to prove</a></li><li><a href="#refresher">Refresher: the two groups</a></li><li><a href="#s1">1. How do you show two groups are NOT the same?</a></li><li><a href="#s2">2. First try: count the elements</a></li><li><a href="#s3">3. A sharper feature: how many repeats until you're back home</a></li><li><a href="#s4">4. φ is a bridge between the two groups</a></li><li><a href="#s5">5. Testing one bridge to see what goes wrong</a></li><li><a href="#s6">6. The proof: every bridge fails the same way</a></li><li><a href="#s7">7. One last detail: the other direction</a></li></ol></li>
+<li><a href="#proof2">Short but complete proof</a></li>
+<li><a href="#proof3">More formal version of the first proof</a></li>
+</ol><p style="margin:.5rem 0 0;font-size:.9rem;color:#555">Each section can be folded up by tapping its title, so you can hide the parts that already make sense.</p></nav>
+
+<div class="part" id="proof1"><div class="parthead"><h2>1. Step-by-step proof with explanations</h2>
+<p>Starts from the question and builds up to the proof. Every line of math comes with a plain-English reading.</p></div>
+<details class="card" id="given" open><summary>Given and to prove</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li><strong>S₄:</strong> all the ways to rearrange the objects 1, 2, 3, 4. Its "do nothing" is ε.</li>
+<li><strong>D₁₂:</strong> all the rotations and flips of a regular 12-sided polygon. Its "do nothing" is R₀, the rotation by 0°.</li>
+</ul><p><strong>To prove:</strong> there is no isomorphism between S₄ and D₁₂.</p></div></details><details class="card" id="refresher" open><summary>Refresher: the two groups</summary><div class="cb"><div class="sub"><h4>What a group is</h4><p>A group is a set of moves together with a way to combine them ("do one, then the other"). Three things are always true:</p>
+<ul>
+<li>There's a move that does nothing.</li>
+<li>Every move can be undone by some move in the set.</li>
+<li>When you combine three moves, it doesn't matter which two you group first.</li>
+</ul></div><div class="sub"><h4>S₄: rearranging 4 objects</h4><p>Picture four objects labeled 1, 2, 3, 4 sitting in four spots. Each element of S₄ is one way of rearranging them. Gallian calls these permutations.</p><p>We write them in cycle notation. (123) means 1 goes to 2's spot, 2 goes to 3's spot, 3 goes to 1's spot, and 4 stays put. A pair like (12) is a swap. Objects that don't move are usually left out, so (123) and (123)(4) mean the same thing.</p><p>To combine two permutations, do one and then the other. One reading tip: Gallian reads a product right to left, so in (12)(123) you do (123) first, then (12).</p><div class="note"><div class="nt">Only five types</div><p>Every permutation moves the objects around in loops, where an object that stays put counts as a loop of length 1. The loop lengths have to add up to 4, and there are only five ways to break 4 into pieces. So every permutation in S₄ is one of these five types:</p>
+<ol start="1">
+<li>1+1+1+1, nothing moves: ε (1 of these)</li>
+<li>2+1+1, one swap: like (12) (6 of these)</li>
+<li>2+2, two separate swaps: like (12)(34) (3 of these)</li>
+<li>3+1, a 3-cycle: like (123) (8 of these)</li>
+<li>4, a 4-cycle: like (1234) (6 of these)</li>
+</ol>
+<p>As a check, 1 + 6 + 3 + 8 + 6 = 24.</p></div><ul>
+<li><strong>Do nothing:</strong> ε leaves every object where it is.</li>
+<li><strong>Undo:</strong> every rearrangement can be reversed. For example, (12)(12) = ε, because swapping twice puts everything back.</li>
+<li><strong>Size:</strong> the first object can go to any of 4 spots, the next to any of the 3 left, then 2, then 1. So |S₄| = 4·3·2·1 = 24.</li>
+</ul></div><div class="sub"><h4>D₁₂: moving a 12-sided polygon</h4><p>Picture a regular 12-sided polygon cut out of paper, sitting in its outline. Each element of D₁₂ is a motion that picks it up and puts it back so it fits the outline exactly. There are two kinds:</p>
+<ul>
+<li><strong>Rotations:</strong> turn it by a multiple of 30°, because 360° ÷ 12 = 30°. R₃₀ is the rotation by 30°, R₆₀ the rotation by 60°, and so on up to R₃₃₀. R₀, the rotation by 0°, is "do nothing." That makes 12 rotations.</li>
+<li><strong>Flips:</strong> turn it over, like a pancake, across a line of symmetry. A 12-gon has 12 such lines: 6 through opposite corners and 6 through the midpoints of opposite sides. That makes 12 flips.</li>
+</ul><p>A flip is not a rotation the other way. Turning the other way just gives the same 12 rotations again. A flip is the only motion that turns the polygon face-down.</p><p>To combine two motions, do one and then the other. For example, rotating by 30° and then by 60° is the same as rotating by 90°: R₆₀·R₃₀ = R₉₀.</p><ul>
+<li><strong>Do nothing:</strong> R₀, the rotation by 0°, leaves the polygon where it is.</li>
+<li><strong>Undo:</strong> to undo a rotation, turn it back. To undo a flip, flip it again.</li>
+<li><strong>Size:</strong> corner 1 can land on any of the 12 corner spots, and the polygon can end up face-up or face-down. So |D₁₂| = 12·2 = 24.</li>
+</ul></div></div></details><details class="card" id="s1" open><summary>1. How do you show two groups are NOT the same?</summary><div class="cb"><p>To show two groups <em>are</em> isomorphic, you build a matching between them and check that it works. To show they are <em>not</em>, you'd have to rule out every possible matching, and there are far too many to try them one by one.</p><p>So instead we look for a feature that one group has, the other doesn't, and no matching can change.</p><div class="note"><div class="nt">Think of two buildings</div><p>If they're exact copies, they have the same number of floors. If one has 3 floors and the other has 5, you know they aren't copies without comparing a single room.</p></div></div></details><details class="card" id="s2" open><summary>2. First try: count the elements</summary><div class="cb"><p>An isomorphism pairs the elements up perfectly, so isomorphic groups must be the same size. From the refresher:</p><div class="math">|S₄| = 24 = |D₁₂|</div><div class="read"><span>Read it as:</span> "both groups have 24 elements."</div><p>They're the same size, so counting can't tell them apart. We need a feature that looks inside the groups.</p></div></details><details class="card" id="s3" open><summary>3. A sharper feature: how many repeats until you're back home</summary><div class="cb"><div class="note"><div class="nt">Definition: order</div><p>The <strong>order</strong> of an element is the smallest number of times you have to repeat it to get back to "do nothing." We write it |a|.</p></div><div class="sub"><h4>What D₁₂ has: a move that needs 12 repeats</h4><p>Take R₃₀, the rotation by 30°. Each repeat turns the polygon another 30°:</p><ul>
+<li>Rotate by 30° once: R₃₀</li>
+<li>Twice: 60°, so R₃₀² = R₆₀</li>
+<li>Three times: 90°, so R₃₀³ = R₉₀</li>
+<li>Four times: 120°, so R₃₀⁴ = R₁₂₀</li>
+<li>…</li>
+<li>Eleven times: 330°, so R₃₀¹¹ = R₃₃₀</li>
+<li>Twelve times: 360°, a full turn, so R₃₀¹² = R₀</li>
+</ul><div class="read"><span>Read it as:</span> "rotating by 30° again and again, the first time the polygon is back where it started is after 12 rotations."</div><div class="math">|R₃₀| = 12</div><div class="read"><span>Read it as:</span> "the order of the 30° rotation is 12."</div></div><div class="sub"><h4>What S₄ has: nothing that needs more than 4 repeats</h4><p>Take one permutation of each of the five types and repeat it:</p><ol start="1">
+<li><strong>ε:</strong> already home, so |ε| = 1.</li>
+<li><strong>(12):</strong> (12)² = ε, so |(12)| = 2.</li>
+<li><strong>(12)(34):</strong> both swaps undo at once, ((12)(34))² = ε, so |(12)(34)| = 2.</li>
+<li><strong>(123):</strong> (123)² = (132), (123)³ = ε, so |(123)| = 3.</li>
+<li><strong>(1234):</strong> (1234)² = (13)(24), (1234)³ = (1432), (1234)⁴ = ε, so |(1234)| = 4.</li>
+</ol><p>Every other permutation is one of these types with different labels, so it has the same order. <strong>Every element of S₄ gets home in 1, 2, 3 or 4 repeats.</strong></p></div><div class="note"><div class="nt">The mismatch we suspect</div><p>In D₁₂, rotating by 30° takes 12 repeats to get home. Nothing in S₄ takes more than 4. Next we need to show that an isomorphism really can't pair the 30° rotation with something that gets home faster.</p></div></div></details><details class="card" id="s4" open><summary>4. φ is a bridge between the two groups</summary><div class="cb"><div class="sub"><h4>The picture</h4><p>D₁₂ is on one side of a river and S₄ is on the other. An isomorphism</p><div class="math">φ: D₁₂ → S₄</div><p>is a bridge.</p><div class="read"><span>Read it as:</span> "φ takes an element of D₁₂ and gives back an element of S₄."</div><p>Every element of D₁₂ crosses to exactly one element of S₄. For example, φ(R₃₀) is the permutation of 1, 2, 3, 4 that the 30° rotation lands on.</p></div><div class="sub"><h4>How to keep track</h4><p>Every step from here on starts with a label:</p><ul class="legend"><li><span class="badge bd">In D₁₂</span> working with rotations and flips of the polygon</li><li><span class="badge bp">Crossing φ</span> using a rule of the bridge to get from D₁₂ to S₄</li><li><span class="badge bs">In S₄</span> working with rearrangements of 1, 2, 3, 4</li></ul></div><div class="sub"><h4>The three rules of the bridge</h4><ul>
+<li><strong>One-to-one:</strong> two different motions of the polygon never land on the same permutation. In symbols: if φ(a) = φ(b) in S₄, then a = b in D₁₂.</li>
+<li><strong>Onto:</strong> every permutation in S₄ gets landed on by something.</li>
+<li><strong>Operation-preserving:</strong> φ(a·b) = φ(a)·φ(b).</li>
+</ul><div class="note"><div class="nt">Watch out: the two dots are different operations</div><ul>
+<li>On the left, a·b is combined <strong>in D₁₂</strong>: do one motion of the polygon, then the other. Then that single result crosses the bridge.</li>
+<li>On the right, a and b cross the bridge <strong>separately first</strong>. Then φ(a)·φ(b) is combined <strong>in S₄</strong>: do one rearrangement, then the other.</li>
+</ul></div><div class="read"><span>Read it as:</span> "combining motions in D₁₂ and then crossing lands on the same permutation as crossing first and then combining in S₄."</div></div><div class="sub"><h4>Do-nothing in D₁₂ lands on do-nothing in S₄</h4><div class="note"><div class="nt">Why we need this</div><p>In section 5 we'll find two motions that land on the same permutation, and one of them is R₀, the rotation by 0°. So we need to know exactly where R₀ lands.</p></div><div class="note"><div class="nt">The idea in plain words</div><p>Rotating by 0° changes nothing, no matter what you combine it with. The bridge keeps combining intact, so R₀ has to land on the rearrangement that changes nothing, which is ε. Here's the careful version.</p></div><div class="step"><div class="sh"><span class="sn">1</span><span class="badge bd">In D₁₂</span><span class="st">Rotating by 0° twice is the same as rotating by 0° once.</span></div><div class="math">R₀·R₀ = R₀</div></div><div class="step"><div class="sh"><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Equal motions land on the same permutation, so send both sides across.</span></div><div class="math">φ(R₀·R₀) = φ(R₀)</div><div class="read"><span>Read it as:</span> "rotating by 0° twice and rotating by 0° once land on the same permutation." Both sides are now permutations in S₄.</div></div><div class="step"><div class="sh"><span class="sn">3</span><span class="badge bp">Crossing φ</span><span class="st">Use operation-preserving on the left side. Instead of combining in D₁₂ and then crossing, cross first and then combine in S₄.</span></div><div class="math">φ(R₀)·φ(R₀) = φ(R₀)</div><div class="read"><span>Read it as:</span> "in S₄, the permutation R₀ lands on, done twice, is the same as done once."</div><p>From here on we're entirely in S₄. φ(R₀) is some permutation of 1, 2, 3, 4, and we don't know which one yet. Steps 4 and 5 work it out.</p></div><div class="step"><div class="sh"><span class="sn">4</span><span class="badge bs">In S₄</span><span class="st">Every permutation can be undone. The undo of φ(R₀) is written φ(R₀)⁻¹. Do it on the left of both sides:</span></div><div class="math">φ(R₀)⁻¹·φ(R₀)·φ(R₀) = φ(R₀)⁻¹·φ(R₀)</div><div class="read"><span>Read it as:</span> "in S₄, doing φ(R₀) twice and then undoing it once gives the same result as doing it once and undoing it."</div></div><div class="step"><div class="sh"><span class="sn">5</span><span class="badge bs">In S₄</span><span class="st">Simplify each side. A permutation followed by its undo is ε. We can group the first two on the left together because grouping doesn't matter.</span></div><ul>
+<li>Left side: (φ(R₀)⁻¹·φ(R₀))·φ(R₀) = ε·φ(R₀) = φ(R₀)</li>
+<li>Right side: φ(R₀)⁻¹·φ(R₀) = ε</li>
+</ul><div class="math">φ(R₀) = ε</div><div class="read"><span>Read it as:</span> "rotating by 0° (do nothing in D₁₂) lands on ε (do nothing in S₄)."</div></div><div class="step"><div class="sh"><span class="sn">✓</span><span class="badge bs">In S₄</span><span class="st">Checking with a real permutation</span></div><p>Could R₀ land on (12) instead? Step 3 says the permutation R₀ lands on, done twice, must equal itself. That would need (12)·(12) = (12). But (12)·(12) = ε, and ε ≠ (12). So (12) fails, and every other permutation except ε fails the same way.</p></div></div><div class="sub"><h4>Rotating several times in D₁₂ lands on repeating in S₄</h4><div class="note"><div class="nt">Why we need this</div><p>In section 5 we rotate by 30° several times in D₁₂, and we need to know where the result lands in S₄.</p></div><div class="step"><div class="sh"><span class="sn">1</span><span class="badge bd">In D₁₂</span><span class="st">Rotating by 30° twice means combining R₃₀ with itself, which gives a rotation by 60°.</span></div><div class="math">R₃₀² = R₃₀·R₃₀ = R₆₀</div></div><div class="step"><div class="sh"><span class="sn">2</span><span class="badge bp">Crossing φ</span><span class="st">Send it across, using operation-preserving.</span></div><div class="math">φ(R₃₀²) = φ(R₃₀·R₃₀) = φ(R₃₀)·φ(R₃₀) = φ(R₃₀)²</div><div class="read"><span>Read it as:</span> "rotating by 30° twice and then crossing lands on the same permutation as crossing the 30° rotation once and then doing that permutation twice in S₄."</div></div><div class="step"><div class="sh"><span class="sn">3</span><span class="badge bp">In D₁₂, then crossing φ</span><span class="st">A third 30° rotation gives 90°, and it crosses the same way.</span></div><div class="math">R₃₀³ = R₃₀²·R₃₀ = R₉₀</div><div class="math">φ(R₃₀³) = φ(R₃₀²)·φ(R₃₀) = φ(R₃₀)²·φ(R₃₀) = φ(R₃₀)³</div></div><div class="step"><div class="sh"><span class="sn">4</span><span class="badge bp">Crossing φ</span><span class="st">Keep going one rotation at a time:</span></div><div class="math">φ(R₃₀ⁿ) = φ(R₃₀)ⁿ</div><div class="read"><span>Read it as:</span> "rotate by 30° n times in D₁₂ and then cross, or cross once and then repeat n times in S₄. Either way you land on the same permutation."</div></div></div></div></details><details class="card" id="s5" open><summary>5. Testing one bridge to see what goes wrong</summary><div class="cb"><p>Before the general argument, try one specific bridge: suppose the 30° rotation lands on the 4-cycle (1234).</p><div class="step"><div class="sh"><span class="badge bp">Crossing φ</span><span class="st">The bridge we're testing</span></div><div class="math">φ(R₃₀) = (1234)</div><div class="read"><span>Read it as:</span> "the 30° rotation lands on (1234)."</div></div><div class="step"><div class="sh"><span class="sn">1</span><span class="badge bs">In S₄</span><span class="st">(1234) gets home after 4 repeats.</span></div><div class="math">(1234)⁴ = ε</div></div><div class="step"><div class="sh"><span class="sn">2</span><span class="badge bd">In D₁₂</span><span class="st">Rotating by 30° four times is a rotation by 120°. That's not a full turn, so the polygon is not back where it started.</span></div><div class="math">R₃₀⁴ = R₁₂₀, and R₁₂₀ ≠ R₀</div></div><div class="step"><div class="sh"><span class="sn">3</span><span class="badge bp">Crossing φ</span><span class="st">Send the 120° rotation across:</span></div><div class="math">φ(R₁₂₀) = φ(R₃₀⁴) = φ(R₃₀)⁴ = (1234)⁴ = ε</div><div class="read"><span>Read it as:</span> "the 120° rotation is the 30° rotation done four times; that lands on (1234) done four times in S₄, which is ε."</div></div><div class="step"><div class="sh"><span class="sn">4</span><span class="badge bp">Crossing φ</span><span class="st">From section 4, the 0° rotation also lands on ε.</span></div><div class="math">φ(R₀) = ε</div></div><div class="step"><div class="sh"><span class="sn">5</span><span class="badge bd">Back to D₁₂, using one-to-one</span><span class="st">The clash</span></div><p>Two different rotations, by 120° and by 0°, both land on ε. One-to-one says that can't happen, so this bridge fails.</p></div><div class="note"><div class="nt">The problem</div><p>(1234) got home after 4 repeats, but rotating by 30° four times only got the polygon to 120°. That happens for every possible landing spot.</p></div></div></details><details class="card" id="s6" open><summary>6. The proof: every bridge fails the same way</summary><div class="cb"><p>Suppose φ: D₁₂ → S₄ is an isomorphism.</p><div class="step"><div class="sh"><span class="sn">1</span><span class="badge bp">Crossing φ</span><span class="st">The 30° rotation lands on some permutation φ(R₃₀) in S₄.</span></div></div><div class="step"><div class="sh"><span class="sn">2</span><span class="badge bs">In S₄</span><span class="st">By section 3, every permutation in S₄ gets home after 1, 2, 3 or 4 repeats. So φ(R₃₀) is in one of these four cases.</span></div></div><div class="step"><div class="sh"><span class="sn">3</span><span class="badge bp">In D₁₂, then crossing φ</span><span class="st">In each case, run the steps of section 5:</span></div><div class="cases"><div class="case"><div class="ch">Home after 1 repeat</div><p>Rotating by 30° once gives R₃₀.</p><div class="math">φ(R₃₀) = φ(R₃₀) = ε = φ(R₀)</div><p>But R₃₀ ≠ R₀ (30° is not a full turn).</p></div><div class="case"><div class="ch">Home after 2 repeats</div><p>Rotating by 30° twice gives R₆₀.</p><div class="math">φ(R₆₀) = φ(R₃₀)² = ε = φ(R₀)</div><p>But R₆₀ ≠ R₀ (60° is not a full turn).</p></div><div class="case"><div class="ch">Home after 3 repeats</div><p>Rotating by 30° three times gives R₉₀.</p><div class="math">φ(R₉₀) = φ(R₃₀)³ = ε = φ(R₀)</div><p>But R₉₀ ≠ R₀ (90° is not a full turn).</p></div><div class="case"><div class="ch">Home after 4 repeats</div><p>Rotating by 30° four times gives R₁₂₀.</p><div class="math">φ(R₁₂₀) = φ(R₃₀)⁴ = ε = φ(R₀)</div><p>But R₁₂₀ ≠ R₀ (120° is not a full turn).</p></div></div><div class="read"><span>Read it as:</span> "a rotation that isn't a full turn lands on ε, and so does the 0° rotation."</div></div><div class="step"><div class="sh"><span class="sn">4</span><span class="badge bd">Back to D₁₂, using one-to-one</span><span class="st">The contradiction</span></div><p>In every case, two different rotations land on the same permutation, ε. One-to-one says that can't happen. Every case leads to a contradiction, so no isomorphism from D₁₂ to S₄ exists.</p></div></div></details><details class="card" id="s7" open><summary>7. One last detail: the other direction</summary><div class="cb"><p>"Not isomorphic" means there's no bridge in either direction. The reverse of an isomorphism is also an isomorphism (Theorem 6.3, property 1: if φ is an isomorphism, so is φ⁻¹). So if there were one from S₄ to D₁₂, reversing it would give one from D₁₂ to S₄, which we just ruled out.</p></div></details><div class="concl"><p><strong>Conclusion:</strong> S₄ is not isomorphic to D₁₂. ∎</p><p><strong>The whole idea in one sentence:</strong> rotating by 30° takes 12 repeats to get the polygon home, every rearrangement in S₄ gets home in at most 4, and a bridge that follows the rules can't connect them.</p></div></div>
+
+<div class="part" id="proof2"><div class="parthead"><h2>2. Short but complete proof</h2>
+<p>The same argument in one paragraph, citing the textbook's theorems instead of proving them.</p></div>
+<div class="plain"><p><strong>Proof.</strong> Both groups have 24 elements, so size alone doesn't decide it. In D₁₂, the rotation R₃₀ has order 12, since R₃₀ᵏ = R₃₀ₖ is not R₀ for k = 1, …, 11 and R₃₀¹² = R₃₆₀ = R₀. In S₄, every element is a product of disjoint cycles whose lengths add up to 4, so it is ε, a 2-cycle, a product of two disjoint 2-cycles, a 3-cycle or a 4-cycle. By Theorem 5.3, its order is the lcm of its cycle lengths, which is 1, 2, 2, 3 or 4. So S₄ has no element of order 12. By Theorem 6.2, an isomorphism keeps the order of each element, so an isomorphism D₁₂ → S₄ would send R₃₀ to an element of order 12 in S₄. No such element exists, so S₄ and D₁₂ are not isomorphic. ∎</p></div></div>
+
+<div class="part" id="proof3"><div class="parthead"><h2>3. More formal version of the first proof</h2>
+<p>The same steps as proof 1, written more compactly and in a more formal order.</p></div>
+<details class="card" open><summary>Full formal proof</summary><div class="cb"><p><strong>Given:</strong></p>
+<ul>
+<li>S₄: all 24 ways to rearrange the objects 1, 2, 3, 4. Its "do nothing" is ε.</li>
+<li>D₁₂: all 24 symmetries of a regular 12-sided polygon (12 rotations and 12 flips). Its "do nothing" is R₀.</li>
+</ul>
+<p><strong>To prove:</strong> S₄ and D₁₂ are not isomorphic. That means no isomorphism exists between them.</p>
+<p><strong>Definitions we'll use</strong></p>
+<p>An isomorphism φ: D₁₂ → S₄ is a "dictionary" that gives every element of D₁₂ a partner in S₄ and follows three rules:</p>
+<ul>
+<li><strong>One-to-one:</strong> different elements get different partners. If φ(a) = φ(b), then a = b.</li>
+<li><strong>Onto:</strong> every element of S₄ is someone's partner.</li>
+<li><strong>Operation-preserving:</strong> φ(a·b) = φ(a)·φ(b). Read it as: "combine first, then translate" gives the same answer as "translate first, then combine."</li>
+</ul>
+<p>The <strong>order</strong> of an element is the smallest positive number of repeats that gets you back to "do nothing."</p>
+<p><strong>Step 0: Which direction to check</strong></p>
+<p>"Not isomorphic" means there's no dictionary in either direction. By Theorem 6.3, property 1, if φ: S₄ → D₁₂ is an isomorphism, then its reverse lookup φ⁻¹: D₁₂ → S₄ is one too. So if we show there's no isomorphism from D₁₂ to S₄, there can't be one from S₄ to D₁₂ either. From here on we only check D₁₂ → S₄.</p>
+<p><strong>Step 1: R₃₀ has order 12</strong></p>
+<p>Each repeat of R₃₀ turns the polygon 30° more. So k repeats make a turn of 30k degrees.</p>
+<p>R₃₀ᵏ = R₃₀ₖ</p>
+<p>Read it as: "doing R₃₀ k times is the turn by 30·k degrees."</p>
+<p>The polygon is back where it started only when the turn is a full circle, 360°.</p>
+<ul>
+<li>For k = 1, 2, …, 11, the turn 30k is somewhere from 30° to 330°. That isn't a full circle, so R₃₀ᵏ ≠ R₀.</li>
+<li>For k = 12, the turn is 30·12 = 360°, so R₃₀¹² = R₀.</li>
+</ul>
+<p>So 12 is the smallest number of repeats that gets R₃₀ home: |R₃₀| = 12.</p>
+<p>Read it as: "the order of R₃₀ is 12."</p>
+<p><strong>Step 2: Every element of S₄ has order 1, 2, 3 or 4</strong></p>
+<p>Every element of S₄ has one of five cycle shapes. Those are the ways to break the 4 objects into loops: 1+1+1+1, 2+1+1, 2+2, 3+1 and 4.</p>
+<ol start="1">
+<li><strong>ε (nothing moves).</strong> It's already home, so |ε| = 1.</li>
+<li><strong>One swap, like (12).</strong> Doing it twice swaps 1 and 2 back. (12)² = ε and (12) ≠ ε, so |(12)| = 2.</li>
+<li><strong>Two separate swaps, like (12)(34).</strong> The two swaps touch different objects, so they don't interfere with each other. Doing the whole thing twice undoes both swaps: ((12)(34))² = (12)²(34)² = ε·ε = ε. It isn't ε itself, so |(12)(34)| = 2.</li>
+<li><strong>A 3-cycle, like (123).</strong> It moves 1→2→3→1. (123)² = (132) ≠ ε and (123)³ = ε, so |(123)| = 3.</li>
+<li><strong>A 4-cycle, like (1234).</strong> It moves 1→2→3→4→1. (1234)² = (13)(24) ≠ ε, (1234)³ = (1432) ≠ ε and (1234)⁴ = ε, so |(1234)| = 4.</li>
+</ol>
+<p>Every other element has the same shape as one of these, just with different labels, so it has the same order.</p>
+<p>Conclusion: no element of S₄ has order 12.</p>
+<p><strong>Step 3: Suppose an isomorphism exists</strong></p>
+<p>We'll assume the opposite of what we want and show it leads to something impossible. That's proof by contradiction.</p>
+<p>Suppose φ: D₁₂ → S₄ is an isomorphism. R₃₀ has some partner in S₄. Call it φ(R₃₀). It's one of the 24 permutations; we just don't know which one.</p>
+<p><strong>Step 4: Do-nothing translates to do-nothing</strong></p>
+<p>R₀ done twice is still R₀, so R₀ = R₀·R₀. Translate both sides and use operation-preserving:</p>
+<p>φ(R₀) = φ(R₀·R₀) = φ(R₀)·φ(R₀)</p>
+<p>Read it as: "R₀'s partner equals R₀'s partner combined with itself."</p>
+<p>Now "undo" one copy of φ(R₀) on each side, by combining both sides with its inverse:</p>
+<p>ε = φ(R₀)</p>
+<p>Read it as: "R₀'s partner is ε." Do-nothing translates to do-nothing.</p>
+<p><strong>Step 5: Repeats translate to repeats</strong></p>
+<p>Use operation-preserving one repeat at a time:</p>
+<ul>
+<li>φ(R₃₀²) = φ(R₃₀·R₃₀) = φ(R₃₀)·φ(R₃₀) = φ(R₃₀)²</li>
+<li>φ(R₃₀³) = φ(R₃₀²·R₃₀) = φ(R₃₀)²·φ(R₃₀) = φ(R₃₀)³</li>
+<li>Continuing the same way: φ(R₃₀ᵏ) = φ(R₃₀)ᵏ for every k = 1, 2, 3, …</li>
+</ul>
+<p>Read it as: "the partner of R₃₀ done k times equals R₃₀'s partner done k times."</p>
+<p><strong>Step 6: R₃₀'s partner has order 12</strong></p>
+<p>First, its partner gets home after 12 repeats:</p>
+<p>φ(R₃₀)¹² = φ(R₃₀¹²) = φ(R₀) = ε</p>
+<p>Read it left to right: "R₃₀'s partner done 12 times equals the partner of R₃₀ done 12 times (Step 5), which is the partner of R₀ (Step 1), which is ε (Step 4)."</p>
+<p>Second, it can't get home sooner. Suppose it did, for some k between 1 and 11:</p>
+<p>φ(R₃₀)ᵏ = ε</p>
+<p>Then:</p>
+<p>φ(R₃₀ᵏ) = φ(R₃₀)ᵏ = ε = φ(R₀)</p>
+<p>Read it as: "R₃₀ᵏ and R₀ would have the same partner, ε" (using Steps 5 and 4).</p>
+<p>One-to-one then forces R₃₀ᵏ = R₀. But Step 1 showed R₃₀ᵏ ≠ R₀ for every k from 1 to 11. That's impossible, so R₃₀'s partner can't get home before 12 repeats.</p>
+<p>Putting both parts together:</p>
+<p>|φ(R₃₀)| = 12</p>
+<p>Read it as: "the order of R₃₀'s partner is 12."</p>
+<p><strong>Step 7: The contradiction</strong></p>
+<p>Step 6 says φ(R₃₀) is an element of S₄ with order 12. Step 2 says no element of S₄ has order 12. Both can't be true. The only thing we assumed was that φ is an isomorphism, so that assumption must be false.</p>
+<p><strong>Conclusion:</strong> no isomorphism from D₁₂ to S₄ exists. By Step 0, there isn't one from S₄ to D₁₂ either. So S₄ is not isomorphic to D₁₂. ∎</p>
+<p><strong>The whole proof in one sentence:</strong> an isomorphism has to match R₃₀, which takes 12 repeats to get home, with an element of S₄ that also takes exactly 12, and S₄ has no such element.</p></div></details></div>
+</div></details>
+</body></html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 5: U(8) is isomorphic to U(12)</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 5</span></nav>
+
+<h1>Chapter 6, Problem 5</h1>
+<p class="lead">Show that U(8) is isomorphic to U(12). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to show that U(8) = {1, 3, 5, 7} and U(12) = {1, 5, 7, 11} are isomorphic, which means finding one mapping between them that is one-to-one, onto and operation-preserving.</li>
+<li>Squaring every element shows the two groups have the same pattern: in each one, every element squares to 1.</li>
+<li>An isomorphism has to send the identity to the identity, so we send 1 to 1. The other three elements all behave alike, so we match them in order: 3 goes to 5, 5 goes to 7, and 7 goes to 11.</li>
+<li>This matching pairs the four elements of U(8) with the four elements of U(12), with no repeats and none left out, so it is a one-to-one, onto mapping.</li>
+<li>Renaming every entry of the U(8) multiplication table with this matching gives exactly the U(12) table, so the matching is operation-preserving. Therefore U(8) ≈ U(12).</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Define φ: U(8) → U(12) by φ(1) = 1, φ(3) = 5, φ(5) = 7, φ(7) = 11. φ is a bijection. Replacing each entry of the Cayley table of U(8) by its image under φ gives the Cayley table of U(12), so φ(ab) = φ(a)φ(b) for all a, b ∈ U(8). Hence φ is an isomorphism and U(8) ≈ U(12). ∎</p>
+<div class="shortnote"><strong>A note on words.</strong> A <strong>bijection</strong> is a mapping that is both one-to-one and onto. Mathematicians often say "bijection" to cover those two checks at once. Other matchings that send 1 to 1 work too. Any one of them, checked, is a correct proof.</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>The groups.</em> U(8) = {1, 3, 5, 7} under multiplication mod 8, and U(12) = {1, 5, 7, 11} under multiplication mod 12.</p>
+<p><em>The mapping.</em> Define φ: U(8) → U(12) by φ(1) = 1, φ(3) = 5, φ(5) = 7, φ(7) = 11. [φ(1) = 1 because an isomorphism maps the identity to the identity, Gallian Theorem 6.2, property 1.]</p>
+<ul><li>φ is a mapping [each element of U(8) has exactly one image, in U(12)]</li>
+<li>φ is one-to-one [the images 1, 5, 7, 11 are all different]</li>
+<li>φ is onto [every element of U(12) is an image]</li></ul>
+<p><em>Operation-preserving.</em> We need φ(ab) = φ(a)φ(b) for all a, b ∈ U(8). Replacing each entry of the Cayley table of U(8) by its image under φ gives exactly the Cayley table of U(12). Each renamed entry is φ(ab), and the matching U(12) entry is φ(a)φ(b), so they agree for all 16 pairs.</p>
+<p>So φ is an isomorphism. Therefore U(8) ≈ U(12). ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to do</summary><div class="cb">
+<ul><li><strong>U(n)</strong> is the set of whole numbers from 1 to n − 1 that share no common factor with n (other than 1). The group combines them by multiplying and then keeping only the remainder after dividing by n. That's called <strong>multiplication mod n</strong>.</li>
+<li><strong>Isomorphic</strong>, written ≈, means there is an isomorphism between the two groups: a mapping that is one-to-one, onto and operation-preserving.</li></ul>
+<p><strong>A quick refresher on mod arithmetic.</strong></p><div class="blk"><div class="bt">Multiplying 5 by 7 in U(12)</div><div class="math">5 · 7 = 35</div><div class="math">35 = 11 (mod 12)</div><p class="because">Because 35 ÷ 12 is 2 with remainder 11.</p></div><div class="read"><span>Read it as:</span> "in U(12), 5 times 7 is 11."</div>
+<p><strong>Let's write out both groups.</strong></p>
+<p><em>U(8).</em> From 1 to 7, which numbers share no common factor with 8? 8 = 2 · 2 · 2, so we throw out the even numbers.</p><div class="math">U(8) = {1, 3, 5, 7}, under multiplication mod 8</div>
+<p><em>U(12).</em> From 1 to 11, which numbers share no common factor with 12? 12 = 2 · 2 · 3, so we throw out the even numbers and the multiples of 3 (3 and 9).</p><div class="math">U(12) = {1, 5, 7, 11}, under multiplication mod 12</div>
+<p>In both groups the identity (the "do nothing" element) is 1, because multiplying by 1 changes nothing.</p>
+<p><strong>What we're given:</strong> the two groups U(8) = {1, 3, 5, 7} and U(12) = {1, 5, 7, 11}, each under multiplication mod its own number.</p>
+<p><strong>What we have to prove:</strong> there is an isomorphism from U(8) to U(12). That means finding one mapping and showing it passes four checks, which are:</p>
+<ol><li>It's a mapping (function) from U(8) to U(12).</li><li>It's one-to-one (injective).</li><li>It's onto (surjective).</li><li>It's operation-preserving.</li></ol></div></details><details class="sub2"><summary>Words that mean the same thing</summary><div class="cb">
+<p>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output. If a mapping φ has φ(3) = 5, all of these say the same thing:</p>
+<ul><li>φ <strong>sends</strong> 3 to 5.</li><li>φ <strong>maps</strong> 3 to 5.</li><li>3 <strong>gets mapped to</strong> 5.</li><li>The <strong>image</strong> of 3 is 5.</li><li>3 <strong>lands on</strong> 5 (our picture word).</li></ul></div></details><details class="sub2"><summary>The plan</summary><div class="cb">
+<p>To show two groups ARE isomorphic, one good mapping is enough. But there are 24 ways to pair up four elements with four elements:</p><div class="math">4 · 3 · 2 · 1 = 24</div>
+<p>Most of them won't keep the multiplication working. So before guessing, we study each group, to see which elements behave alike. Then we match elements that behave alike.</p>
+<p>The simplest thing to try is squaring, meaning multiplying an element by itself.</p></div></details><details class="sub2"><summary>Step 1: In U(8), what happens when we square each element?</summary><div class="cb">
+<p><strong>Why this step.</strong> We want to learn how the elements of U(8) behave, so we can look for partners in U(12) that behave the same way.</p>
+<p><strong>A word on notation.</strong> In U(8), 3² means 3 · 3, then take the remainder after dividing by 8.</p><div class="blk"><div class="bt">Squaring 1</div><div class="math">1² = 1 · 1 = 1</div><p class="because">Already less than 8, so nothing to reduce.</p></div><div class="blk"><div class="bt">Squaring 3</div><div class="math">3² = 3 · 3 = 9</div><div class="math">9 = 1 (mod 8)</div><p class="because">Because 9 ÷ 8 is 1 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 5</div><div class="math">5² = 5 · 5 = 25</div><div class="math">25 = 1 (mod 8)</div><p class="because">Because 25 ÷ 8 is 3 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 7</div><div class="math">7² = 7 · 7 = 49</div><div class="math">49 = 1 (mod 8)</div><p class="because">Because 49 ÷ 8 is 6 with remainder 1.</p></div>
+<p><strong>Summary for U(8)</strong></p><ul><li>1² = 1</li><li>3² = 1</li><li>5² = 1</li><li>7² = 1</li></ul><div class="read"><span>Read it as:</span> "in U(8), doing any element twice is the same as doing nothing."</div></div></details><details class="sub2"><summary>Step 2: Do the same thing in U(12)</summary><div class="cb">
+<p><strong>Why this step.</strong> Now we do the same calculation in U(12), so we can compare the two groups side by side.</p><div class="blk"><div class="bt">Squaring 1</div><div class="math">1² = 1 · 1 = 1</div><p class="because">Already less than 12, so nothing to reduce.</p></div><div class="blk"><div class="bt">Squaring 5</div><div class="math">5² = 5 · 5 = 25</div><div class="math">25 = 1 (mod 12)</div><p class="because">Because 25 ÷ 12 is 2 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 7</div><div class="math">7² = 7 · 7 = 49</div><div class="math">49 = 1 (mod 12)</div><p class="because">Because 49 ÷ 12 is 4 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 11</div><div class="math">11² = 11 · 11 = 121</div><div class="math">121 = 1 (mod 12)</div><p class="because">Because 121 ÷ 12 is 10 with remainder 1.</p></div>
+<p><strong>Summary for U(12)</strong></p><ul><li>1² = 1</li><li>5² = 1</li><li>7² = 1</li><li>11² = 1</li></ul>
+<p><strong>Compare the two lists</strong></p><table class="cmp"><tr><th>U(8)</th><th>U(12)</th></tr><tr><td>1² = 1</td><td>1² = 1</td></tr><tr><td>3² = 1</td><td>5² = 1</td></tr><tr><td>5² = 1</td><td>7² = 1</td></tr><tr><td>7² = 1</td><td>11² = 1</td></tr></table>
+<p><strong>What we notice.</strong> The two groups have the same pattern: in each one, every element squares to 1. In both, 1 does nothing at all, and each of the other three elements undoes itself.</p>
+<p><strong>What this tells us, and what it doesn't.</strong> The same pattern doesn't prove the groups are isomorphic yet. It's a hint about how to match them: send 1 to 1, and match up the other three elements in some order. Step 3 picks a matching and explains each choice.</p></div></details><details class="sub2"><summary>Step 3: Choose a matching</summary><div class="cb">
+<p><strong>Why this step.</strong> To show the groups are isomorphic, we need one specific mapping to check. Step 2 gave us a hint about how to build it. Now we turn that hint into an actual matching, and explain each choice.</p>
+<p><strong>Naming the mapping.</strong> We need a name for it so we can write about it. We call it <strong>φ</strong> (the Greek letter phi, said "fee" or "fie"), the usual letter for a mapping between groups.</p><div class="remind"><div class="rt">Important: there's more than one right answer</div><p>Several different mappings from U(8) to U(12) are isomorphisms. To prove the groups are isomorphic, you only need to find one of them and check it. If you picked a different matching than the one below, that's fine. Run the same four checks on your matching. If it passes, your proof is just as correct.</p></div><h3>Choice 1: send 1 to 1</h3><p class="goal"><strong>Goal:</strong> show that φ has to send 1 to 1.</p>
+<p><strong>Why we care.</strong> 1 is the identity (the "do nothing" element) in both groups. We'll show that operation-preserving forces φ to send "do nothing" to "do nothing".</p>
+<p><strong>The argument in three lines</strong></p><table class="cmp"><tr><th></th><th>Line</th><th>Why</th><th>Which side?</th></tr><tr><td>1</td><td>1 · 1 = 1</td><td class=l>doing nothing twice is still doing nothing</td><td>U(8)</td></tr><tr><td>2</td><td>φ(1 · 1) = φ(1)</td><td class=l>equal elements get mapped to the same place</td><td>inside φ: U(8)</td></tr><tr><td>3</td><td>φ(1) · φ(1) = φ(1)</td><td class=l>φ is operation-preserving</td><td>outside φ: U(12)</td></tr></table><div class="read"><span>Read it as:</span> line 3 as: "whatever φ(1) is, multiplying it by itself in U(12) gives it back unchanged."</div>
+<p><strong>Which element of U(12) can do that?</strong></p><table class="cmp"><tr><th>Try φ(1) =</th><th>Square it in U(12)</th><th>Same as what we started with?</th></tr><tr><td>1</td><td>1 · 1 = 1</td><td>✓ yes</td></tr><tr><td>5</td><td>5 · 5 = 25 = 1</td><td>✗ no, 1 is not 5</td></tr><tr><td>7</td><td>7 · 7 = 49 = 1</td><td>✗ no, 1 is not 7</td></tr><tr><td>11</td><td>11 · 11 = 121 = 1</td><td>✗ no, 1 is not 11</td></tr></table><p class="result"><strong>Result:</strong> φ(1) = 1. In official terms, <strong>φ maps the identity to the identity</strong> (Gallian, Theorem 6.2, property 1).</p><h3>Choice 2: match the other three</h3><p class="goal"><strong>Goal:</strong> decide where 3, 5 and 7 go.</p>
+<p><strong>Why any order is worth trying.</strong> The other three elements of U(8) all square to 1, and so do the other three elements of U(12). Nothing we've found tells them apart. So we take the simplest choice and match them in order, smallest with smallest.</p><p class="result"><strong>Result:</strong> our matching.</p><table class="cmp"><tr><th>U(8), starting side (domain)</th><th>U(12), landing side (codomain)</th></tr><tr><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td></tr><tr><td>5</td><td>7</td></tr><tr><td>7</td><td>11</td></tr></table><div class="read"><span>Read it as:</span> "φ(1) = 1, φ(3) = 5, φ(5) = 7 and φ(7) = 11."</div></div></details><details class="sub2"><summary>Step 4: Check the four requirements</summary><div class="cb"><p class="goal"><strong>Goal:</strong> show that our matching passes all four checks, which are: mapping, one-to-one, onto and operation-preserving.</p><h3>Checks 1 to 3 at a glance</h3><table class="cmp"><tr><th>Check</th><th>Official meaning</th><th>What the matching table shows</th><th></th></tr><tr><td>1. Mapping</td><td class=l>every element of U(8) gets exactly one output, in U(12)</td><td class=l>1, 3, 5, 7 each get one output: 1, 5, 7, 11</td><td>✓</td></tr><tr><td>2. One-to-one (injective)</td><td class=l>if φ(a) = φ(b), then a = b</td><td class=l>the four outputs are all different</td><td>✓</td></tr><tr><td>3. Onto (surjective)</td><td class=l>every element of U(12) gets landed on</td><td class=l>1, 5, 7, 11 all appear as outputs</td><td>✓</td></tr></table><p>Checks 1 to 3 are quick because we can see the whole matching at once. Check 4 needs more work.</p><h3>Check 4: operation-preserving</h3><p class="goal"><strong>Goal:</strong> show φ(a · b) = φ(a) · φ(b) for every pair a, b in U(8).</p><div class="read"><span>Read it as:</span> "multiplying first in U(8) and then mapping gives the same answer as mapping first and then multiplying in U(12)."</div><div class="remind"><div class="rt">Reminder: which side we're on</div><p>Inside φ( ) we're in U(8), so we multiply mod 8. Outside φ, we're in U(12), so we multiply mod 12.</p></div><p><strong>One example first: a = 3, b = 5</strong></p><table class="cmp"><tr><th>Route B: multiply first, then map</th><th>Route A: map first, then multiply</th></tr><tr><td>φ(3 · 5) = φ(15)</td><td>φ(3) · φ(5) = 5 · 7</td></tr><tr><td>15 = 7 (mod 8), so φ(15) = φ(7)</td><td>5 · 7 = 35</td></tr><tr><td>φ(7) = 11</td><td>35 = 11 (mod 12)</td></tr><tr><td><strong>Answer: 11</strong></td><td><strong>Answer: 11</strong></td></tr><tr><td><em>done in U(8), then mapped</em></td><td><em>mapped, then done in U(12)</em></td></tr></table><p>Both routes give 11. ✓</p>
+<p><strong>Now all 16 pairs at once.</strong> There are 4 · 4 = 16 pairs to check. Instead of 16 examples, we compare multiplication tables (also called Cayley tables).</p>
+<p><strong>The U(8) table</strong> (multiply mod 8)</p><table class="cmp"><tr><th>·</th><th>1</th><th>3</th><th>5</th><th>7</th></tr><tr><td><strong>1</strong></td><td>1</td><td>3</td><td>5</td><td>7</td></tr><tr><td><strong>3</strong></td><td>3</td><td>1</td><td>7</td><td>5</td></tr><tr><td><strong>5</strong></td><td>5</td><td>7</td><td>1</td><td>3</td></tr><tr><td><strong>7</strong></td><td>7</td><td>5</td><td>3</td><td>1</td></tr></table><p><strong>The U(12) table</strong> (multiply mod 12)</p><table class="cmp"><tr><th>·</th><th>1</th><th>5</th><th>7</th><th>11</th></tr><tr><td><strong>1</strong></td><td>1</td><td>5</td><td>7</td><td>11</td></tr><tr><td><strong>5</strong></td><td>5</td><td>1</td><td>11</td><td>7</td></tr><tr><td><strong>7</strong></td><td>7</td><td>11</td><td>1</td><td>5</td></tr><tr><td><strong>11</strong></td><td>11</td><td>7</td><td>5</td><td>1</td></tr></table><p><strong>The renaming test.</strong> Take the U(8) table and replace every number with its image under φ: 1 becomes 1, 3 becomes 5, 5 becomes 7, and 7 becomes 11. That includes the row labels, the column labels and every entry inside.</p>
+<p><strong>The U(8) table, renamed with φ</strong></p><table class="cmp"><tr><th>·</th><th>1</th><th>5</th><th>7</th><th>11</th></tr><tr><td><strong>1</strong></td><td>1</td><td>5</td><td>7</td><td>11</td></tr><tr><td><strong>5</strong></td><td>5</td><td>1</td><td>11</td><td>7</td></tr><tr><td><strong>7</strong></td><td>7</td><td>11</td><td>1</td><td>5</td></tr><tr><td><strong>11</strong></td><td>11</td><td>7</td><td>5</td><td>1</td></tr></table><p>This is exactly the U(12) table, entry for entry.</p>
+<p><strong>Why matching tables proves Check 4.</strong> Each entry of the renamed table is Route B: multiply in U(8), then map. Each entry of the U(12) table is Route A: map, then multiply in U(12). The tables agree in all 16 places, so the routes agree for every pair. ✓</p><p class="result"><strong>Result:</strong> φ passes all four checks, which are: mapping, one-to-one, onto and operation-preserving.</p></div></details><div class="concl"><p><strong>Conclusion.</strong> φ is an isomorphism, so:</p><div class="math">U(8) ≈ U(12)</div><div class="read"><span>Read it as:</span> "U(8) is isomorphic to U(12)." ∎</div></div><div class="note"><div class="nt">Notice: why any matching of 3, 5 and 7 works</div>
+<p>In both groups, multiplying two different elements other than 1 always gives the third one:</p><table class="cmp"><tr><th>In U(8)</th><th>In U(12)</th></tr><tr><td>3 · 5 = 15 = 7 (mod 8)</td><td>5 · 7 = 35 = 11 (mod 12)</td></tr><tr><td>3 · 7 = 21 = 5 (mod 8)</td><td>5 · 11 = 55 = 7 (mod 12)</td></tr><tr><td>5 · 7 = 35 = 3 (mod 8)</td><td>7 · 11 = 77 = 5 (mod 12)</td></tr></table>
+<p>So both groups follow the same two rules: every element squares to 1, and two different non-identity elements multiply to the third one. Any matching that sends 1 to 1 keeps both rules, so all 3 · 2 · 1 = 6 such matchings are isomorphisms. That's why a different choice in Step 3 works just as well.</p></div></div></details>
+</body></html>

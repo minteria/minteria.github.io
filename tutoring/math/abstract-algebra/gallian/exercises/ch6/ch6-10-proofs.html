@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 10: g ↦ g⁻¹ is an automorphism iff G is Abelian</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style><style>.neat table.lb{border-collapse:collapse;margin:.3em 0 .8em}.neat table.lb td{padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top}.neat table.lb td:first-child{font-weight:600;white-space:nowrap}</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 10</span></nav>
+
+<h1>Chapter 6, Problem 10</h1>
+<p class="lead">Let G be a group. Prove that the mapping α(g) = g⁻¹ for all g in G is an automorphism if and only if G is Abelian. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: where to start</summary><div class="cb"><p>This problem gives you the map: α sends each element to its inverse, α(g) = g⁻¹. "If and only if" means two proofs, one in each direction.</p>
+<ol class="outline">
+<li><strong>(⇐) If G is Abelian, then α is an automorphism.</strong> Run the four usual checks on α: real function, one-to-one, onto, keeps the operation. Only the last check needs Abelian.</li>
+<li><strong>(⇒) If α is an automorphism, then G is Abelian.</strong> The move that unlocks it: apply α to a⁻¹b⁻¹, the product of the inverses. Work it out two ways. One way gives ab and the other gives ba, so ab = ba.</li>
+</ol>
+<p>Two facts from Chapter 2 come up along the way: the inverse of an inverse is the original element, (a⁻¹)⁻¹ = a (Exercise 26), and Theorem 2.4, (ab)⁻¹ = b⁻¹a⁻¹ (nicknamed Socks–Shoes). Each is explained at the point where it is needed.</p></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>An "if and only if" needs two proofs: if G is Abelian, then the function α is an automorphism, and if the function α is an automorphism, then G is Abelian.</li>
+<li>For the first direction, the function α is a real function, one-to-one and onto in every group, because inverses are unique and the inverse of an inverse is the original element.</li>
+<li>The fourth check, keeping the operation, is where Abelian comes in: Theorem 2.4 (Socks–Shoes) says (ab)⁻¹ = b⁻¹a⁻¹, and Abelian lets us swap that to a⁻¹b⁻¹, which is α(a)α(b).</li>
+<li>For the second direction, we use only that the function α keeps the operation. Feeding it a⁻¹ and b⁻¹ gives ba on one side and ab on the other.</li>
+<li>So ab = ba for every a and b, which means G is Abelian.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each check gets its own row, so it is easy to see what is being shown.</p>
+<div class="neat">
+<p><strong>(⇐) Assume G is Abelian. Show α is an automorphism.</strong></p>
+<table class="lb"><tr><td>Well defined</td><td>each g has exactly one inverse (Theorem 2.3)</td></tr>
+<tr><td>One-to-one</td><td>α(a) = α(b) ⟹ a⁻¹ = b⁻¹ ⟹ a = b</td></tr>
+<tr><td>Onto</td><td>any g equals α(g⁻¹)</td></tr>
+<tr><td>Keeps the operation</td><td>α(ab) = (ab)⁻¹ = b⁻¹a⁻¹ = a⁻¹b⁻¹ = α(a)α(b)</td></tr></table>
+<p><strong>(⇒) Assume α is an automorphism. Show G is Abelian.</strong> For any a, b in G:</p>
+<table class="lb"><tr><td>One way</td><td>α(a⁻¹b⁻¹) = α(a⁻¹)α(b⁻¹) = ab</td></tr>
+<tr><td>Other way</td><td>α(a⁻¹b⁻¹) = (a⁻¹b⁻¹)⁻¹ = ba</td></tr>
+<tr><td>So</td><td>ab = ba, and G is Abelian. ∎</td></tr></table>
+</div>
+<p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p>
+<p class="para">(⇐) α is well defined since inverses are unique. If α(a) = α(b), then a⁻¹ = b⁻¹, so a = (a⁻¹)⁻¹ = (b⁻¹)⁻¹ = b. Any g = α(g⁻¹), so α is onto. And α(ab) = (ab)⁻¹ = b⁻¹a⁻¹ = a⁻¹b⁻¹ = α(a)α(b), using Abelian. (⇒) For a, b in G: ba = (a⁻¹b⁻¹)⁻¹ = α(a⁻¹b⁻¹) = α(a⁻¹)α(b⁻¹) = ab. So G is Abelian. ∎</p>
+<p class="shortnote"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p>
+<p class="shortnote"><strong>A note on notation.</strong> Both styles write the group's operation as two letters side by side, like ab, and lets one line hold several steps. The arrow ⟹ is read "which means". It uses two facts without stopping to prove them: (a⁻¹)⁻¹ = a, the inverse of an inverse (Chapter 2, Exercise 26), and (ab)⁻¹ = b⁻¹a⁻¹ (Theorem 2.4, nicknamed Socks–Shoes). The learning proof explains both at the point where they are needed.</p></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><strong>Part 1 (⇐): assume G is Abelian.</strong></p>
+<ul><li><strong>Mapping:</strong> every g has exactly one inverse (Theorem 2.3), so α(g) = g⁻¹ is one element.</li>
+<li><strong>One-to-one:</strong> if α(a) = α(b), then a⁻¹ = b⁻¹. Taking inverses, (a⁻¹)⁻¹ = (b⁻¹)⁻¹, so a = b (inverse of an inverse, Chapter 2 Exercise 26).</li>
+<li><strong>Onto:</strong> for any g in G, α(g⁻¹) = (g⁻¹)⁻¹ = g.</li>
+<li><strong>Keeps the operation:</strong> α(ab) = (ab)⁻¹ [definition] = b⁻¹a⁻¹ [Theorem 2.4 (Socks–Shoes)] = a⁻¹b⁻¹ [G is Abelian] = α(a)α(b) [definition].</li></ul>
+<p>So α is an automorphism.</p>
+<p><strong>Part 2 (⇒): assume α is an automorphism.</strong> Take any a, b in G.</p>
+<ul><li>α(a⁻¹b⁻¹) = α(a⁻¹)α(b⁻¹) [α keeps the operation] = (a⁻¹)⁻¹(b⁻¹)⁻¹ [definition] = ab [inverse of an inverse].</li>
+<li>α(a⁻¹b⁻¹) = (a⁻¹b⁻¹)⁻¹ [definition] = (b⁻¹)⁻¹(a⁻¹)⁻¹ [Theorem 2.4 (Socks–Shoes)] = ba [inverse of an inverse].</li></ul>
+<p>Both lines start from α(a⁻¹b⁻¹), so ab = ba. So G is Abelian. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to prove</summary><div class="cb">
+<p><strong>The problem.</strong> Let G be a group. Prove that the mapping α(g) = g⁻¹ for all g in G is an automorphism if and only if G is Abelian.</p>
+<ul><li><strong>G</strong> is any group, with identity element <strong>e</strong>. We write the group's operation as ab, which just means "a combined with b", whatever combining means in that group.</li>
+<li><strong>g⁻¹</strong> is the inverse element of g (its "undo"): g · g⁻¹ = e and g⁻¹ · g = e.</li>
+<li><strong>α</strong> is the Greek letter alpha, said "AL-fuh". Here it names a function (a mapping) from G to G. Its rule is:</li></ul><div class="math">α(g) = g⁻¹</div><div class="read"><span>Read it as:</span> "the function α takes any element g and sends it to its inverse element."</div>
+<p><strong>Words we need</strong></p>
+<ul><li><strong>Automorphism:</strong> an isomorphism from a group to itself. So the function α has to pass the four checks, which are: it is a mapping from G to G, it is one-to-one, it is onto, and it is operation-preserving. The only difference from an ordinary isomorphism is that it starts in G and also lands in G.</li>
+<li><strong>Abelian</strong> (said "uh-BEE-lee-un"): a group where the order of combining never matters. Formally, for all a, b in G, ab = ba. In plain words, "a then b" always gives the same result as "b then a."</li>
+<li><strong>If and only if</strong> (written iff, or ⇔): there are really two proofs to do, one in each direction.
+<ul><li><strong>(⇐)</strong>, read "is implied by": if G is Abelian, then the function α is an automorphism.</li>
+<li><strong>(⇒)</strong>, read "implies": if the function α is an automorphism, then G is Abelian.</li></ul></li></ul><div class="note"><div class="nt">Two levels</div><p>This problem is mostly about a function, α. We test it by feeding it elements and seeing where they land, but the claims are about the whole function.</p></div><p><strong>What we are given:</strong> a group G, and the function α(g) = g⁻¹.</p><p><strong>What we have to prove:</strong> both directions.</p><ul><li><strong>Part 1 (⇐):</strong> if G is Abelian, then the function α is an automorphism.</li><li><strong>Part 2 (⇒):</strong> if the function α is an automorphism, then G is Abelian.</li></ul></div></details><details class="sub2"><summary>Warm-up: the function α in U(10) (feel free to skip)</summary><div class="cb"><div class="remind"><div class="rt">This is a warm-up, not the proof</div><p>It shows what the function α does in one small group that is Abelian. If you are already comfortable with it, feel free to skip straight to Part 1.</p></div><p>U(10) = {1, 3, 7, 9} under multiplication mod 10. Its identity element is 1. U(10) is Abelian, because multiplying numbers in either order gives the same answer: 3 · 7 = 7 · 3.</p><p><strong>Step 1: find each element's inverse element</strong></p><div class="blk"><div class="bt">The inverse of 1</div><div class="math">1 · 1 = 1</div><p class="because">So 1⁻¹ = 1.</p></div><div class="blk"><div class="bt">The inverse of 3</div><div class="math">3 · 7 = 21</div><p class="because">21 = 1 (mod 10), because 21 ÷ 10 is 2 with remainder 1. So 3⁻¹ = 7.</p></div><div class="blk"><div class="bt">The inverse of 7</div><div class="math">7 · 3 = 21</div><p class="because">21 = 1 (mod 10), so 7⁻¹ = 3.</p></div><div class="blk"><div class="bt">The inverse of 9</div><div class="math">9 · 9 = 81</div><p class="because">81 = 1 (mod 10), because 81 ÷ 10 is 8 with remainder 1. So 9⁻¹ = 9.</p></div><p><strong>So the function α sends:</strong></p><table class="cmp"><tr><th>x</th><th>1</th><th>3</th><th>7</th><th>9</th></tr><tr><td>α(x) = x⁻¹</td><td>1</td><td>7</td><td>3</td><td>9</td></tr></table><p><strong>Step 2: is the function α operation-preserving here?</strong> Operation-preserving means two routes give the same answer: multiply first and then apply α, or apply α to each and then multiply. Test the pair 3 and 9.</p><table class="cmp"><tr><th>Route B: multiply, then apply α</th><th>Route A: apply α, then multiply</th></tr><tr><td>3 · 9 = 27 = 7 (mod 10)</td><td>α(3) = 7 and α(9) = 9</td></tr><tr><td>α(7) = 3</td><td>7 · 9 = 63 = 3 (mod 10)</td></tr><tr><td><strong>3</strong></td><td><strong>3</strong></td></tr></table><p class="result"><strong>Result:</strong> both routes give 3. The same happens for every pair, so in U(10) the function α is operation-preserving. It is also one-to-one and onto, since every element appears exactly once in the bottom row of the table.</p><p><strong>What the warm-up showed.</strong> In this Abelian group, the function α passed the checks. Part 1 shows this happens in every Abelian group, and Part 2 shows it can only happen when the group is Abelian.</p></div></details><details class="sub2"><summary>Part 1 (⇐): if G is Abelian, then α is an automorphism</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that the function α(g) = g⁻¹ is an automorphism exactly when G is Abelian.</li><li><strong>Done so far:</strong> the notation, and the warm-up in U(10).</li><li><strong>Now:</strong> Part 1. We are told G is Abelian, and we show the function α passes all four checks.</li></ul></div><p><strong>Given:</strong> G is Abelian, so ab = ba for every a and b in G.</p><p><strong>To prove:</strong> the function α passes all four checks, which are: it is a mapping (a real function), it is one-to-one, it is onto, and it keeps the operation.</p><p><strong>Check 1: α is a real function</strong></p><p class="goal"><strong>Goal:</strong> every g in G gets exactly one output.</p><p>Every element of a group has an inverse, and only one (Gallian Theorem 2.3). So α(g) = g⁻¹ is always exactly one element.</p><p class="result"><strong>Result:</strong> α is a mapping from G to G.</p><p><strong>Check 2: One-to-one</strong></p><p class="goal"><strong>Goal:</strong> show that if α(a) = α(b), then a = b.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Suppose α(a) = α(b).</td><td class=l>start of the check</td></tr><tr><td class=l>a⁻¹ = b⁻¹</td><td class=l>definition of α</td></tr></table><p><strong>We are stuck here.</strong> We know the two inverses are equal, but we want a and b themselves. The natural move is to undo the inverse by taking the inverse of both sides:</p><div class="math">(a⁻¹)⁻¹ = (b⁻¹)⁻¹</div><p>But what is (a⁻¹)⁻¹, the inverse of an inverse?</p><p><strong>Try it in U(10).</strong> 3⁻¹ = 7, because 3 · 7 = 21 = 1 (mod 10). And 7⁻¹ = 3, for the same reason. So (3⁻¹)⁻¹ = 7⁻¹ = 3: we are back where we started.</p><p><strong>Why that always happens.</strong> a⁻¹ · a = e and a · a⁻¹ = e. Read the other way around, that says a undoes a⁻¹. A group element has only one inverse (Theorem 2.3), so:</p><div class="math">(a⁻¹)⁻¹ = a</div><div class="read"><span>Read it as:</span> "undoing the undo of a brings you back to a." (Gallian Chapter 2, Exercise 26.)</div><p><strong>Finish the check</strong></p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>(a⁻¹)⁻¹ = (b⁻¹)⁻¹</td><td class=l>took the inverse of both sides</td></tr><tr><td class=l>a = b</td><td class=l>inverse of an inverse is the original</td></tr></table><p class="result"><strong>Result:</strong> α is one-to-one.</p><p><strong>Check 3: Onto</strong></p><p class="goal"><strong>Goal:</strong> show every g in G is hit, so some element gets mapped to g.</p><p>We need an element whose inverse is g. Check 2 just showed the inverse of g⁻¹ is g:</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(g⁻¹) = (g⁻¹)⁻¹</td><td class=l>definition of α</td></tr><tr><td class=l>(g⁻¹)⁻¹ = g</td><td class=l>inverse of an inverse is the original</td></tr></table><p class="result"><strong>Result:</strong> g is hit by g⁻¹, so α is onto.</p><p><strong>Check 4: Keeps the operation</strong></p><p class="goal"><strong>Goal:</strong> show α(ab) = α(a)α(b).</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(ab) = (ab)⁻¹</td><td class=l>definition of α</td></tr><tr><td class=l>α(a)α(b) = a⁻¹b⁻¹</td><td class=l>definition of α</td></tr></table><p><strong>We are stuck here.</strong> For these two to match, we need (ab)⁻¹ to equal a⁻¹b⁻¹. So the question is: what is the inverse of a product?</p><div class="note"><div class="nt">Box: Theorem 2.4 (Socks–Shoes): how to undo two steps</div>
+<p><strong>What the theorem says.</strong> Theorem 2.4 in the textbook: in any group, (ab)⁻¹ = b⁻¹a⁻¹ for all a and b. Read it as: "to undo a-then-b, undo b first, then undo a." Your class may not have used this name, so here is where it comes from.</p><p><strong>The everyday picture.</strong> In the morning you put on socks, then shoes. To undo that, you cannot take the socks off first. You take off the shoes, then the socks. Undoing happens in reverse order.</p>
+<p><strong>The same idea in a group.</strong> ab means "do a, then b." To undo it, undo b first, then a:</p><div class="math">(ab)⁻¹ = b⁻¹a⁻¹</div><div class="read"><span>Read it as:</span> "the inverse of ab is b-inverse times a-inverse, with the order flipped."</div><p><strong>Check that it works.</strong> Multiply ab by b⁻¹a⁻¹ and see whether we get e:</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>(ab)(b⁻¹a⁻¹) = a(bb⁻¹)a⁻¹</td><td class=l>regroup the brackets (associativity)</td></tr><tr><td class=l>a(bb⁻¹)a⁻¹ = a e a⁻¹</td><td class=l>b times its inverse is e</td></tr><tr><td class=l>a e a⁻¹ = aa⁻¹</td><td class=l>e does nothing</td></tr><tr><td class=l>aa⁻¹ = e</td><td class=l>a times its inverse is e</td></tr></table><p>The other order, (b⁻¹a⁻¹)(ab), works the same way, so b⁻¹a⁻¹ really is the inverse of ab. This is Theorem 2.4 in the textbook. The book gives it the nickname Socks–Shoes, because of the everyday picture above.</p><p><strong>Why the order matters here.</strong> Theorem 2.4 always gives b⁻¹a⁻¹, with the order flipped. Whether that equals a⁻¹b⁻¹ depends on whether the group lets you swap the order. That is exactly what this problem is about.</p></div><p><strong>Finish the check</strong></p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(ab) = (ab)⁻¹</td><td class=l>definition of α</td></tr><tr><td class=l>(ab)⁻¹ = b⁻¹a⁻¹</td><td class=l>Theorem 2.4 (Socks–Shoes)</td></tr><tr><td class=l>b⁻¹a⁻¹ = a⁻¹b⁻¹</td><td class=l>G is Abelian, so we can swap</td></tr><tr><td class=l>a⁻¹b⁻¹ = α(a)α(b)</td><td class=l>definition of α</td></tr></table><div class="read"><span>Read it as:</span> "Theorem 2.4 flips the order, and Abelian lets us flip it back."</div><p class="result"><strong>Result:</strong> α keeps the operation.</p><div class="note"><div class="nt">Where Abelian was used</div><p>Only in Check 4, on the third line. Checks 1 to 3 (mapping, one-to-one, onto) work in any group.</p></div><p><strong>Conclusion of Part 1.</strong> The function α passes all four checks (mapping, one-to-one, onto, keeps the operation), so α is an automorphism of G.</p></div></details><details class="sub2"><summary>Part 2 (⇒): if α is an automorphism, then G is Abelian</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that the function α(g) = g⁻¹ is an automorphism exactly when G is Abelian.</li><li><strong>Done so far:</strong> Part 1: if G is Abelian, the function α is an automorphism.</li><li><strong>Now:</strong> Part 2. Now we go the other way: we are told the function α is an automorphism, and we show G must be Abelian.</li></ul></div><p><strong>Given:</strong> the function α is an automorphism. The only part we will need is that it keeps the operation:</p><div class="math">α(xy) = α(x)α(y)  for all x, y in G</div><div class="read"><span>Read it as:</span> "combining first and then applying α gives the same answer as applying α to each and then combining."</div><p><strong>To prove:</strong> G is Abelian, which means ab = ba for every a and b in G.</p><p><strong>Step 1: Try the obvious thing</strong></p><p class="goal"><strong>Goal:</strong> use "α keeps the operation" on a and b, and see what comes out.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(ab) = α(a)α(b)</td><td class=l>α keeps the operation</td></tr><tr><td class=l>(ab)⁻¹ = a⁻¹b⁻¹</td><td class=l>definition of α, on both sides</td></tr><tr><td class=l>b⁻¹a⁻¹ = a⁻¹b⁻¹</td><td class=l>Theorem 2.4 (Socks–Shoes) on the left side</td></tr></table><div class="read"><span>Read it as:</span> "b-inverse times a-inverse equals a-inverse times b-inverse."</div><p><strong>We are stuck here.</strong> This says the <em>inverses</em> can be swapped. But we want a and b themselves to swap. Everything came out with an inverse on it, because α puts an inverse on whatever we feed it.</p><p><strong>Step 2: Feed it inverses instead</strong></p><p><strong>Why this choice.</strong> α turns each element into its inverse. If we feed it a⁻¹ and b⁻¹, it will turn them back into a and b, because the inverse of an inverse is the original. So we use "α keeps the operation" on a⁻¹ and b⁻¹, and compute α(a⁻¹b⁻¹) two ways.</p><p class="goal"><strong>Goal:</strong> compute α(a⁻¹b⁻¹) in two ways and compare.</p><p><strong>Way 1: split it first (α keeps the operation)</strong></p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(a⁻¹b⁻¹) = α(a⁻¹)α(b⁻¹)</td><td class=l>α keeps the operation</td></tr><tr><td class=l>α(a⁻¹)α(b⁻¹) = (a⁻¹)⁻¹(b⁻¹)⁻¹</td><td class=l>definition of α</td></tr><tr><td class=l>(a⁻¹)⁻¹(b⁻¹)⁻¹ = ab</td><td class=l>inverse of an inverse is the original</td></tr></table><p><strong>Way 2: use the rule for α directly</strong></p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>α(a⁻¹b⁻¹) = (a⁻¹b⁻¹)⁻¹</td><td class=l>definition of α</td></tr><tr><td class=l>(a⁻¹b⁻¹)⁻¹ = (b⁻¹)⁻¹(a⁻¹)⁻¹</td><td class=l>Theorem 2.4 (Socks–Shoes): undo the last step first</td></tr><tr><td class=l>(b⁻¹)⁻¹(a⁻¹)⁻¹ = ba</td><td class=l>inverse of an inverse is the original</td></tr></table><div class="remind"><div class="rt">Reminder: the two facts used here</div><p><strong>Inverse of an inverse:</strong> (x⁻¹)⁻¹ = x, undoing the undo brings you back. <strong>Theorem 2.4 (Socks–Shoes):</strong> (xy)⁻¹ = y⁻¹x⁻¹, to undo two steps, undo them in reverse order. Both are explained in Part 1, Checks 2 and 4. The first is Chapter 2, Exercise 26.</p></div><p><strong>Compare.</strong> Both ways started from the same element, α(a⁻¹b⁻¹), so they must give the same answer:</p><div class="math">ab = ba</div><div class="read"><span>Read it as:</span> "a then b gives the same result as b then a."</div><p class="result"><strong>Result:</strong> since a and b were any two elements of G, G is Abelian.</p><p><strong>Conclusion of Part 2.</strong> If the function α is an automorphism, then G is Abelian. Notice we only used that α keeps the operation.</p></div></details><div class="concl"><p><strong>Conclusion.</strong> Part 1 shows Abelian ⇒ α is an automorphism, and Part 2 shows α is an automorphism ⇒ Abelian. So the function α(g) = g⁻¹ is an automorphism if and only if G is Abelian. ∎</p></div></div></details>
+</body></html>

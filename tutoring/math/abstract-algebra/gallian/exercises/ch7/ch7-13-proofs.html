@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 7, Problem 13: subgroups between R⁺ and R*</title><meta name="claude:search" content="A worked solution page for an abstract algebra exercise on cosets and Lagrange’s Theorem: subgroups between R⁺ and R*. It has an outline, a shortest proof in two styles, a short proof with reasons, and a folded step-by-step learning proof with notation lessons, like a tutor’s worked example."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+table.cmp td.l{text-align:left}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+.selfc{font-size:.95rem;color:#444;background:#fff;border:1px dashed #cfd5dd;border-radius:10px;padding:.45rem .9rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch7/index.html">Chapter 7</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 13</span></nav>
+<h1>Chapter 7, Problem 13</h1><p class="lead">Let H be a subgroup of R*, the group of nonzero real numbers under multiplication. If R⁺ ⊆ H ⊆ R*, prove that H = R⁺ or H = R*. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.)</p><p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p><details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline"><li>H sits between R⁺, the positive real numbers, and R*, all nonzero real numbers, and either H has no negative numbers or it has at least one.</li><li>If H has no negative numbers, then every element of H is positive, and H already contains all positive numbers, so H = R⁺.</li><li>If H contains one negative number h, then any negative number c can be written as c = h · (c/h), where c/h is positive and so is in H.</li><li>Because H is closed under multiplication, c is then in H, so H contains every negative number as well as every positive one, and H = R*.</li><li>Either way, H = R⁺ or H = R*.</li></ol></div></details><details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we show</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">If R⁺ ⊆ H ⊆ R* and H is a subgroup, then H = R⁺ or H = R*.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Case 1</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">H has no negative number. Then H ⊆ R⁺ ⊆ H, so H = R⁺.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Case 2</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">H has a negative number h. Take any negative c. Then c/h > 0, so c/h ∈ R⁺ ⊆ H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Closure</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">c = h · (c/h) ∈ H, since h and c/h are in H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">H holds all positive and all negative reals: H = R*. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>If H contains no negative number, then H ⊆ R⁺, and with R⁺ ⊆ H we get H = R⁺. Otherwise let h ∈ H with h < 0. For any c ∈ R* with c < 0, we have c/h > 0, so c/h ∈ R⁺ ⊆ H, and by closure c = h(c/h) ∈ H. Thus H contains every negative real as well as every positive real, so H = R*. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> H, R⁺ and R* are the book’s names. We add h (said "aitch") for one negative number in H, the book’s usual letter for an element of H, and c (said "see") for "any negative number". c/h is said "c over h".</div></div></details><details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short"><p><em>Two cases.</em> Either H contains a negative number or it does not.</p><p><em>No negatives.</em> Then every element of H is positive, so H ⊆ R⁺. With R⁺ ⊆ H [given], H = R⁺ [two subsets each inside the other are equal].</p><p><em>Some negative.</em> Let h ∈ H with h < 0. Let c be any negative real. Then c/h is positive [negative divided by negative], so c/h ∈ R⁺ ⊆ H [given]. Then c = h · (c/h) ∈ H [H is closed under multiplication, as a subgroup]. So H contains all negative reals and all positive reals [given R⁺ ⊆ H], which is all of R*. Hence H = R*.</p><p><em>Conclusion.</em> H = R⁺ or H = R*. ∎</p></div></div></details><details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li><strong>R*</strong>, said "R star", is the set of nonzero real numbers, a group under multiplication (identity element 1; the inverse of x is 1/x).</li><li><strong>R⁺</strong>, said "R plus", is the set of positive real numbers. It is a subgroup of R*: a product of positives is positive, and 1/x is positive when x is.</li><li><strong>⊆</strong>, said "is a subset of": every element of the left set is in the right set.</li><li><strong>R⁺ ⊆ H ⊆ R*</strong>, said "R plus is a subset of H, which is a subset of R star": H contains all positive reals, and everything in H is a nonzero real.</li></ul><p><strong>What we’re given:</strong> a subgroup H of R* that contains every positive real number.</p><p><strong>What we have to prove:</strong> H is exactly R⁺ or exactly R*. Nothing in between is possible.</p></div></details><details class="sub2"><summary>Reading the notation (skip if you already get it)</summary><div class="cb"><p>This section has no new ideas, only practice reading the symbols.</p><div class="math">−2 ∈ R*,&nbsp; −2 ∉ R⁺</div><div class="read"><span>Read it as:</span> "minus two is in R star (it is a nonzero real), but minus two is not in R plus (it is not positive)."</div><div class="note"><div class="nt">Why the answer is believable, with cosets</div><p>R* splits into exactly two left cosets of R⁺: R⁺ itself (the positives) and (−1)R⁺ = {−x | x ∈ R⁺} (the negatives). A subgroup that contains R⁺ either stays inside the first coset or reaches into the second, and the proof shows that reaching in once grabs the whole second coset.</p></div></div></details><details class="sub2"><summary>Warm-up example (skip if you like): one negative number grabs them all</summary><div class="cb"><p>Suppose H contains R⁺ and also the number −2. (Any negative number would do; −2 is just simple.) Is −5 in H?</p><div class="blk"><div class="bt">Move 1: write −5 using −2</div><div class="math">−5 = (−2) · (5/2)</div><p class="because">(−2) · (5/2) = −10/2 = −5.</p></div><div class="blk"><div class="bt">Move 2: is 5/2 in H?</div><div class="math">5/2 > 0, so 5/2 ∈ R⁺ ⊆ H</div><p class="because">5/2 is positive, and H contains all positives.</p></div><div class="blk"><div class="bt">All together</div><div class="math">−5 = (−2) · (5/2) ∈ H</div><p class="because">H is a subgroup, so it is closed under multiplication, and both factors are in H.</p></div><p>The same trick works for every negative number. The general proof below does exactly this.</p></div></details><details class="sub2"><summary>Step 1: split into two cases</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that a subgroup H of R* with R⁺ ⊆ H ⊆ R* must be R⁺ or R*.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we decide how to organize the proof.</li></ul></div><p class="goal"><strong>Goal:</strong> find a way to cover every possible H.</p><p>Everything in H is a nonzero real, so it is positive or negative. H already has every positive number. The only question is about negative numbers. Either H has none, or it has at least one. These two cases cover every possibility.</p><p class="result"><strong>Result:</strong> Case 1 (Step 2): H has no negative numbers. Case 2 (Step 3): H has at least one.</p></div></details><details class="sub2"><summary>Step 2: Case 1, H has no negative numbers</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that a subgroup H of R* with R⁺ ⊆ H ⊆ R* must be R⁺ or R*.</li><li><strong>Done so far:</strong> Step 1 split the proof into two cases.</li><li><strong>Now:</strong> we handle the case with no negatives.</li></ul></div><p class="goal"><strong>Goal:</strong> show H = R⁺.</p><div class="math">H ⊆ R⁺</div><div class="read"><span>Read it as:</span> "every element of H is positive", because H has no negative numbers and no 0.</div><div class="math">R⁺ ⊆ H</div><div class="read"><span>Read it as:</span> "H contains every positive number", which is given.</div><div class="math">H = R⁺</div><div class="read"><span>Read it as:</span> "each set is inside the other, so they are the same set."</div><p class="result"><strong>Result:</strong> in Case 1, H = R⁺.</p></div></details><details class="sub2"><summary>Step 3: Case 2, H has a negative number</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that a subgroup H of R* with R⁺ ⊆ H ⊆ R* must be R⁺ or R*.</li><li><strong>Done so far:</strong> Step 2 showed: if H has no negatives, H = R⁺.</li><li><strong>Now:</strong> we handle the case where H has at least one negative number.</li></ul></div><p class="goal"><strong>Goal:</strong> show H = R*.</p><p>We call one negative number in H by the letter h (said "aitch"), the book’s usual letter for an element of H. To show H contains <strong>every</strong> negative number, we call an arbitrary negative number c (said "see"). We use letters because we must cover all negative numbers at once, not just −5 as in the warm-up.</p><div class="math">h ∈ H, h < 0</div><div class="read"><span>Read it as:</span> "h is in H and h is negative."</div><div class="math">c < 0</div><div class="read"><span>Read it as:</span> "c is any negative real number."</div><div class="math">c/h > 0</div><div class="read"><span>Read it as:</span> "c divided by h is positive", because a negative divided by a negative is positive.</div><div class="math">c/h ∈ H</div><div class="read"><span>Read it as:</span> "c over h is in H", because it is positive and H contains every positive number.</div><div class="remind"><div class="rt">The fact we need: closure</div><p>A subgroup is closed under the group’s operation: if two elements are in H, their product is in H. Here the operation is multiplication.</p></div><div class="math">c = h · (c/h)</div><div class="read"><span>Read it as:</span> "c equals h times c over h", since the h’s cancel.</div><div class="math">c ∈ H</div><div class="read"><span>Read it as:</span> "c is in H", because it is a product of two elements of H.</div><p>So H contains every negative real number. It also contains every positive real number. That is all of R*.</p><div class="math">H = R*</div><div class="read"><span>Read it as:</span> "H is all nonzero real numbers."</div><p class="result"><strong>Result:</strong> in Case 2, H = R*.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">H = R⁺&nbsp; or&nbsp; H = R*</div><div class="read"><span>Read it as:</span> "A subgroup of R star that contains all positive reals is either exactly the positive reals, or, as soon as it holds one negative number, all of R star." ∎</div></div></div></details></body></html>

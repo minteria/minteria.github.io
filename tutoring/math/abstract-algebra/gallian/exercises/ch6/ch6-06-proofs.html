@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 6: Isomorphism is an equivalence relation</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 6</span></nav>
+
+<h1>Chapter 6, Problem 6</h1>
+<p class="lead">Prove that isomorphism is an equivalence relation. That is, for any groups G, H and K, G ≈ G; G ≈ H implies H ≈ G; and G ≈ H and H ≈ K implies G ≈ K. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: the three maps you need</summary><div class="cb"><p>Each part of this problem asks you to show that two groups are isomorphic. That always means the same job: <strong>find a map, then check it is one-to-one, onto, and keeps the operation.</strong> The hard part is knowing which map to use. Here they are:</p>
+<ol class="outline">
+<li><strong>Reflexive (G ≈ G):</strong> use the identity mapping ε, which sends every element to itself. Nothing moves, so every check passes.</li>
+<li><strong>Symmetric (G ≈ H gives H ≈ G):</strong> you are handed φ from G to H. Use φ⁻¹, which runs φ backward from H to G.</li>
+<li><strong>Transitive (G ≈ H and H ≈ K give G ≈ K):</strong> you are handed φ from G to H and ψ from H to K. Use ψφ, which does φ first and then ψ, going from G to K.</li>
+</ol>
+<p>Once you know which map to use, each part is the same four steps you have done before: define the map, check one-to-one, check onto, check that it keeps the operation.</p></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to show that "is isomorphic to" behaves like "equals": every group matches itself, a matching works in both directions, and two matchings can be chained.</li>
+<li>For reflexive, the identity map ε sends every element to itself, so it passes the checks right away.</li>
+<li>For symmetric, we are handed an isomorphism φ from G to H and run it backward. That backward map φ⁻¹ is a real function because φ is one-to-one and onto, and it passes the checks because φ does.</li>
+<li>For transitive, we are handed φ from G to H and ψ from H to K, and we do one and then the other. That combined map ψφ passes each check because both pieces pass it.</li>
+<li>So isomorphism is an equivalence relation.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Reflexive: ε(g) = g is one-to-one and onto, and ε(ab) = ab = ε(a)ε(b). Symmetric: if φ: G → H is an isomorphism, then φ⁻¹ is one-to-one and onto. For x = φ(a) and y = φ(b), φ(ab) = xy, so φ⁻¹(xy) = ab = φ⁻¹(x)φ⁻¹(y). Transitive: ψφ is one-to-one and onto because both pieces are, and ψ(φ(ab)) = ψ(φ(a)φ(b)) = ψ(φ(a))ψ(φ(b)). ∎</p>
+<p class="shortnote"><strong>A note on notation.</strong> This proof uses the textbook's names: φ⁻¹ ("phi inverse") for φ run backward, and ψφ for "do φ first, then ψ". It also writes every operation as two letters side by side, like ab, instead of using ·, ∗ and ⊕. Textbooks often do this. The learning proof keeps the separate names and symbols so each step is easier to follow.</p></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p>G uses the operation ·, H uses ∗, and K uses ⊕. Each part builds a map and checks it is one-to-one, onto, and keeps the operation.</p>
+<p><strong>Part 1 (reflexive): G ≈ G.</strong> Define ε(g) = g. One-to-one: if ε(a) = ε(b), then a = b, because ε changes nothing. Onto: any g in G is hit by g itself. Keeps the operation: ε(a · b) = a · b = ε(a) · ε(b). So G ≈ G.</p>
+<p><strong>Part 2 (symmetric): if G ≈ H, then H ≈ G.</strong> We are handed an isomorphism φ: G → H.</p>
+<ol>
+<li><strong>Define φ⁻¹.</strong> φ⁻¹ sends each x in H back to the element of G that φ sent to x. So φ⁻¹(x) = a exactly when φ(a) = x.</li>
+<li><strong>φ⁻¹ is a real function.</strong> Every x in H was sent from somewhere, because φ is onto. And from only one place, because φ is one-to-one. So φ⁻¹ gives each x exactly one answer.</li>
+<li><strong>One-to-one.</strong> Suppose φ⁻¹(x) and φ⁻¹(y) are the same element a. Then φ sent a to x and also to y. φ sends a to only one place, so x = y.</li>
+<li><strong>Onto.</strong> Take any a in G. φ sends a to some x in H, and φ⁻¹ sends x back to a. So a is hit.</li>
+<li><strong>Keeps the operation.</strong> Take x and y in H, and say they came from a and b, so φ(a) = x and φ(b) = y. Since φ keeps the operation, x ∗ y came from a · b. So φ⁻¹ sends x ∗ y back to a · b. That gives φ⁻¹(x ∗ y) = a · b = φ⁻¹(x) · φ⁻¹(y).</li>
+</ol><p>So φ⁻¹ is an isomorphism, and H ≈ G.</p>
+<p><strong>Part 3 (transitive): if G ≈ H and H ≈ K, then G ≈ K.</strong> We are handed isomorphisms φ: G → H and ψ: H → K. Define (ψφ)(a) = ψ(φ(a)). One-to-one: if (ψφ)(a) = (ψφ)(b), then φ(a) = φ(b) because ψ is one-to-one, and then a = b because φ is one-to-one. Onto: for any z in K, ψ is onto, so some y in H has ψ(y) = z. φ is onto, so some a in G has φ(a) = y. Then (ψφ)(a) = z. Keeps the operation: (ψφ)(a · b) = ψ(φ(a) ∗ φ(b)) = ψ(φ(a)) ⊕ ψ(φ(b)) = (ψφ)(a) ⊕ (ψφ)(b). So G ≈ K.</p>
+<p>≈ is reflexive, symmetric and transitive, so isomorphism is an equivalence relation. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the symbols mean, and what we have to prove</summary><div class="cb">
+<p><strong>The problem.</strong> Prove that isomorphism is an equivalence relation. That is, for any groups G, H and K:</p>
+<ul><li><strong>Reflexive:</strong> G ≈ G</li><li><strong>Symmetric:</strong> G ≈ H implies H ≈ G</li><li><strong>Transitive:</strong> G ≈ H and H ≈ K implies G ≈ K</li></ul>
+<p><strong>What G ≈ H means.</strong> The symbol ≈ is read "is isomorphic to".</p><div class="math">G ≈ H</div><div class="read"><span>Read it as:</span> "G is isomorphic to H": there <em>exists</em> a map from G to H that is one-to-one, onto, and keeps the operation.</div>
+<ul><li>To <strong>prove</strong> G ≈ H, we must write down a map from G to H and check those three things.</li>
+<li>To <strong>assume</strong> G ≈ H means we are handed such a map, and we may use its three properties.</li></ul>
+<p>Every isomorphism proof follows the same pattern:</p>
+<ol><li>Define the map.</li><li>Check it is one-to-one (no two elements land in the same place).</li><li>Check it is onto (every element of the landing group gets hit).</li><li>Check it keeps the operation (combine then map gives the same answer as map then combine).</li></ol>
+<p><strong>The operations.</strong> To keep them apart, G uses ·, H uses ∗, and K uses ⊕.</p>
+<p><strong>The maps, and how to say them.</strong> Each part needs its own map. We use the same letters as the textbook:</p><table class="cmp"><tr><th>Letter</th><th>Say it</th><th>What it is</th></tr><tr><td>ε</td><td>"EP-sih-lon"</td><td class=l>the identity map on G, which sends every element to itself (Part 1)</td></tr><tr><td>φ</td><td>"fee" or "fy"</td><td class=l>the isomorphism from G to H that we are handed (Parts 2 and 3)</td></tr><tr><td>φ⁻¹</td><td>"fee inverse"</td><td class=l>φ run backward, from H to G (Part 2). The little ⁻¹ means "undo", the same as in a⁻¹ for elements.</td></tr><tr><td>ψ</td><td>"sigh" or "psee"</td><td class=l>the isomorphism from H to K that we are handed (Part 3)</td></tr><tr><td>ψφ</td><td>"psi phi"</td><td class=l>do φ first, then ψ, from G to K (Part 3). Read right to left: the map on the right acts first.</td></tr></table></div></details><details class="sub2"><summary>Warm-up: running an isomorphism backward (feel free to skip)</summary><div class="cb"><div class="remind"><div class="rt">This is a warm-up, not the proof</div><p>It is one small example with real numbers. If you are comfortable with Part 2, feel free to skip ahead.</p></div>
+<p><strong>Why this warm-up.</strong> Part 2 builds a map φ⁻¹ that runs an isomorphism backward. This warm-up shows the same idea with real numbers first.</p>
+<p><strong>The two groups</strong></p>
+<ul><li>Z₄ = {0, 1, 2, 3}, with the operation + (mod 4)</li><li>U(5) = {1, 2, 3, 4}, with the operation · (mod 5)</li></ul>
+<p><strong>The forward map φ.</strong> φ sends k to 2ᵏ (mod 5). Here it is for each element:</p><table class="cmp"><tr><th>k in Z₄</th><th>φ(k) = 2ᵏ (mod 5)</th></tr><tr><td>0</td><td>2⁰ = 1</td></tr><tr><td>1</td><td>2¹ = 2</td></tr><tr><td>2</td><td>2² = 4</td></tr><tr><td>3</td><td>2³ = 8 = 3</td></tr></table><div class="read"><span>Read it as:</span> "0 gets mapped to 1, 1 to 2, 2 to 4, and 3 to 3."</div><p>This φ is an isomorphism. We take that as given here, the same way Part 2 is handed its φ.</p><p><strong>Running it backward: φ⁻¹.</strong> φ⁻¹ undoes φ: wherever φ sends an element, φ⁻¹ sends it back.</p><table class="cmp"><tr><th>x in U(5)</th><th>φ⁻¹(x)</th></tr><tr><td>1</td><td>0</td></tr><tr><td>2</td><td>1</td></tr><tr><td>4</td><td>2</td></tr><tr><td>3</td><td>3</td></tr></table><div class="read"><span>Read it as:</span> "φ sent 1 to 2, so φ⁻¹ sends 2 back to 1," and so on for each row.</div><p><strong>Why φ⁻¹ is a real function.</strong> Every element of U(5) appears exactly once in φ's column. It appears at least once because φ is onto, and at most once because φ is one-to-one. So going backward, every x gets exactly one answer.</p><p><strong>Does φ⁻¹ keep the operation? One check</strong></p><p class="goal"><strong>Goal:</strong> check that φ⁻¹(2 · 4) = φ⁻¹(2) + φ⁻¹(4).</p><table class="cmp"><tr><th>Combine first in U(5), then go back</th><th>Go back first, then combine in Z₄</th></tr><tr><td>2 · 4 = 8 = 3 (mod 5)</td><td>φ⁻¹(2) = 1 and φ⁻¹(4) = 2</td></tr><tr><td>φ⁻¹(3) = 3</td><td>1 + 2 = 3 (mod 4)</td></tr></table><p class="result"><strong>Result:</strong> both sides give 3. Notice that the operation changes on the way back: · in U(5) becomes + in Z₄.</p><p><strong>What the warm-up showed.</strong> Part 2 does exactly this, but for any isomorphism φ, without a table.</p></div></details><details class="sub2"><summary>Part 1 (reflexive): G ≈ G</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that "is isomorphic to" (written ≈) is an equivalence relation: it is reflexive, symmetric and transitive.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> Part 1: show every group is isomorphic to itself.</li></ul></div><p><strong>Given:</strong> G is a group with operation ·. Nothing else.</p><p><strong>To prove:</strong> G ≈ G. We must find a map from G to G and show it is one-to-one, onto, and keeps the operation.</p><p><strong>Step 1: Define the map</strong></p><p class="goal"><strong>Goal:</strong> write down a map from G to G.</p><p>Let ε: G → G be the identity map:</p><div class="math">ε(g) = g</div><div class="read"><span>Read it as:</span> "ε sends every element g to itself."</div><p><strong>Step 2: One-to-one</strong></p><p class="goal"><strong>Goal:</strong> show that if ε(a) = ε(b), then a = b.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Suppose ε(a) = ε(b).</td><td class=l>start of the check</td></tr><tr><td class=l>ε(a) = a and ε(b) = b</td><td class=l>definition of ε</td></tr><tr><td class=l>So a = b.</td><td class=l>both sides of ε(a) = ε(b) are just a and b</td></tr></table><p class="result"><strong>Result:</strong> ε is one-to-one.</p><p><strong>Step 3: Onto</strong></p><p class="goal"><strong>Goal:</strong> show every g in G is hit, meaning some element is sent to g.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Take any g in G.</td><td class=l>start of the check</td></tr><tr><td class=l>ε(g) = g</td><td class=l>definition of ε</td></tr><tr><td class=l>So g is hit by g itself.</td><td class=l>ε sends g to g</td></tr></table><p class="result"><strong>Result:</strong> ε is onto.</p><p><strong>Step 4: Keeps the operation</strong></p><p class="goal"><strong>Goal:</strong> show ε(a · b) = ε(a) · ε(b) for all a, b in G.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Take any a, b in G. Then a · b is in G.</td><td class=l>closure</td></tr><tr><td class=l>ε(a · b) = a · b</td><td class=l>definition of ε</td></tr><tr><td class=l>ε(a) · ε(b) = a · b</td><td class=l>definition of ε, used on a and on b</td></tr><tr><td class=l>So ε(a · b) = ε(a) · ε(b).</td><td class=l>both sides equal a · b</td></tr></table><div class="read"><span>Read it as:</span> "combining first and then doing nothing gives the same answer as doing nothing to each and then combining."</div><p class="result"><strong>Result:</strong> ε keeps the operation.</p><p><strong>Conclusion of Part 1.</strong> ε is one-to-one, onto, and keeps the operation, so ε is an isomorphism from G to G. That means G ≈ G. Since G was any group, every group is isomorphic to itself.</p></div></details><details class="sub2"><summary>Part 2 (symmetric): if G ≈ H, then H ≈ G</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that "is isomorphic to" (written ≈) is an equivalence relation: it is reflexive, symmetric and transitive.</li><li><strong>Done so far:</strong> Part 1, every group is isomorphic to itself.</li><li><strong>Now:</strong> Part 2: show a matching works in both directions, by running φ backward.</li></ul></div><p><strong>Given:</strong> G has operation ·, H has operation ∗, and G ≈ H. By the definition of ≈, assuming G ≈ H means there is a map φ: G → H that is:</p><ul><li>one-to-one,</li><li>onto, and</li><li>keeps the operation:</li></ul><div class="math">φ(a · b) = φ(a) ∗ φ(b) for all a, b in G</div><div class="read"><span>Read it as:</span> "combining in G and then mapping gives the same answer as mapping each one and then combining in H."</div><p>We do not build φ. The assumption hands it to us.</p><p><strong>To prove:</strong> H ≈ G. We must find a map from H to G and show it is one-to-one, onto, and keeps the operation.</p><p><strong>Step 1: Define φ⁻¹</strong></p><p class="goal"><strong>Goal:</strong> write down a map from H to G.</p><p>φ⁻¹ sends each x in H back to the element of G that φ sent to x. In symbols:</p><div class="math">φ⁻¹(x) = a  exactly when  φ(a) = x</div><div class="read"><span>Read it as:</span> "φ sends a to x, so φ⁻¹ sends x back to a."</div><p>This backward map is called the inverse of φ, written φ⁻¹ ("phi inverse").</p><p><strong>Step 2: φ⁻¹ is a real function</strong></p><p class="goal"><strong>Goal:</strong> show every x in H gets exactly one answer under φ⁻¹.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Every x in H was sent from at least one a in G.</td><td class=l>φ is onto</td></tr><tr><td class=l>Every x in H was sent from at most one a in G.</td><td class=l>φ is one-to-one</td></tr><tr><td class=l>So φ⁻¹(x) is always exactly one element.</td><td class=l>at least one and at most one means exactly one</td></tr></table><p class="result"><strong>Result:</strong> φ⁻¹ is a real function.</p><p><strong>Step 3: One-to-one</strong></p><p class="goal"><strong>Goal:</strong> show that if φ⁻¹(x) = φ⁻¹(y), then x = y.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Suppose φ⁻¹(x) = φ⁻¹(y). Call that element a.</td><td class=l>start of the check</td></tr><tr><td class=l>φ⁻¹(x) = a means φ(a) = x.</td><td class=l>definition of φ⁻¹</td></tr><tr><td class=l>φ⁻¹(y) = a means φ(a) = y.</td><td class=l>definition of φ⁻¹</td></tr><tr><td class=l>So x = φ(a) = y.</td><td class=l>φ sends a to only one place (φ is a function)</td></tr></table><p class="result"><strong>Result:</strong> φ⁻¹ is one-to-one.</p><p><strong>Step 4: Onto</strong></p><p class="goal"><strong>Goal:</strong> show every a in G is hit, meaning some x in H has φ⁻¹(x) = a.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Take any a in G.</td><td class=l>start of the check</td></tr><tr><td class=l>Let x = φ(a). Then x is in H.</td><td class=l>φ maps G into H</td></tr><tr><td class=l>Since φ(a) = x, we get φ⁻¹(x) = a.</td><td class=l>definition of φ⁻¹</td></tr></table><p class="result"><strong>Result:</strong> φ⁻¹ is onto.</p><p><strong>Step 5: Keeps the operation</strong></p><p class="goal"><strong>Goal:</strong> show φ⁻¹(x ∗ y) = φ⁻¹(x) · φ⁻¹(y) for all x, y in H.</p><p>Left side: combine in H with ∗, then send back to G. Right side: send each back to G, then combine with ·.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Take any x, y in H. Let a = φ⁻¹(x) and b = φ⁻¹(y).</td><td class=l>naming the elements</td></tr><tr><td class=l>So φ(a) = x and φ(b) = y.</td><td class=l>definition of φ⁻¹</td></tr><tr><td class=l>φ(a · b) = φ(a) ∗ φ(b)</td><td class=l>φ keeps the operation</td></tr><tr><td class=l>φ(a · b) = x ∗ y</td><td class=l>φ(a) = x and φ(b) = y</td></tr><tr><td class=l>So φ⁻¹(x ∗ y) = a · b.</td><td class=l>definition of φ⁻¹: φ sends a · b to x ∗ y</td></tr><tr><td class=l>a · b = φ⁻¹(x) · φ⁻¹(y)</td><td class=l>how we named a and b</td></tr><tr><td class=l>So φ⁻¹(x ∗ y) = φ⁻¹(x) · φ⁻¹(y).</td><td class=l>the last two lines together</td></tr></table><p><strong>In plain English:</strong> x came from a, and y came from b. φ keeps the operation, so x ∗ y came from a · b. So sending x ∗ y back gives a · b.</p><p class="result"><strong>Result:</strong> φ⁻¹ keeps the operation.</p><p><strong>Conclusion of Part 2.</strong> φ⁻¹ is one-to-one, onto, and keeps the operation, so φ⁻¹ is an isomorphism from H to G. That means H ≈ G.</p></div></details><details class="sub2"><summary>Part 3 (transitive): if G ≈ H and H ≈ K, then G ≈ K</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that "is isomorphic to" (written ≈) is an equivalence relation: it is reflexive, symmetric and transitive.</li><li><strong>Done so far:</strong> Part 1 (every group matches itself) and Part 2 (a matching works in both directions).</li><li><strong>Now:</strong> Part 3: show two matchings can be chained, by doing φ and then ψ.</li></ul></div><p><strong>Given:</strong> G has operation ·, H has operation ∗, K has operation ⊕. We assume G ≈ H and H ≈ K. By the definition of ≈, that hands us two maps:</p><ul><li>φ: G → H, one-to-one, onto, and φ(a · b) = φ(a) ∗ φ(b) for all a, b in G.</li><li>ψ: H → K, one-to-one, onto, and ψ(x ∗ y) = ψ(x) ⊕ ψ(y) for all x, y in H.</li></ul><p><strong>To prove:</strong> G ≈ K. We must find a map from G to K and show it is one-to-one, onto, and keeps the operation.</p><p><strong>Step 1: Define ψφ</strong></p><p class="goal"><strong>Goal:</strong> write down a map from G to K.</p><div class="math">(ψφ)(a) = ψ(φ(a))</div><div class="read"><span>Read it as:</span> "first φ takes a to H, then ψ takes that to K."</div><p>This is the composition ψφ, read "psi phi" or "psi after phi". Composition is read right to left: the map on the right acts first. Each step gives one answer, so ψφ is a real function.</p><p><strong>Step 2: One-to-one</strong></p><p class="goal"><strong>Goal:</strong> show that if (ψφ)(a) = (ψφ)(b), then a = b.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Suppose (ψφ)(a) = (ψφ)(b).</td><td class=l>start of the check</td></tr><tr><td class=l>ψ(φ(a)) = ψ(φ(b))</td><td class=l>definition of ψφ</td></tr><tr><td class=l>φ(a) = φ(b)</td><td class=l>ψ is one-to-one</td></tr><tr><td class=l>a = b</td><td class=l>φ is one-to-one</td></tr></table><p class="result"><strong>Result:</strong> ψφ is one-to-one.</p><p><strong>Step 3: Onto</strong></p><p class="goal"><strong>Goal:</strong> show every z in K is hit, meaning some a in G has (ψφ)(a) = z.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>Take any z in K.</td><td class=l>start of the check</td></tr><tr><td class=l>There is a y in H with ψ(y) = z.</td><td class=l>ψ is onto</td></tr><tr><td class=l>There is an a in G with φ(a) = y.</td><td class=l>φ is onto</td></tr><tr><td class=l>(ψφ)(a) = ψ(φ(a))</td><td class=l>definition of ψφ</td></tr><tr><td class=l>ψ(φ(a)) = ψ(y)</td><td class=l>φ(a) = y</td></tr><tr><td class=l>ψ(y) = z</td><td class=l>how we chose y</td></tr></table><p class="result"><strong>Result:</strong> ψφ is onto.</p><p><strong>Step 4: Keeps the operation</strong></p><p class="goal"><strong>Goal:</strong> show (ψφ)(a · b) = (ψφ)(a) ⊕ (ψφ)(b) for all a, b in G.</p><table class="cmp"><tr><th>Line</th><th>Because</th></tr><tr><td class=l>(ψφ)(a · b) = ψ(φ(a · b))</td><td class=l>definition of ψφ</td></tr><tr><td class=l>ψ(φ(a · b)) = ψ(φ(a) ∗ φ(b))</td><td class=l>φ keeps the operation</td></tr><tr><td class=l>ψ(φ(a) ∗ φ(b)) = ψ(φ(a)) ⊕ ψ(φ(b))</td><td class=l>ψ keeps the operation</td></tr><tr><td class=l>ψ(φ(a)) ⊕ ψ(φ(b)) = (ψφ)(a) ⊕ (ψφ)(b)</td><td class=l>definition of ψφ</td></tr></table><p><strong>In plain English:</strong> φ lets you combine before or after the first trip, and ψ lets you combine before or after the second. So you can combine before or after the whole trip.</p><p class="result"><strong>Result:</strong> ψφ keeps the operation.</p><p><strong>Conclusion of Part 3.</strong> ψφ is one-to-one, onto, and keeps the operation, so ψφ is an isomorphism from G to K. That means G ≈ K.</p></div></details><div class="concl"><p><strong>Final conclusion.</strong> ≈ is reflexive (Part 1), symmetric (Part 2) and transitive (Part 3). So isomorphism is an equivalence relation. ∎</p></div></div></details>
+</body></html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 12: find G and H with G ≉ H but Aut(G) ≈ Aut(H)</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 12</span></nav>
+
+<h1>Chapter 6, Problem 12</h1>
+<p class="lead">Find two groups G and H such that G ≉ H, but Aut(G) ≈ Aut(H). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: where to look</summary><div class="cb"><p>This problem asks you to come up with the groups yourself. Here's where to look, and why.</p>
+<ol>
+<li><strong>Look at small cyclic groups Zₙ.</strong> Their automorphisms are easy to list, because an automorphism of Zₙ is completely decided by where it sends 1.</li>
+<li><strong>Pick two different sizes.</strong> Groups with different numbers of elements can never be isomorphic, so that half of the problem is free.</li>
+<li><strong>Find two that have the same number of automorphisms.</strong> Z₃ and Z₄ each have exactly two automorphisms. Any two groups with two elements have the same table, so their automorphism groups match.</li>
+</ol>
+<p>Other pairs work too (see "Other answers" at the end). You only need one pair, with a check that it works.</p></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want two groups that are not isomorphic but have isomorphic automorphism groups, and we choose G = Z₃ and H = Z₄.</li>
+<li>Z₃ has 3 elements and Z₄ has 4, so there is no one-to-one and onto pairing between them, which means Z₃ ≉ Z₄.</li>
+<li>An automorphism of Z₃ is decided by where it sends 1, and 1 has to go to 1 or 2, so Aut(Z₃) has exactly two elements. Following the book, we name each automorphism by where it sends 1: α₁ sends 1 to 1 (it is the identity), and α₂ sends 1 to 2, so α₂(k) = 2k.</li>
+<li>In the same way, 1 has to go to 1 or 3 in Z₄, so Aut(Z₄) has exactly two elements: α₁, the identity, and α₃, which sends 1 to 3, so α₃(k) = 3k.</li>
+<li>In both groups the second automorphism, done twice, gives the identity function, so the two tables match and Aut(Z₃) ≈ Aut(Z₄).</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Our answer</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">G = Z₃ and H = Z₄.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Not isomorphic</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Z₃ has 3 elements and Z₄ has 4, so Z₃ ≉ Z₄.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Aut(Z₃)</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">An automorphism is decided by where 1 goes, and 1 must go to a generator: 1 or 2. So Aut(Z₃) = {α₁, α₂}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Aut(Z₄)</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">The generators of Z₄ are 1 and 3, so Aut(Z₄) = {α₁, α₃}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Same table</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">α₂(α₂(k)) = 4k = k in Z₃ and α₃(α₃(k)) = 9k = k in Z₄, so each non-identity automorphism undoes itself.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Matching α₁ with α₁ and α₂ with α₃ is an isomorphism, so Aut(Z₃) ≈ Aut(Z₄). ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Let G = Z₃ and H = Z₄. Since |Z₃| ≠ |Z₄|, Z₃ ≉ Z₄. An automorphism α of Zₙ satisfies α(k) = kα(1), and α(1) must be a generator of Zₙ, so Aut(Z₃) = {α₁, α₂} and Aut(Z₄) = {α₁, α₃}. Each is a group of order 2, so each is isomorphic to Z₂, and Aut(Z₃) ≈ Aut(Z₄). ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> Zₙ is {0, 1, …, n − 1} under addition mod n. Aut(G) is the set of all automorphisms of G, combined by doing one after another. Following the book’s Example 13, α with a small number underneath (a subscript) names an automorphism by where it sends 1: α₁ sends 1 to 1, so it is the identity mapping, α₁(k) = k. α₂ sends 1 to 2, so α₂(k) = 2k. α₃ sends 1 to 3, so α₃(k) = 3k. The subscript is a label, not a power. |Z₃| means the number of elements of Z₃. ≉ means "is not isomorphic to". </div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Choice.</em> Let G = Z₃ and H = Z₄.</p>
+<p><em>Z₃ ≉ Z₄.</em> An isomorphism is one-to-one and onto, so it pairs up the elements exactly. Z₃ has 3 elements and Z₄ has 4, so no isomorphism exists.</p>
+<p><em>Naming.</em> As in the book’s Example 13, α<sub>k</sub> (said "alpha k") is the automorphism that sends 1 to k. So α₁ is the identity, α₂(k) = 2k and α₃(k) = 3k.</p>
+<p><em>Aut(Z₃).</em> Let α be an automorphism of Z₃.</p>
+<ul><li>α(k) = α(1 + ⋯ + 1) = α(1) + ⋯ + α(1) = kα(1) [α keeps the operation]</li>
+<li>α(1) has the same order as 1, which is 3 [Theorem 6.2], so α(1) = 1 or 2</li>
+<li>α₁ (the identity, α₁(k) = k) and α₂ (α₂(k) = 2k) are both automorphisms [checked in the learning proof]</li></ul>
+<p>So Aut(Z₃) = {α₁, α₂}.</p>
+<p><em>Aut(Z₄).</em> In the same way, α(1) has order 4, so α(1) = 1 or 3, and Aut(Z₄) = {α₁, α₃}.</p>
+<p><em>Aut(Z₃) ≈ Aut(Z₄).</em> In Aut(Z₃), (α₂α₂)(k) = 2(2k) = 4k = k, so α₂α₂ = α₁. In Aut(Z₄), (α₃α₃)(k) = 3(3k) = 9k = k, so α₃α₃ = α₁. So the two tables match, and the pairing α₁ ↔ α₁, α₂ ↔ α₃ is an isomorphism. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to find</summary><div class="cb"><ul><li><strong>Zₙ</strong>, said "zee n", is the group {0, 1, 2, …, n − 1} with addition mod n: add, then keep the remainder after dividing by n. For example, in Z₄, 3 + 2 = 1, because 5 has remainder 1 after dividing by 4.</li>
+<li>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing. As in the book, we write a function by its rule, like α₂(k) = 2k: "α₂ sends k to 2k".</li>
+<li>An <strong>automorphism</strong> of a group is an isomorphism from the group to itself: a function that is one-to-one, onto, and keeps the operation.</li>
+<li><strong>Aut(G)</strong>, said "aut of G", is the set of all automorphisms of G. Its operation is doing one function after another (composition). Theorem 6.4 says Aut(G) is a group.</li>
+<li><strong>α</strong> (the Greek letter alpha, said "AL-fuh") is the book’s usual letter for an automorphism. You will see it with a small number underneath, like α₁, α₂, α₃. Step 2 explains exactly what that number means, at the point where we need it.</li>
+<li><strong>≈</strong> means "is isomorphic to", and <strong>≉</strong> means "is not isomorphic to".</li></ul><div class="note"><div class="nt">Two levels: groups and their automorphism groups</div><p>This problem has two levels. On the bottom level are the groups G and H, whose elements are numbers. On the top level are Aut(G) and Aut(H), whose elements are functions. We need G and H to be different, but Aut(G) and Aut(H) to be the same shape.</p></div><p><strong>What we're given:</strong> nothing specific. We get to choose G and H.</p>
+<p><strong>What we have to find and prove:</strong> two groups G and H with</p>
+<ul><li>G ≉ H (G and H are not isomorphic), and</li><li>Aut(G) ≈ Aut(H) (their automorphism groups are isomorphic).</li></ul>
+<p>A "find" problem has two parts: give the answer, then prove that it works. Our answer is G = Z₃ and H = Z₄. The steps below show why it works.</p></div></details><details class="sub2"><summary>Step 1: Z₃ and Z₄ are not isomorphic</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find two groups G and H that are not isomorphic, but whose automorphism groups Aut(G) and Aut(H) are isomorphic.</li><li><strong>Done so far:</strong> we chose G = Z₃ and H = Z₄.</li><li><strong>Now:</strong> we check the first half: Z₃ ≉ Z₄.</li></ul></div><p class="goal"><strong>Goal:</strong> show that no isomorphism from Z₃ to Z₄ exists.</p><p>An isomorphism is one-to-one and onto, so it pairs up the elements of the two groups exactly, with nothing left over on either side. That can only happen when both groups have the same number of elements.</p><table class="cmp"><tr><th>Group</th><th>Elements</th><th>How many</th></tr><tr><td>Z₃</td><td>0, 1, 2</td><td>3</td></tr><tr><td>Z₄</td><td>0, 1, 2, 3</td><td>4</td></tr></table><p>Three elements cannot be paired one-to-one and onto with four. So no isomorphism exists.</p><p class="result"><strong>Result:</strong> Z₃ ≉ Z₄.</p></div></details><details class="sub2"><summary>Step 2: every automorphism of Z₃</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find two groups G and H that are not isomorphic, but whose automorphism groups Aut(G) and Aut(H) are isomorphic.</li><li><strong>Done so far:</strong> Step 1 showed Z₃ ≉ Z₄.</li><li><strong>Now:</strong> we list every automorphism of Z₃, so we know what Aut(Z₃) looks like.</li></ul></div><p class="goal"><strong>Goal:</strong> find all the automorphisms of Z₃.</p><p><strong>Where to start.</strong> There are lots of functions from Z₃ to itself. Do we have to check them all? No: an automorphism α (the Greek letter alpha, said "AL-fuh", the book's usual letter for an automorphism) is decided by where it sends 1. Here's why.</p><div class="blk"><div class="bt">Move 1: write k as 1 added to itself k times</div><div class="math">α(k) = α(1 + 1 + ⋯ + 1)</div><p class="because">for example, 2 = 1 + 1.</p></div><div class="blk"><div class="bt">Move 2: α keeps the operation</div><div class="math">= α(1) + α(1) + ⋯ + α(1)</div><p class="because">an automorphism turns a sum into a sum: α(a + b) = α(a) + α(b).</p></div><div class="blk"><div class="bt">Move 3: collect the copies</div><div class="math">= k · α(1)</div><p class="because">k copies of α(1) added together.</p></div><div class="read"><span>Read it as:</span> "once you know where α sends 1, you know where it sends everything."</div><div class="note"><div class="nt">Naming the automorphisms: what α₁, α₂, α₃ mean</div><p>We just saw that an automorphism of Zₙ is completely decided by one number: where it sends 1. So the book (Example 13) gives each automorphism a name that records that number. The small number underneath, called a <strong>subscript</strong>, is where 1 goes.</p><ul><li><strong>α₁</strong>, said "alpha one", is the automorphism that sends 1 to 1.</li><li><strong>α₂</strong>, said "alpha two", is the automorphism that sends 1 to 2.</li><li><strong>α₃</strong>, said "alpha three", is the automorphism that sends 1 to 3.</li></ul><p><strong>From the name to the rule.</strong> Because α(k) = k · α(1), knowing where 1 goes gives the whole rule. For α₂, 1 goes to 2, so α₂(k) = k · 2 = 2k.</p><div class="blk"><div class="bt">Reading α₂ in Z₃, one element at a time</div><div class="math">α₂(0) = 2 · 0 = 0</div><div class="math">α₂(1) = 2 · 1 = 2</div><div class="math">α₂(2) = 2 · 2 = 4 = 1 (mod 3)</div><p class="because">"α₂ doubles every element, then keeps the remainder after dividing by 3."</p></div><p><strong>Three things that trip people up:</strong></p><ul><li>The subscript is a <strong>label</strong>, not a power and not multiplication. α₂ does not mean α squared or α times 2. It is a name, like "the doubling function".</li><li>The subscript tells you where <strong>1</strong> goes, not where every element goes. α₂ sends 1 to 2, but it sends 2 to 1 in Z₃.</li><li>The same name can appear in different groups. α₁ in Z₃ and α₁ in Z₄ are both "send 1 to 1", but one acts on Z₃ and the other acts on Z₄, so they are different functions.</li></ul></div><p><strong>So the only question is where 1 can go.</strong> There are three choices in Z₃: 0, 1 or 2. Let's try each one.</p><div class="blk"><div class="bt">Choice α(1) = 0: call it α₀</div><div class="math">α₀(k) = k · 0 = 0 for every k</div><p class="because">everything lands on 0, so α₀ is not one-to-one. ✗</p></div><div class="blk"><div class="bt">Choice α(1) = 1: call it α₁</div><div class="math">α₁(k) = k · 1 = k</div><p class="because">this is α₁, the identity, which is always an automorphism. ✓</p></div><div class="note"><div class="nt">Why is the identity always an automorphism?</div>The book never states this as its own theorem. It is the first part of Problem 6 (G is isomorphic to itself), and Theorem 6.4 (Aut(G) is a group) needs it, because a group must contain an identity element. Here are the four checks for α₁(k) = k in Z₃, so you can see it directly:<ul><li><strong>A real function:</strong> every k gets exactly one output, namely k itself.</li><li><strong>One-to-one:</strong> if α₁(a) = α₁(b), then a = b, because α₁(a) is just a and α₁(b) is just b.</li><li><strong>Onto:</strong> every element k of Z₃ is hit, because α₁(k) = k.</li><li><strong>Keeps the operation:</strong> α₁(a + b) = a + b = α₁(a) + α₁(b).</li></ul>The same four checks work in any group, which is why α₁ is always in Aut(G). It is the "do nothing" mapping, and doing nothing never breaks anything.</div><div class="blk"><div class="bt">Choice α(1) = 2: call it α₂</div><div class="math">α₂(k) = 2k (mod 3)</div><p class="because">let's check it with a table.</p></div><table class="cmp"><tr><th>k</th><th>0</th><th>1</th><th>2</th></tr><tr><td><strong>α₂(k) = 2k</strong></td><td>0</td><td>2</td><td>1</td></tr></table><p>Each element of Z₃ appears exactly once in the bottom row, so α₂ is one-to-one and onto. It keeps the operation because α₂(a + b) = 2(a + b) = 2a + 2b = α₂(a) + α₂(b). ✓</p><div class="note"><div class="nt">Notice</div><p>The choices that worked, 1 and 2, are exactly the elements that generate Z₃: adding 1 to itself, or 2 to itself, reaches every element. 0 doesn't. This is the general rule (Theorem 6.2 says an automorphism keeps the order of every element): 1 has to go to an element with the same order as 1.</p></div><p class="result"><strong>Result:</strong> Aut(Z₃) = {α₁, α₂}. It has exactly two elements.</p></div></details><details class="sub2"><summary>Step 3: every automorphism of Z₄</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find two groups G and H that are not isomorphic, but whose automorphism groups Aut(G) and Aut(H) are isomorphic.</li><li><strong>Done so far:</strong> Step 1: Z₃ ≉ Z₄. Step 2: Aut(Z₃) = {α₁, α₂}.</li><li><strong>Now:</strong> we list every automorphism of Z₄ the same way.</li></ul></div><p class="goal"><strong>Goal:</strong> find all the automorphisms of Z₄.</p><p>As in Step 2, an automorphism α of Z₄ is decided by where it sends 1, because α(k) = k · α(1). There are four choices: 0, 1, 2 or 3.</p><div class="blk"><div class="bt">Choice α(1) = 0: call it α₀</div><div class="math">α₀(k) = 0 for every k</div><p class="because">everything lands on 0, so α₀ is not one-to-one. ✗</p></div><div class="blk"><div class="bt">Choice α(1) = 1: call it α₁</div><div class="math">α₁(k) = k</div><p class="because">α₁, the identity. It passes the four checks for the same reasons as in Z₃: it sends every element to itself. ✓</p></div><div class="blk"><div class="bt">Choice α(1) = 2: call it α₂</div><div class="math">α₂(k) = 2k (mod 4)</div><p class="because">the table shows 1 and 3 both land on 2, so α₂ is not one-to-one. ✗</p></div><table class="cmp"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td><strong>α₂(k) = 2k</strong></td><td>0</td><td>2</td><td>0</td><td>2</td></tr></table><div class="blk"><div class="bt">Choice α(1) = 3: call it α₃</div><div class="math">α₃(k) = 3k (mod 4)</div><p class="because">the table shows each element exactly once, so one-to-one and onto, and 3(a + b) = 3a + 3b keeps the operation. ✓</p></div><table class="cmp"><tr><th>k</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td><strong>α₃(k) = 3k</strong></td><td>0</td><td>3</td><td>2</td><td>1</td></tr></table><p class="result"><strong>Result:</strong> Aut(Z₄) = {α₁, α₃}. It also has exactly two elements.</p></div></details><details class="sub2"><summary>Step 4: Aut(Z₃) and Aut(Z₄) are isomorphic</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find two groups G and H that are not isomorphic, but whose automorphism groups Aut(G) and Aut(H) are isomorphic.</li><li><strong>Done so far:</strong> Z₃ ≉ Z₄; Aut(Z₃) = {α₁, α₂}; Aut(Z₄) = {α₁, α₃}.</li><li><strong>Now:</strong> we show the two automorphism groups have the same shape.</li></ul></div><p class="goal"><strong>Goal:</strong> show Aut(Z₃) ≈ Aut(Z₄).</p><p>The operation in an automorphism group is doing one function after another. The only interesting product is doing the second automorphism twice.</p><div class="blk"><div class="bt">In Aut(Z₃): do α₂ twice</div><div class="math">(α₂α₂)(k) = α₂(2k)</div><div class="math">= 2(2k) = 4k</div><div class="math">4k = k (mod 3)</div><p class="because">4 has remainder 1 after dividing by 3. So α₂α₂ = α₁, the identity.</p></div><div class="blk"><div class="bt">In Aut(Z₄): do α₃ twice</div><div class="math">(α₃α₃)(k) = α₃(3k)</div><div class="math">= 3(3k) = 9k</div><div class="math">9k = k (mod 4)</div><p class="because">9 has remainder 1 after dividing by 4. So α₃α₃ = α₁, the identity.</p></div><p><strong>The two tables side by side</strong> (doing the row function, then the column function):</p><div style="display:flex;gap:1.5rem;flex-wrap:wrap"><table class="cmp"><tr><th>Aut(Z₃)</th><th>α₁</th><th>α₂</th></tr><tr><td><strong>α₁</strong></td><td>α₁</td><td>α₂</td></tr><tr><td><strong>α₂</strong></td><td>α₂</td><td>α₁</td></tr></table><table class="cmp"><tr><th>Aut(Z₄)</th><th>α₁</th><th>α₃</th></tr><tr><td><strong>α₁</strong></td><td>α₁</td><td>α₃</td></tr><tr><td><strong>α₃</strong></td><td>α₃</td><td>α₁</td></tr></table></div><p><strong>The matching.</strong> Send α₁ in Aut(Z₃) to α₁ in Aut(Z₄), and α₂ to α₃. (The two α₁’s have the same name because each is the identity of its own group, but they live in different groups: one acts on Z₃, the other on Z₄.) This pairing is one-to-one and onto (two elements matched with two), and it keeps the operation, because the second table is the first one with α₂ renamed as α₃.</p><p class="result"><strong>Result:</strong> Aut(Z₃) ≈ Aut(Z₄).</p></div></details><details class="sub2"><summary>Other answers that also work</summary><div class="cb"><p>You only need one pair, but other pairs work too, in case you found a different one.</p><div class="note"><div class="nt">A shortcut from the book</div><p>Theorem 6.5 says Aut(Zₙ) ≈ U(n), where U(n) is the set of numbers less than n that share no factor with n, under multiplication mod n. So U(3) = {1, 2} and U(4) = {1, 3}: the same 1 and 2, and 1 and 3, that we found by hand.</p></div><table class="cmp"><tr><th>Pair</th><th>Why it works</th></tr><tr><td>Z₃ and Z₆</td><td class=l>U(6) = {1, 5} also has two elements, and 3 ≠ 6.</td></tr><tr><td>Z₄ and Z₆</td><td class=l>U(4) = {1, 3} and U(6) = {1, 5}, and 4 ≠ 6.</td></tr></table></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">Z₃ ≉ Z₄, but Aut(Z₃) ≈ Aut(Z₄)</div><div class="read"><span>Read it as:</span> "Z₃ and Z₄ are different groups, but each has exactly one automorphism besides the identity function, and their automorphism groups have the same table." ∎</div></div></div></details>
+</body></html>

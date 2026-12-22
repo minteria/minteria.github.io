@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 4: U(8) is not isomorphic to U(10)</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 4</span></nav>
+
+<h1>Chapter 6, Problem 4</h1>
+<p class="lead">Show that U(8) is not isomorphic to U(10). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to show that U(8) and U(10) are not isomorphic, which means no mapping between them is one-to-one, onto and operation-preserving.</li>
+<li>Squaring every element shows a difference: in U(8) every element squares to 1, but in U(10), 3² = 9.</li>
+<li>Suppose, for contradiction, that φ is an isomorphism from U(8) to U(10). Since φ is onto, some element a of U(8) gets mapped to 3.</li>
+<li>Because φ is operation-preserving, 3² = φ(a)² = φ(a²) = φ(1). An isomorphism always maps the identity to the identity, so φ(1) = 1. That gives 3² = 1 in U(10).</li>
+<li>But 3² = 9 in U(10), so φ cannot exist, and U(8) is not isomorphic to U(10).</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Every x ∈ U(8) satisfies x² = 1. Suppose φ: U(8) → U(10) is an isomorphism, and pick a with φ(a) = 3. Then 9 = 3² = φ(a)² = φ(a²) = φ(1) = 1 in U(10), a contradiction. So U(8) ≉ U(10). ∎</p>
+<div class="shortnote"><strong>A note on notation.</strong> This proof uses the letter a for "the element of U(8) that gets mapped to 3". We don't know which element that is, and the argument works the same for any of them, so a letter stands in for "whichever one it is". Textbooks do this all the time. The learning proof below uses the concrete 5, and then checks the other choices one at a time.</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Squares in each group.</em> In U(8): 1² = 1, 3² = 9 = 1, 5² = 25 = 1, 7² = 49 = 1 (mod 8). So x² = 1 for every x ∈ U(8). In U(10): 3² = 9.</p>
+<p><em>Suppose an isomorphism exists.</em> Let φ: U(8) → U(10) be an isomorphism. Since φ is onto, there is some a ∈ U(8) with φ(a) = 3.</p>
+<ul><li>3² = φ(a) · φ(a) [φ(a) = 3]</li>
+<li>φ(a) · φ(a) = φ(a · a) [φ is operation-preserving]</li>
+<li>φ(a · a) = φ(1) [a² = 1 in U(8)]</li>
+<li>φ(1) = 1 [an isomorphism maps the identity to the identity, Gallian Theorem 6.2, property 1]</li></ul>
+<p>So 3² = 1 in U(10). But 3² = 9 in U(10), and 9 ≠ 1. This contradiction shows that no such φ exists. Therefore U(8) ≉ U(10). ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to do</summary><div class="cb">
+<ul><li><strong>U(n)</strong> is the set of whole numbers from 1 to n − 1 that share no common factor with n (other than 1). The group combines them by multiplying and then keeping only the remainder after dividing by n. That's called <strong>multiplication mod n</strong>.</li>
+<li><strong>Isomorphic</strong>, written ≈, means there is an isomorphism between the two groups: a mapping that is one-to-one, onto and operation-preserving. "Not isomorphic," written ≉, means no such mapping exists at all.</li></ul>
+<p><strong>A quick refresher on mod arithmetic.</strong> "Mod 10" means: do the multiplication, then keep only the remainder after dividing by 10.</p><div class="blk"><div class="bt">Multiplying 3 by 7 in U(10)</div><div class="math">3 · 7 = 21</div><div class="math">21 = 1 (mod 10)</div><p class="because">Because 21 ÷ 10 is 2 with remainder 1.</p></div><div class="read"><span>Read it as:</span> "in U(10), 3 times 7 is 1."</div>
+<p><strong>Let's write out both groups.</strong></p>
+<p><em>U(8).</em> From 1 to 7, which numbers share no common factor with 8? 8 = 2 · 2 · 2, so we throw out the even numbers.</p><div class="math">U(8) = {1, 3, 5, 7}, under multiplication mod 8</div>
+<p><em>U(10).</em> From 1 to 9, which numbers share no common factor with 10? 10 = 2 · 5, so we throw out the even numbers and 5.</p><div class="math">U(10) = {1, 3, 7, 9}, under multiplication mod 10</div>
+<p>In both groups the identity (the "do nothing" element) is 1, because multiplying by 1 changes nothing.</p>
+<p><strong>What we're given:</strong> the two groups U(8) = {1, 3, 5, 7} and U(10) = {1, 3, 7, 9}, each under multiplication mod its own number.</p>
+<p><strong>What we have to prove:</strong> there is no isomorphism from U(8) to U(10).</p></div></details><details class="sub2"><summary>Words that mean the same thing</summary><div class="cb">
+<p>A <strong>function</strong>, a <strong>map</strong> and a <strong>mapping</strong> are the same thing: a rule that takes each input and gives exactly one output. If a mapping φ has φ(3) = 7, all of these say the same thing:</p>
+<ul><li>φ <strong>sends</strong> 3 to 7.</li><li>φ <strong>maps</strong> 3 to 7.</li><li>3 <strong>gets mapped to</strong> 7.</li><li>The <strong>image</strong> of 3 is 7.</li><li>3 <strong>lands on</strong> 7 (our picture word).</li></ul></div></details><details class="sub2"><summary>Why this problem needs a different plan</summary><div class="cb">
+<p>In a problem that says "show these groups ARE isomorphic," we find one mapping and check it passes four tests, which are: mapping, one-to-one, onto, and operation-preserving. One good mapping is enough.</p>
+<p>Here it's the opposite. To show the groups are NOT isomorphic, we have to show that every possible mapping fails. That's much harder, because there are many mappings to rule out.</p>
+<p>How many? A one-to-one, onto mapping from {1, 3, 5, 7} to {1, 3, 7, 9} pairs each element with a different partner. There are 4 choices for where 1 goes, then 3 left for 3, then 2 for 5, then 1 for 7:</p><div class="math">4 · 3 · 2 · 1 = 24</div>
+<p>So there are 24 pairings to rule out. We could test all 24, but that's slow, and it wouldn't work at all for bigger groups.</p>
+<p><strong>The shortcut: find a fingerprint.</strong> Instead, we look for a property that every isomorphism has to carry over from one group to the other. If one group has that property and the other doesn't, no isomorphism can exist, and we never have to look at a single pairing. Think of it like a fingerprint: if two people's fingerprints differ, they can't be the same person, however similar they look.</p>
+<p>The property we'll use here is about squaring, meaning multiplying an element by itself.</p></div></details><details class="sub2"><summary>Step 1: In U(8), what happens when we square each element?</summary><div class="cb">
+<p><strong>Why this step.</strong> We want to find a pattern in U(8) that we can compare with U(10). Squaring every element is the simplest thing to try.</p>
+<p><strong>A word on notation.</strong> In U(8), 3² means 3 · 3, then take the remainder after dividing by 8.</p><div class="blk"><div class="bt">Squaring 1</div><div class="math">1² = 1 · 1 = 1</div><p class="because">Already less than 8, so nothing to reduce.</p></div><div class="blk"><div class="bt">Squaring 3</div><div class="math">3² = 3 · 3 = 9</div><div class="math">9 = 1 (mod 8)</div><p class="because">Because 9 ÷ 8 is 1 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 5</div><div class="math">5² = 5 · 5 = 25</div><div class="math">25 = 1 (mod 8)</div><p class="because">Because 25 ÷ 8 is 3 with remainder 1.</p></div><div class="blk"><div class="bt">Squaring 7</div><div class="math">7² = 7 · 7 = 49</div><div class="math">49 = 1 (mod 8)</div><p class="because">Because 49 ÷ 8 is 6 with remainder 1.</p></div>
+<p><strong>Summary for U(8)</strong></p>
+<ul><li>1² = 1</li><li>3² = 1</li><li>5² = 1</li><li>7² = 1</li></ul>
+<p>So every element of U(8) squares to 1, the identity.</p><div class="read"><span>Read it as:</span> "in U(8), doing any element twice is the same as doing nothing."</div></div></details><details class="sub2"><summary>Step 2: Do the same thing in U(10)</summary><div class="cb">
+<p><strong>Why this step.</strong> In Step 1 we squared every element of U(8) and found a pattern: every element squares to 1. We don't know yet whether U(10) has the same pattern. The natural next move is to do the same calculation in U(10) and compare the two lists.</p>
+<p><strong>A word on notation.</strong> In U(10), 3² means 3 · 3, then take the remainder after dividing by 10.</p><div class="blk"><div class="bt">Squaring 1</div><div class="math">1² = 1 · 1 = 1</div><p class="because">Already less than 10, so nothing to reduce.</p></div><div class="blk"><div class="bt">Squaring 3</div><div class="math">3² = 3 · 3 = 9</div><p class="because">Already less than 10, so nothing to reduce.</p></div><div class="blk"><div class="bt">Squaring 7</div><div class="math">7² = 7 · 7 = 49</div><div class="math">49 = 9 (mod 10)</div><p class="because">Because 49 ÷ 10 is 4 with remainder 9.</p></div><div class="blk"><div class="bt">Squaring 9</div><div class="math">9² = 9 · 9 = 81</div><div class="math">81 = 1 (mod 10)</div><p class="because">Because 81 ÷ 10 is 8 with remainder 1.</p></div>
+<p><strong>Summary for U(10)</strong></p>
+<ul><li>1² = 1</li><li>3² = 9</li><li>7² = 9</li><li>9² = 1</li></ul>
+<p><strong>Compare the two lists</strong></p>
+<table class="cmp"><tr><th>U(8)</th><th>U(10)</th></tr>
+<tr><td>1² = 1</td><td>1² = 1</td></tr><tr><td>3² = 1</td><td>3² = 9</td></tr>
+<tr><td>5² = 1</td><td>7² = 9</td></tr><tr><td>7² = 1</td><td>9² = 1</td></tr></table>
+<p><strong>What we notice.</strong> In U(8), all four elements square to 1. In U(10), only two do, 1 and 9. The other two, 3 and 7, square to 9.</p><div class="read"><span>Read it as:</span> "in U(8), doing any element twice is the same as doing nothing. In U(10), that's not true for 3 and 7."</div>
+<p><strong>The question this raises.</strong> The two groups behave differently when you square their elements. But an isomorphism is a matching that keeps the structure of a group. Could some clever matching still work anyway? Step 3 shows that it can't. To do that, we follow one of the elements that behaves differently, 3 or 7. We'll use 3 only because it's the smaller number.</p></div></details><details class="sub2"><summary>Step 3: Why can't an isomorphism exist? (the method)</summary><div class="cb">
+<p><strong>The question.</strong> Step 2 found a difference: in U(8) every element squares to 1, but in U(10), 3 and 7 square to 9. Now we show that this difference rules out every possible isomorphism at once, not just the ones we might think of.</p>
+<p><strong>The method: proof by contradiction.</strong> We pretend an isomorphism does exist and follow what it would have to do. If that leads to something we know is false, the pretend isomorphism can't exist. It's like a detective saying "suppose the butler did it," then showing the butler would have had to be in two places at once.</p>
+<p><strong>Naming the pretend isomorphism.</strong> We need a name for it so we can write about it. We call it <strong>φ</strong> (the Greek letter phi, said "fee" or "fie"), the usual letter for a mapping between groups. So φ is a mapping (function) from U(8) to U(10) that is one-to-one, onto and operation-preserving.</p></div></details><details class="sub2"><summary>Step 3a: Follow 3 backward</summary><div class="cb"><div class="remind"><div class="rt">Reminder: why we're squaring at all</div>
+<p>Squaring is how we found the difference between the two groups:</p>
+<ul><li>In U(8), every element squares to 1.</li><li>In U(10), 3 does not: 3² = 3 · 3 = 9.</li></ul>
+<p>An isomorphism is a matching that keeps the structure of a group. If one existed, it would have to carry the squaring pattern of U(8) over to U(10). So we square 3 a second time, going through φ, to see what φ says 3² must be. If φ's answer isn't 9, then φ can't be an isomorphism.</p></div>
+<p><strong>Why this step.</strong> We chose to follow 3, because it's an element of U(10) that doesn't square to 1. φ is onto, so every element of U(10) is the image of something in U(8) (gets landed on). In particular, some element of U(8) gets mapped to 3.</p>
+<p><strong>Why 5? Because we have to start somewhere.</strong> We don't know which element of U(8) gets mapped to 3. It could be 1, 3, 5 or 7. So we try 5, just to see what happens:</p><div class="math">φ(5) = 3</div><div class="read"><span>Read it as:</span> "5 gets mapped to 3." (5 is only a trial. We check the other choices at the end.)</div>
+<h3>Keeping track of which side we're on</h3>
+<p><strong>Why this matters.</strong> We're working with two groups at once, and they do arithmetic differently:</p>
+<ul><li>In U(8), we multiply and then take the remainder after dividing by 8 (mod 8).</li>
+<li>In U(10), we multiply and then take the remainder after dividing by 10 (mod 10).</li></ul>
+<p>If we mix them up, we get wrong answers. For example, 5 · 5 = 25 is 1 in U(8), but 5 in mod 10 arithmetic.</p>
+<p><strong>The reading rule.</strong> φ takes in an element of U(8) and gives back an element of U(10). So when you see φ in a line:</p>
+<ul><li><strong>Inside the brackets of φ( ):</strong> we're on the U(8) side (the starting side, or domain). Multiply mod 8.</li>
+<li><strong>Outside φ:</strong> we're on the U(10) side (the landing side, or codomain). Multiply mod 10. That includes φ(5) itself, because φ(5) is an output: it's an element of U(10).</li></ul>
+<p><strong>Two quick examples of the rule</strong></p><div class="blk"><div class="bt">Reading φ(5 · 5)</div><div class="math">5 · 5 = 25 = 1 (mod 8), so φ(5 · 5) = φ(1)</div><p class="because">The 5 · 5 is inside the brackets, so it's done in U(8).</p></div><div class="blk"><div class="bt">Reading φ(5) · φ(5)</div><p class="because">Each φ(5) is an output, an element of U(10). The · between them is outside φ, so this multiplication is done in U(10).</p></div>
+<h3>What operation-preserving promises</h3>
+<p><strong>The setup.</strong> Start on the U(8) side with the multiplication 5 · 5. We want to end up on the U(10) side. To get there, we have to do two things: multiply, and map with φ. We can do them in either order, and the question is which comes first.</p>
+<p><strong>Route A: map first, then multiply</strong></p>
+<p>Step 1. Map the first 5 into U(10). That gives φ(5), an element of U(10).</p>
+<p>Step 2. Map the second 5 into U(10). That gives φ(5) again.</p>
+<p>Step 3. Multiply those two outputs together, in U(10):</p><div class="math">φ(5) · φ(5)</div><div class="read"><span>Read it as:</span> "where 5 gets mapped, times where 5 gets mapped, multiplied in U(10)."</div>
+<p><strong>Route B: multiply first, then map</strong></p>
+<p>Step 1. Multiply in U(8): 5 · 5.</p>
+<p>Step 2. Map that one answer into U(10):</p><div class="math">φ(5 · 5)</div><div class="read"><span>Read it as:</span> "where the product 5 · 5 gets mapped."</div>
+<p><strong>The promise.</strong> Both routes end with one element of U(10). An operation-preserving map is exactly one where the two routes always end at the same element:</p><div class="math">φ(5) · φ(5) = φ(5 · 5)</div><div class="read"><span>Read it as:</span> "mapping first and then multiplying in U(10) gives the same answer as multiplying first in U(8) and then mapping."</div>
+<h3>Squaring 3 through φ</h3><div class="remind"><div class="rt">Reminder: why we're squaring at all</div>
+<p>Squaring is how we found the difference between the two groups:</p>
+<ul><li>In U(8), every element squares to 1.</li><li>In U(10), 3 does not: 3² = 3 · 3 = 9.</li></ul>
+<p>An isomorphism is a matching that keeps the structure of a group. If one existed, it would have to carry the squaring pattern of U(8) over to U(10). So we square 3 a second time, going through φ, to see what φ says 3² must be. If φ's answer isn't 9, then φ can't be an isomorphism.</p></div>
+<p>Now we square 3 in U(10), one move at a time.</p><div class="blk"><div class="bt">Move 1: write 3 as φ(5)</div><div class="math">3 · 3 = φ(5) · φ(5)</div><p class="because">Because φ(5) is 3.</p><p class="side"><b>Which side?</b> U(10). Both 3s, and both φ(5)s, are elements of U(10).</p></div><div class="blk"><div class="bt">Move 2: multiply first, then map</div><div class="math">φ(5) · φ(5) = φ(5 · 5)</div><p class="because">Because φ is operation-preserving.</p><p class="side"><b>Which side?</b> The multiplication moves from outside φ (in U(10)) to inside φ (in U(8)).</p></div><div class="blk"><div class="bt">Move 3: multiply 5 by 5</div><div class="math">φ(5 · 5) = φ(25)</div><p class="because">Because 5 · 5 = 25.</p><p class="side"><b>Which side?</b> Inside φ, so U(8).</p></div><div class="blk"><div class="bt">Move 4: reduce mod 8</div><div class="math">φ(25) = φ(1)</div><p class="because">Because 25 ÷ 8 is 3 with remainder 1, so 25 = 1 (mod 8).</p><p class="side"><b>Which side?</b> Inside φ, so U(8). That's why we reduce mod 8 here, not mod 10.</p></div><div class="blk"><div class="bt">All together</div><div class="math">3 · 3 = φ(5) · φ(5) = φ(5 · 5) = φ(25) = φ(1)</div></div><div class="read"><span>Read it as:</span> "squaring 3 in U(10) comes out to wherever φ sends 1."</div>
+<p><strong>This is where we get stuck.</strong> We don't know yet what φ(1) is. It could be 1, 3, 7 or 9, and until we know, we can't finish. So we stop and answer that question.</p></div></details><details class="sub2"><summary>Step 3b: Where does φ send 1?</summary><div class="cb">
+<p><strong>What job 1 is doing here.</strong> In both groups, 1 is the <strong>identity</strong>, the "do nothing" element: multiplying by 1 changes nothing. For example, in U(8), 5 · 1 = 5, and in U(10), 7 · 1 = 7. That's the only reason we care about 1 here. (In some problems you follow an element because it builds the whole group, which is called a <strong>generator</strong>. That's not why here: repeating 1 never reaches 3, 5 or 7.)</p>
+<p><strong>The question for Step 3b.</strong> An isomorphism keeps the structure of a group. Does that mean φ has to send "do nothing" in U(8) to "do nothing" in U(10)? Let's prove it instead of assuming it.</p><div class="blk"><div class="bt">Move 1: start from a fact about 1</div><div class="math">1 · 1 = 1</div><p class="because">Because doing nothing twice is still doing nothing.</p><p class="side"><b>Which side?</b> U(8). This is a fact about the identity of U(8).</p></div><div class="blk"><div class="bt">Move 2: apply φ to both sides</div><div class="math">φ(1 · 1) = φ(1)</div><p class="because">Because 1 · 1 and 1 are the same element, so φ maps them to the same place.</p><p class="side"><b>Which side?</b> Inside φ is U(8). The results, φ(1 · 1) and φ(1), are elements of U(10).</p></div><div class="blk"><div class="bt">Move 3: multiply after mapping instead</div><div class="math">φ(1 · 1) = φ(1) · φ(1)</div><p class="because">Because φ is operation-preserving (Route B equals Route A).</p><p class="side"><b>Which side?</b> The multiplication moves from inside φ (in U(8)) to outside φ (in U(10)).</p></div><div class="blk"><div class="bt">All together</div><div class="math">φ(1) · φ(1) = φ(1) (mod 10)</div></div><div class="read"><span>Read it as:</span> "whatever element φ(1) is, multiplying it by itself in U(10) gives it back unchanged."</div>
+<p>Everything in that last line is outside φ, so we test it with mod 10 arithmetic. Now we test each element of U(10) to see which one can be φ(1).</p><div class="blk"><div class="bt">Testing 1</div><div class="math">1 · 1 = 1</div><p class="because">1 equals 1. ✓ This one works.</p></div><div class="blk"><div class="bt">Testing 3</div><div class="math">3 · 3 = 9</div><p class="because">9 is not 3. ✗</p></div><div class="blk"><div class="bt">Testing 7</div><div class="math">7 · 7 = 49 = 9 (mod 10)</div><p class="because">Because 49 ÷ 10 is 4 with remainder 9, and 9 is not 7. ✗</p></div><div class="blk"><div class="bt">Testing 9</div><div class="math">9 · 9 = 81 = 1 (mod 10)</div><p class="because">Because 81 ÷ 10 is 8 with remainder 1, and 1 is not 9. ✗</p></div>
+<p><strong>Summary</strong></p><ul><li>Only 1 works, so φ(1) = 1.</li></ul><div class="read"><span>Read it as:</span> "φ sends 'do nothing' in U(8) to 'do nothing' in U(10)."</div>
+<p>In official terms, <strong>φ maps the identity to the identity</strong>. Gallian states this in general as Theorem 6.2, property 1: every isomorphism maps the identity of one group to the identity of the other. We just saw why it's true here.</p></div></details><details class="sub2"><summary>Step 3c: Finish the chain and find the contradiction</summary><div class="cb">
+<p><strong>Why this step.</strong> Step 3a got stuck at φ(1). Now we know φ(1) = 1, so we can finish.</p><div class="blk"><div class="bt">Move 5: use φ(1) = 1</div><div class="math">φ(1) = 1</div><p class="because">Because Step 3b showed φ maps the identity to the identity.</p><p class="side"><b>Which side?</b> U(10). φ(1) is an output, and the 1 on the right is the identity of U(10).</p></div><div class="blk"><div class="bt">All together</div><div class="math">3 · 3 = φ(5) · φ(5) = φ(5 · 5) = φ(25) = φ(1) = 1</div></div><div class="read"><span>Read it as:</span> "if φ existed, then 3 squared would be 1 in U(10)."</div>
+<p><strong>Back to the squaring.</strong> We've now worked out 3² two ways. Squaring directly in U(10) gives 9. Squaring by going through φ gives 1. Those two answers don't match.</p>
+<p><strong>The contradiction.</strong> In Step 2 we squared 3 in U(10) and got 9:</p><div class="math">3 · 3 = 9</div>
+<p>It can't be both 1 and 9, so something we assumed must be false. The only thing we made up was the pretend isomorphism φ, with 5 mapped to 3.</p>
+<h3>What if 5 isn't the one mapped to 3?</h3>
+<p>We tried 5, but the element mapped to 3 could be 1, 3 or 7 instead. Each one gives the same contradiction:</p><div class="blk"><div class="bt">If 1 gets mapped to 3</div><p class="because">This can't happen at all: Step 3b showed φ(1) = 1, not 3.</p></div><div class="blk"><div class="bt">If 3 gets mapped to 3</div><div class="math">3² = 9 = 1 (mod 8)</div><p class="because">So the same moves give 3 · 3 = φ(1) = 1. Contradiction again.</p><p class="side"><b>Which side?</b> The 3² here is inside φ, so it's worked out in U(8), mod 8.</p></div><div class="blk"><div class="bt">If 7 gets mapped to 3</div><div class="math">7² = 49 = 1 (mod 8)</div><p class="because">So the same moves give 3 · 3 = φ(1) = 1. Contradiction again.</p><p class="side"><b>Which side?</b> The 7² here is inside φ, so it's worked out in U(8), mod 8.</p></div>
+<p><strong>Summary</strong></p>
+<ul><li>Every choice leads to 3 · 3 = 1 in U(10), but really 3 · 3 = 9.</li>
+<li>The moves always work the same way, because every element of U(8) squares to 1.</li></ul></div></details><div class="concl"><p><strong>Conclusion.</strong> No mapping from U(8) to U(10) can be an isomorphism. So:</p><div class="math">U(8) ≉ U(10)</div><div class="read"><span>Read it as:</span> "U(8) is not isomorphic to U(10)." ∎</div></div><div class="note"><div class="nt">Notice: U(10) is cyclic, U(8) is not</div>
+<p>Take powers of 3 in U(10), one block at a time:</p><div class="blk"><div class="bt">3¹</div><div class="math">3¹ = 3</div></div><div class="blk"><div class="bt">3²</div><div class="math">3² = 3 · 3 = 9</div></div><div class="blk"><div class="bt">3³</div><div class="math">3³ = 9 · 3 = 27 = 7 (mod 10)</div><p class="because">Because 27 ÷ 10 is 2 with remainder 7.</p></div><div class="blk"><div class="bt">3⁴</div><div class="math">3⁴ = 7 · 3 = 21 = 1 (mod 10)</div><p class="because">Because 21 ÷ 10 is 2 with remainder 1.</p></div>
+<p><strong>Summary</strong></p><ul><li>The powers of 3 reach 3, 9, 7 and 1: every element of U(10).</li></ul>
+<p>So 3 builds all of U(10). A group built from one element like this is called <strong>cyclic</strong>, and 3 is called a <strong>generator</strong>. U(8) has no such element: every element squares to 1, so the powers of any one element never reach more than two elements. That's another way to see that the two groups are different.</p></div></div></details>
+</body></html>

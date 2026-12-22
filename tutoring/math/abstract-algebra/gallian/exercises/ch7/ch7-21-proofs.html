@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 7, Problem 21: if g to the m is e and m is relatively prime to |G|, then g = e</title><meta name="claude:search" content="A worked solution page for an abstract algebra exercise on cosets and Lagrange’s Theorem: if g to the m is e and m is relatively prime to |G|, then g = e. It has an outline, a shortest proof in two styles, a short proof with reasons, and a folded step-by-step learning proof with notation lessons, like a tutor’s worked example."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+table.cmp td.l{text-align:left}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+.selfc{font-size:.95rem;color:#444;background:#fff;border:1px dashed #cfd5dd;border-radius:10px;padding:.45rem .9rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch7/index.html">Chapter 7</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 21</span></nav>
+<h1>Chapter 7, Problem 21</h1><p class="lead">Suppose G is a finite group of order n and m is relatively prime to n. If g ∈ G and g<sup>m</sup> = e, prove that g = e. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.)</p><p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p><details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline"><li>We look at the order of g, the number |g|, and find two numbers it must divide.</li><li>Since g<sup>m</sup> = e, Corollary 2 of Theorem 4.1 (aᵏ = e implies |a| divides k) says |g| divides m.</li><li>Since G has n elements, Corollary 2 of Theorem 7.1 (|a| divides |G|) says |g| divides n.</li><li>So |g| is a positive common divisor of m and n, and the greatest common divisor of m and n is 1, so |g| = 1.</li><li>An element of order 1 satisfies g¹ = e, so g = e.</li></ol></div></details><details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we show</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">If g ∈ G and g<sup>m</sup> = e, then g = e.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">From g<sup>m</sup> = e</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|g| divides m (Corollary 2 of Theorem 4.1).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">From |G| = n</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|g| divides n (Corollary 2 of Theorem 7.1).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Common divisor</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|g| is a positive common divisor of m and n, so |g| ≤ gcd(m, n) = 1.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Order 1</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">|g| = 1, so g = g¹ = e. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Since g<sup>m</sup> = e, |g| divides m by Corollary 2 of Theorem 4.1, and |g| divides |G| = n by Corollary 2 of Lagrange’s Theorem. So |g| is a positive common divisor of m and n, hence |g| ≤ gcd(m, n) = 1. Thus |g| = 1, which means g = e. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> All letters (G, n, m, g, e) are the book’s. |g|, said "the order of g", is the number of steps g takes to reach e; it is not an absolute value.</div></div></details><details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short"><p><em>Order divides m.</em> g<sup>m</sup> = e, so |g| divides m [Corollary 2 of Theorem 4.1].</p><p><em>Order divides n.</em> G is finite of order n, so |g| divides n [Corollary 2 of Theorem 7.1].</p><p><em>Order is 1.</em> So |g| is a positive common divisor of m and n. gcd(m, n) = 1 is the largest common divisor [m and n are relatively prime], so 1 ≤ |g| ≤ 1, which gives |g| = 1.</p><p><em>Finish.</em> |g| = 1 means g¹ = e, that is, g = e [definition of order]. ∎</p></div></div></details><details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li><strong>G</strong> is a <strong>group</strong>: a set with one operation (here written like multiplication) that has an identity element, an inverse for every element, and is associative.</li><li><strong>|G|</strong>, said "the order of G", is the number of elements in G. The vertical bars mean "how many", a bit like absolute value means "how big".</li><li><strong>|a|</strong>, said "the order of a", is the smallest positive integer n with aⁿ = e. So |a| counts how many times you must multiply a by itself to get back to e. (Same bars, different meaning: around a group they count elements, around an element they count steps.)</li><li><strong>e</strong>, said "e", is the <strong>identity element</strong> of the group (the "do nothing" element): ea = ae = a for every a.</li><li><strong>a³</strong>, said "a cubed" or "a to the third", means a · a · a. In general aᵏ, said "a to the k", means k copies of a multiplied together, and a⁰ = e.</li><li><strong>∈</strong>, said "is in" or "is an element of": g ∈ G says g is one of the members of G.</li><li><strong>relatively prime</strong>: two integers are relatively prime when their greatest common divisor is 1, written gcd(m, n) = 1 (gcd is said "g c d", short for "greatest common divisor"). For example 4 and 15 are relatively prime, but 4 and 10 are not, since both are divisible by 2.</li><li><strong>divides</strong>: "m divides n" means n is a whole-number multiple of m. For example 12 divides 60, because 60 = 12 · 5. The book sometimes writes this as m | n, said "m divides n"; we write the word, so it is not confused with the bars of |G|.</li></ul><p><strong>What we’re given:</strong> a finite group G with |G| = n, an integer m with gcd(m, n) = 1, and an element g ∈ G with g<sup>m</sup> = e.</p><p><strong>What we have to prove:</strong> g = e: g must be the identity element.</p></div></details><details class="sub2"><summary>Reading the notation (skip if you already get it)</summary><div class="cb"><p>This section has no new ideas, only practice reading the symbols.</p><div class="math">g<sup>m</sup> = e</div><div class="read"><span>Read it as:</span> "g to the m equals e": multiplying g by itself m times gives the identity element.</div><div class="math">gcd(m, n) = 1</div><div class="read"><span>Read it as:</span> "the greatest common divisor of m and n is one": m and n share no factor bigger than 1.</div><div class="math">|g| = 1</div><div class="read"><span>Read it as:</span> "the order of g is one": a single copy of g already equals e, so g is e.</div></div></details><details class="sub2"><summary>Warm-up example (skip if you like): the group U(10) with m = 3</summary><div class="cb"><p>We use U(10) = {1, 3, 7, 9} (multiplication mod 10, identity element 1), the book’s own example. Here n = |U(10)| = 4, and we pick m = 3 because gcd(3, 4) = 1. The claim says: the only element whose cube is 1 is 1 itself.</p><div class="blk"><div class="bt">Cubing 1</div><div class="math">1³ = 1, and 1 mod 10 = 1</div></div><div class="blk"><div class="bt">Cubing 3</div><div class="math">3³ = 27, and 27 mod 10 = 7</div></div><div class="blk"><div class="bt">Cubing 7</div><div class="math">7³ = 343, and 343 mod 10 = 3</div></div><div class="blk"><div class="bt">Cubing 9</div><div class="math">9³ = 729, and 729 mod 10 = 9</div></div><table class="cmp"><tr><th>g</th><th>1</th><th>3</th><th>7</th><th>9</th></tr><tr><td><strong>g³ mod 10</strong></td><td>1</td><td>7</td><td>3</td><td>9</td></tr></table><p>Only g = 1 has g³ = 1, as promised. The proof explains why, without listing every element.</p></div></details><details class="sub2"><summary>Step 1: the order of g divides m</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that if |G| = n, m is relatively prime to n, g ∈ G and g<sup>m</sup> = e, then g = e.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we use g<sup>m</sup> = e to learn something about the order of g.</li></ul></div><p class="goal"><strong>Goal:</strong> show |g| divides m.</p><p><strong>Why look at the order of g?</strong> We want to show g = e, which is the same as showing |g| = 1. Both facts in the problem (g<sup>m</sup> = e, and |G| = n) say something about |g|.</p><div class="remind"><div class="rt">The fact we need: Corollary 2 of Theorem 4.1 (aᵏ = e implies |a| divides k)</div><p>Let a be an element of order n in a group. If aᵏ = e, then n divides k.</p><div class="read"><span>Read it as:</span> "if some power of a lands on e, that power is a multiple of the order of a."</div></div><div class="math">g<sup>m</sup> = e, so |g| divides m</div><div class="read"><span>Read it as:</span> "since g to the m is the identity element, the order of g divides m."</div><p class="result"><strong>Result:</strong> |g| divides m.</p></div></details><details class="sub2"><summary>Step 2: the order of g divides n</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that if |G| = n, m is relatively prime to n, g ∈ G and g<sup>m</sup> = e, then g = e.</li><li><strong>Done so far:</strong> Step 1 showed |g| divides m.</li><li><strong>Now:</strong> we use the size of G.</li></ul></div><p class="goal"><strong>Goal:</strong> show |g| divides n.</p><div class="remind"><div class="rt">The fact we need: Corollary 2 of Theorem 7.1 (|a| divides |G|)</div><p>In a finite group, the order of each element of the group divides the order of the group.</p><div class="math">|a| divides |G|</div><div class="read"><span>Read it as:</span> "the order of a divides the order of G": the number of steps a takes to get back to e goes evenly into the number of elements of G.</div><p><strong>Why it is true:</strong> ⟨a⟩ is a subgroup with |a| elements (Corollary 1 of Theorem 4.1), so Lagrange’s Theorem (Theorem 7.1) says |a| divides |G|.</p></div><div class="math">|g| divides |G| = n</div><div class="read"><span>Read it as:</span> "the order of g divides the number of elements of G, which is n."</div><p class="result"><strong>Result:</strong> |g| divides n.</p></div></details><details class="sub2"><summary>Step 3: so the order of g is 1</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> prove that if |G| = n, m is relatively prime to n, g ∈ G and g<sup>m</sup> = e, then g = e.</li><li><strong>Done so far:</strong> Step 1: |g| divides m. Step 2: |g| divides n.</li><li><strong>Now:</strong> we combine the two.</li></ul></div><p class="goal"><strong>Goal:</strong> show |g| = 1.</p><div class="blk"><div class="bt">Move 1: a common divisor</div><div class="math">|g| divides both m and n</div><p class="because">Steps 1 and 2.</p></div><div class="blk"><div class="bt">Move 2: it is at most the greatest one</div><div class="math">|g| ≤ gcd(m, n)</div><p class="because">the greatest common divisor is, by definition, the largest of all common divisors.</p></div><div class="blk"><div class="bt">Move 3: use relatively prime</div><div class="math">|g| ≤ 1</div><p class="because">gcd(m, n) = 1.</p></div><div class="blk"><div class="bt">All together</div><div class="math">1 ≤ |g| ≤ 1, so |g| = 1</div><p class="because">an order is always a positive whole number.</p></div><div class="math">g¹ = e, so g = e</div><div class="read"><span>Read it as:</span> "g to the first power is the identity element, so g is the identity element."</div><div class="note"><div class="nt">Notice: another way to see it</div><p>Since gcd(m, n) = 1, there are integers s and t with ms + nt = 1 (the Corollary of Theorem 0.2). Then g = g<sup>ms + nt</sup> = (g<sup>m</sup>)<sup>s</sup>(g<sup>n</sup>)<sup>t</sup> = eˢ eᵗ = e, using g<sup>n</sup> = e from Corollary 4 of Theorem 7.1. Both routes are correct; the one above uses fewer tools.</p></div><p class="result"><strong>Result:</strong> g = e.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">g = e</div><div class="read"><span>Read it as:</span> "If a power of g that is relatively prime to the size of the group gives the identity element, then g was the identity element all along." ∎</div></div></div></details></body></html>

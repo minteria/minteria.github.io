@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 20: Z has infinitely many subgroups isomorphic to Z</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 20</span></nav>
+
+<h1>Chapter 6, Problem 20</h1>
+<p class="lead">Show that Z has infinitely many subgroups isomorphic to Z. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: where to start</summary><div class="cb"><p>This problem asks you to come up with infinitely many subgroups, and an isomorphism for each. Here's where to start.</p>
+<ol>
+<li><strong>Look at the multiples of a number.</strong> The even numbers ..., −4, −2, 0, 2, 4, ... form a subgroup of Z. So do the multiples of 3, of 4, and so on. The book writes the multiples of n as ⟨n⟩ or nZ.</li>
+<li><strong>Match Z with nZ by multiplying by n.</strong> The map k → nk lines up 0, 1, 2, 3, ... with 0, n, 2n, 3n, ..., one for one, and it turns sums into sums.</li>
+<li><strong>Check these subgroups are all different.</strong> The smallest positive number in nZ is n, so 1Z, 2Z, 3Z, ... are different subgroups, and there are infinitely many of them.</li>
+</ol></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want infinitely many subgroups of Z that are each isomorphic to Z, and we use the subgroups nZ = {…, −2n, −n, 0, n, 2n, …} of multiples of n, for n = 1, 2, 3, ….</li>
+<li>Each nZ is a subgroup, because it is ⟨n⟩, the set of all multiples of the single element n, and Theorem 3.4 says such a set is always a subgroup.</li>
+<li>For each n we define φₙ(k) = nk from Z to nZ, and it is one-to-one because nk = nm gives k = m when n ≠ 0.</li>
+<li>φₙ is onto, because every element of nZ has the form nk, and it keeps the operation, because n(a + b) = na + nb.</li>
+<li>So every nZ is isomorphic to Z, and the subgroups are all different, because the smallest positive element of nZ is n, which gives infinitely many of them.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">The subgroups</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">nZ = ⟨n⟩ = {nk | k ∈ Z} for n = 1, 2, 3, … [Theorem 3.4].</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">The map</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φₙ(k) = nk, from Z to nZ.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">One-to-one</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">nk = nm ⇒ k = m, since n ≠ 0.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Onto</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Every element of nZ is nk = φₙ(k).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Operation</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φₙ(a + b) = n(a + b) = na + nb = φₙ(a) + φₙ(b).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">All different</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">The smallest positive element of nZ is n, so nZ ≠ mZ when n ≠ m.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Z has infinitely many subgroups isomorphic to Z. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>For each positive integer n, nZ = ⟨n⟩ is a subgroup of Z (Theorem 3.4). The map φₙ: Z → nZ given by φₙ(k) = nk is one-to-one (nk = nm implies k = m because n ≠ 0), onto (each element of nZ is nk for some k), and operation-preserving (n(a + b) = na + nb). So nZ ≈ Z. Since n is the least positive element of nZ, the subgroups 1Z, 2Z, 3Z, … are distinct. Hence Z has infinitely many subgroups isomorphic to Z. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> Z is the integers {…, −2, −1, 0, 1, 2, …} under addition. nZ, also written ⟨n⟩, is the set of all multiples of n. {nk | k ∈ Z} is read "the set of n times k, for k in Z". φₙ (said "phi sub n") is the isomorphism for the number n: the small n underneath says which subgroup it goes to. ⇒ means "so" or "implies".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>The subgroups.</em> For each n = 1, 2, 3, …, let nZ = {nk | k ∈ Z}, the multiples of n. This is ⟨n⟩, the cyclic subgroup generated by n, so it is a subgroup of Z [Theorem 3.4].</p>
+<p><em>The isomorphism.</em> Define φₙ: Z → nZ by φₙ(k) = nk.</p>
+<ul><li>One-to-one: if φₙ(a) = φₙ(b), then na = nb, so a = b [divide by n, which is not 0]</li>
+<li>Onto: any element of nZ is nk for some integer k, and nk = φₙ(k)</li>
+<li>Keeps the operation: φₙ(a + b) = n(a + b) = na + nb = φₙ(a) + φₙ(b) [distributive law]</li></ul>
+<p>So nZ ≈ Z for every n ≥ 1.</p>
+<p><em>Infinitely many.</em> The smallest positive element of nZ is n [the positive multiples of n are n, 2n, 3n, …]. So if n ≠ m, then nZ ≠ mZ. That gives infinitely many different subgroups 1Z, 2Z, 3Z, …, each isomorphic to Z. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li><strong>Z</strong> is the group of integers {…, −2, −1, 0, 1, 2, …} under addition.</li>
+<li>A <strong>subgroup</strong> is a subset that is a group under the same operation.</li>
+<li><strong>nZ</strong> (said "n zee") is the set of all multiples of n: {…, −2n, −n, 0, n, 2n, …}. In set notation, nZ = {nk | k ∈ Z}. The book also writes it as <strong>⟨n⟩</strong> (said "the subgroup generated by n"), meaning everything you can get from n by adding n or −n to itself.</li>
+<li><strong>Isomorphic to Z</strong> means there is an isomorphism to or from Z: a function that is one-to-one, onto, and keeps the operation.</li></ul><p><strong>What we're given:</strong> the group Z.</p>
+<p><strong>What we have to show:</strong> there are infinitely many different subgroups of Z, and each of them is isomorphic to Z.</p></div></details><details class="sub2"><summary>Warm-up: the multiples of 3 (skip if you like)</summary><div class="cb"><p>This section works one case, the multiples of 3, so you can see the matching. You can skip it.</p><p>3Z = {…, −6, −3, 0, 3, 6, 9, …}. The map φ₃(k) = 3k lines up Z with 3Z:</p><table class="cmp"><tr><th>k in Z</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr><tr><td><strong>φ₃(k) in 3Z</strong></td><td>−6</td><td>−3</td><td>0</td><td>3</td><td>6</td><td>9</td></tr></table><p>Each integer lands on exactly one multiple of 3, and every multiple of 3 is hit. And sums go to sums:</p><div class="blk"><div class="bt">Example: 1 + 2 = 3 in Z</div><div class="math">φ₃(1 + 2) = φ₃(3) = 9</div><div class="math">φ₃(1) + φ₃(2) = 3 + 6 = 9</div><p class="because">both ways give 9.</p></div><div class="note"><div class="nt">Notice</div><p>3Z is a smaller set than Z (it skips most integers), yet it is isomorphic to Z. That can only happen in an infinite group: a finite group can never be isomorphic to a smaller subgroup, since an isomorphism pairs elements one for one.</p></div></div></details><details class="sub2"><summary>Step 1: the subgroups nZ</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that the integers Z have infinitely many subgroups, each of which is isomorphic to Z.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we pick the subgroups.</li></ul></div><p class="goal"><strong>Goal:</strong> show that nZ is a subgroup of Z for every n = 1, 2, 3, ….</p><div class="remind"><div class="rt">A fact we need: Theorem 3.4 (⟨a⟩ is a subgroup)</div><p>For any element a of a group, the set ⟨a⟩ of all its powers is a subgroup. In an additive group like Z, "powers" means multiples: ⟨a⟩ = {ka | k ∈ Z}.</p></div><p>nZ is exactly ⟨n⟩, the multiples of n. So Theorem 3.4 tells us it is a subgroup.</p><p class="result"><strong>Result:</strong> nZ is a subgroup of Z for each n = 1, 2, 3, ….</p></div></details><details class="sub2"><summary>Step 2: each nZ is isomorphic to Z</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that the integers Z have infinitely many subgroups, each of which is isomorphic to Z.</li><li><strong>Done so far:</strong> Step 1: each nZ is a subgroup.</li><li><strong>Now:</strong> we match Z with nZ.</li></ul></div><p class="goal"><strong>Goal:</strong> find an isomorphism from Z to nZ.</p><div class="try"><div class="tt">Try this first</div><p>What is the simplest way to turn 0, 1, 2, 3, … into 0, n, 2n, 3n, …?</p></div><details class="sub2"><summary>Answer (tap to open)</summary><div class="cb"><p>Multiply by n.</p></div></details><p>We call the map <strong>φₙ</strong> (the Greek letter phi, said "fee" or "fy", with a small n underneath, said "phi sub n"). The small n says which subgroup it goes to: φ₂ goes to the even numbers, φ₃ to the multiples of 3, and so on.</p><div class="math">φₙ(k) = nk</div><div class="read"><span>Read it as:</span> "phi sub n sends k to n times k."</div><p>Now the three checks, which are: one-to-one, onto, keeps the operation.</p><div class="blk"><div class="bt">One-to-one (injective)</div><div class="math">suppose φₙ(a) = φₙ(b)</div><div class="math">na = nb</div><div class="math">a = b</div><p class="because">divide both sides by n, which we may do because n is not 0.</p></div><div class="blk"><div class="bt">Onto (surjective)</div><div class="math">take any element of nZ; it has the form nk</div><div class="math">nk = φₙ(k)</div><p class="because">so k is an integer that lands on it.</p></div><div class="blk"><div class="bt">Keeps the operation, move 1: apply the rule</div><div class="math">φₙ(a + b) = n(a + b)</div></div><div class="blk"><div class="bt">Move 2: distributive law</div><div class="math">= na + nb</div></div><div class="blk"><div class="bt">Move 3: recognize the outputs</div><div class="math">= φₙ(a) + φₙ(b)</div></div><p class="result"><strong>Result:</strong> φₙ is an isomorphism, so nZ ≈ Z.</p></div></details><details class="sub2"><summary>Step 3: there are infinitely many of these subgroups</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that the integers Z have infinitely many subgroups, each of which is isomorphic to Z.</li><li><strong>Done so far:</strong> Step 1: each nZ is a subgroup. Step 2: each nZ ≈ Z.</li><li><strong>Now:</strong> we make sure we really have infinitely many different subgroups, not the same one written many ways.</li></ul></div><p class="goal"><strong>Goal:</strong> show that nZ and mZ are different when n ≠ m.</p><p><strong>Why we need this step.</strong> Different descriptions can give the same set. For example, (−2)Z is the same set as 2Z. So we need a way to tell the subgroups apart.</p><p>Look at the smallest positive element of nZ. The positive multiples of n are n, 2n, 3n, …, and the smallest is n.</p><table class="cmp"><tr><th>Subgroup</th><th>Smallest positive element</th></tr><tr><td>1Z = Z</td><td>1</td></tr><tr><td>2Z</td><td>2</td></tr><tr><td>3Z</td><td>3</td></tr><tr><td>nZ</td><td>n</td></tr></table><p>If nZ and mZ were the same set, they would have the same smallest positive element, so n = m. So different n give different subgroups.</p><p class="result"><strong>Result:</strong> 1Z, 2Z, 3Z, … are infinitely many different subgroups of Z.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">1Z, 2Z, 3Z, … are infinitely many subgroups of Z, each ≈ Z</div><div class="read"><span>Read it as:</span> "for each positive n, multiplying by n is an isomorphism from Z onto the multiples of n, and the multiples of different n are different subgroups." ∎</div></div></div></details>
+</body></html>

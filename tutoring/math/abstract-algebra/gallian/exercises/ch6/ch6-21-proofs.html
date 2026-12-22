@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 21: automorphisms of Dₙ fix R₁₈₀</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 21</span></nav>
+
+<h1>Chapter 6, Problem 21</h1>
+<p class="lead">Let n be an even integer greater than 2 and let φ be an automorphism of Dₙ. Determine φ(R₁₈₀). (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="bigpic"><summary>The big picture: where to start</summary><div class="cb"><p>This problem says "determine", so we have to find the answer ourselves, for an automorphism φ we know nothing about. Here's where to start.</p>
+<ol>
+<li><strong>Find something special about R₁₈₀ that every automorphism keeps.</strong> R₁₈₀, the half turn, commutes with every element of Dₙ. The book’s Example 14 shows that, when n is even, the only elements that do this are R₀ and R₁₈₀. That set is the <strong>center</strong> of Dₙ.</li>
+<li><strong>Automorphisms keep the center.</strong> The book’s Theorem 6.3, property 6, says φ sends the center onto itself. So φ(R₁₈₀) must be R₀ or R₁₈₀.</li>
+<li><strong>Rule out R₀.</strong> φ already sends R₀ to R₀, and φ is one-to-one, so φ(R₁₈₀) can't also be R₀. The answer is φ(R₁₈₀) = R₁₈₀.</li>
+</ol></div></details>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to find φ(R₁₈₀) for an automorphism φ of Dₙ, where n is even and greater than 2, and the answer will be φ(R₁₈₀) = R₁₈₀ for every such φ.</li>
+<li>The center Z(Dₙ) is the set of elements that commute with every element, and the book’s Example 14 shows that Z(Dₙ) = {R₀, R₁₈₀} when n is even.</li>
+<li>Theorem 6.3, property 6, says an automorphism sends the center onto the center, so φ(R₁₈₀) is R₀ or R₁₈₀.</li>
+<li>An automorphism sends the identity to the identity, so φ(R₀) = R₀, and because φ is one-to-one, φ(R₁₈₀) cannot also be R₀.</li>
+<li>So φ(R₁₈₀) = R₁₈₀, which means every automorphism of Dₙ leaves the half turn where it is.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Answer</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(R₁₈₀) = R₁₈₀.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">The center</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Z(Dₙ) = {R₀, R₁₈₀} for n even [Example 14 in Chapter 3].</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Center to center</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(Z(Dₙ)) = Z(Dₙ) [Theorem 6.3, property 6], so φ(R₁₈₀) ∈ {R₀, R₁₈₀}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Identity to identity</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(R₀) = R₀ [Theorem 6.2, property 1].</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">One-to-one</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">R₁₈₀ ≠ R₀, so φ(R₁₈₀) ≠ φ(R₀) = R₀.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(R₁₈₀) = R₁₈₀. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Since n is even, Z(Dₙ) = {R₀, R₁₈₀} (Example 14 in Chapter 3). By Theorem 6.3, φ(Z(Dₙ)) = Z(Dₙ), so φ(R₁₈₀) ∈ {R₀, R₁₈₀}. By Theorem 6.2, φ(R₀) = R₀, and since φ is one-to-one and R₁₈₀ ≠ R₀, φ(R₁₈₀) ≠ R₀. Therefore φ(R₁₈₀) = R₁₈₀. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> Dₙ is the group of symmetries of a regular n-sided polygon. R₁₈₀ is the rotation by 180°, the half turn, which is in Dₙ exactly when n is even. R₀ is the identity, the "do nothing" rotation. Z(Dₙ) is the <strong>center</strong> of Dₙ, the set of elements that commute with every element of Dₙ (Z comes from the German word Zentrum, "center"). φ(Z(Dₙ)) means the set of all outputs of φ on the center. ∈ means "is an element of".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>Answer:</em> φ(R₁₈₀) = R₁₈₀.</p>
+<ul><li>Z(Dₙ) = {R₀, R₁₈₀}, because n is even [Example 14 in Chapter 3]</li>
+<li>φ(Z(Dₙ)) = Z(Dₙ) [Theorem 6.3, property 6: an isomorphism sends the center onto the center]</li>
+<li>R₁₈₀ ∈ Z(Dₙ), so φ(R₁₈₀) ∈ φ(Z(Dₙ)) = {R₀, R₁₈₀}</li>
+<li>φ(R₀) = R₀ [Theorem 6.2, property 1: an isomorphism sends the identity to the identity]</li>
+<li>R₁₈₀ ≠ R₀ and φ is one-to-one, so φ(R₁₈₀) ≠ φ(R₀) = R₀</li>
+<li>So φ(R₁₈₀) = R₁₈₀. ∎</li></ul></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to find</summary><div class="cb"><ul><li><strong>Dₙ</strong>, said "dee n", is the <strong>dihedral group</strong>: the 2n symmetries of a regular polygon with n sides, made of n rotations and n flips (reflections).</li>
+<li><strong>R₁₈₀</strong> is the rotation by 180°, the <strong>half turn</strong>. A polygon with an even number of sides can be turned halfway onto itself, so R₁₈₀ is in Dₙ when n is even. That is why the problem says n is even. ("Greater than 2" is because the book only defines Dₙ for n ≥ 3.)</li>
+<li><strong>R₀</strong> is the "do nothing" rotation, the identity element of Dₙ.</li>
+<li>An <strong>automorphism</strong> φ (the Greek letter phi) of Dₙ is a function from Dₙ to Dₙ that is one-to-one, onto, and keeps the operation.</li>
+<li>Two elements a and b <strong>commute</strong> if ab = ba: doing them in either order gives the same result.</li>
+<li>The <strong>center</strong> of a group G, written <strong>Z(G)</strong>, is the set of elements that commute with every element of G (Z is for the German word Zentrum, "center").</li></ul><p><strong>What we're given:</strong> Dₙ with n even and n > 2, and an automorphism φ of Dₙ that we know nothing else about.</p>
+<p><strong>What we have to find:</strong> φ(R₁₈₀), the place φ sends the half turn. Our answer: φ(R₁₈₀) = R₁₈₀, whatever φ is.</p></div></details><details class="sub2"><summary>Warm-up: one automorphism of D₄ (skip if you like)</summary><div class="cb"><p>This section looks at one automorphism in D₄, the symmetries of a square, so you can see the answer before the proof. You can skip it.</p><p>The book’s Example 11 lists the inner automorphism φ<sub>R₉₀</sub>(x) = R₉₀xR₉₀⁻¹ of D₄:</p><table class="cmp"><tr><th>x</th><th>R₀</th><th>R₉₀</th><th>R₁₈₀</th><th>R₂₇₀</th><th>H</th><th>V</th><th>D</th><th>D′</th></tr><tr><td><strong>φ<sub>R₉₀</sub>(x)</strong></td><td>R₀</td><td>R₉₀</td><td><strong>R₁₈₀</strong></td><td>R₂₇₀</td><td>V</td><td>H</td><td>D′</td><td>D</td></tr></table><p>This automorphism moves four of the elements (it swaps the flips H and V, and the flips D and D′), but R₁₈₀ stays where it is. The proof below shows this is no accident: no automorphism of Dₙ can move R₁₈₀ when n is even.</p></div></details><details class="sub2"><summary>Step 1: what makes R₁₈₀ special</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> for an even n greater than 2 and any automorphism φ of Dₙ, find φ(R₁₈₀).</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we look for a property of R₁₈₀ that every automorphism has to keep.</li></ul></div><p class="goal"><strong>Goal:</strong> find which elements of Dₙ commute with everything.</p><div class="try"><div class="tt">Try this first</div><p>Picture a square. Does a half turn followed by a flip give the same result as the flip followed by a half turn? What about a quarter turn and a flip?</p></div><details class="sub2"><summary>Answer (tap to open)</summary><div class="cb"><p>The half turn and any flip give the same result in either order. A quarter turn and a flip do not: in D₄, R₉₀H = D′ but HR₉₀ = D.</p></div></details><div class="remind"><div class="rt">A fact we need: Example 14 in Chapter 3</div><p>For n ≥ 3, Z(Dₙ) = {R₀, R₁₈₀} when n is even, and Z(Dₙ) = {R₀} when n is odd. In plain words: when n is even, the only symmetries that commute with every symmetry are "do nothing" and the half turn.</p></div><p>Our n is even, so</p><div class="math">Z(Dₙ) = {R₀, R₁₈₀}</div><div class="read"><span>Read it as:</span> "the center of Dₙ is made of exactly two elements: R₀ and R₁₈₀."</div><p class="result"><strong>Result:</strong> R₁₈₀ is one of only two elements in the center of Dₙ.</p></div></details><details class="sub2"><summary>Step 2: φ sends the center onto the center</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> for an even n greater than 2 and any automorphism φ of Dₙ, find φ(R₁₈₀).</li><li><strong>Done so far:</strong> Step 1: Z(Dₙ) = {R₀, R₁₈₀}.</li><li><strong>Now:</strong> we see what φ does to the center.</li></ul></div><p class="goal"><strong>Goal:</strong> show φ(R₁₈₀) is R₀ or R₁₈₀.</p><div class="remind"><div class="rt">A fact we need: Theorem 6.3, property 6</div><p>If φ is an isomorphism from G onto a group, it sends the center of G onto the center of the target: φ(Z(G)) = Z(target). Here the target is Dₙ itself, so φ(Z(Dₙ)) = Z(Dₙ). The reason, in plain words: an isomorphism keeps "commutes with" (Theorem 6.2, property 3), so an element that commutes with everything goes to an element that commutes with everything.</p></div><div class="blk"><div class="bt">Move 1: apply property 6</div><div class="math">φ(Z(Dₙ)) = Z(Dₙ)</div></div><div class="blk"><div class="bt">Move 2: fill in the center</div><div class="math">φ({R₀, R₁₈₀}) = {R₀, R₁₈₀}</div><p class="because">Step 1.</p></div><div class="blk"><div class="bt">Move 3: look at R₁₈₀ alone</div><div class="math">φ(R₁₈₀) ∈ {R₀, R₁₈₀}</div><p class="because">R₁₈₀ is in the center, so its image is in the center.</p></div><p class="result"><strong>Result:</strong> φ(R₁₈₀) is either R₀ or R₁₈₀.</p></div></details><details class="sub2"><summary>Step 3: φ(R₁₈₀) can't be R₀</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> for an even n greater than 2 and any automorphism φ of Dₙ, find φ(R₁₈₀).</li><li><strong>Done so far:</strong> Step 2: φ(R₁₈₀) is R₀ or R₁₈₀.</li><li><strong>Now:</strong> we rule out R₀.</li></ul></div><p class="goal"><strong>Goal:</strong> show φ(R₁₈₀) ≠ R₀.</p><div class="remind"><div class="rt">A fact we need: Theorem 6.2, property 1</div><p>An isomorphism sends the identity to the identity. So φ(R₀) = R₀.</p></div><div class="blk"><div class="bt">Move 1: R₀ is already taken</div><div class="math">φ(R₀) = R₀</div></div><div class="blk"><div class="bt">Move 2: φ is one-to-one</div><div class="math">R₁₈₀ ≠ R₀, so φ(R₁₈₀) ≠ φ(R₀)</div><p class="because">one-to-one means different inputs give different outputs.</p></div><div class="blk"><div class="bt">Move 3: conclude</div><div class="math">φ(R₁₈₀) ≠ R₀, so φ(R₁₈₀) = R₁₈₀</div><p class="because">Step 2 left only two choices, and R₀ is ruled out.</p></div><p class="result"><strong>Result:</strong> φ(R₁₈₀) = R₁₈₀.</p></div></details><details class="sub2"><summary>Another route, using orders (optional)</summary><div class="cb"><p>Here is a second way to see the same answer, in case you thought of it this way. You only need one route.</p><ol><li><strong>φ(R₁₈₀) has order 2.</strong> R₁₈₀ done twice is a full turn, R₀, so |R₁₈₀| = 2, and an automorphism keeps orders (Theorem 6.2, property 5).</li><li><strong>φ sends rotations to rotations.</strong> Let R be the rotation by 360/n degrees. It has order n, and n ≥ 4 here, while every flip has order 2 (flipping twice puts the polygon back). So φ(R) has order n and is not a flip, so it is a rotation. Every rotation is a power of R, so it goes to a power of a rotation, which is a rotation.</li><li><strong>The only rotation of order 2 is R₁₈₀.</strong> A turn done twice gets back to the start only if it is a turn by 0° or by 180°, and R₀ has order 1, not 2.</li></ol><p>So φ(R₁₈₀) is a rotation of order 2, which means φ(R₁₈₀) = R₁₈₀.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">φ(R₁₈₀) = R₁₈₀</div><div class="read"><span>Read it as:</span> "when n is even, every automorphism of Dₙ leaves the half turn where it is, because the half turn is the only element besides R₀ that commutes with everything." ∎</div></div></div></details>
+</body></html>

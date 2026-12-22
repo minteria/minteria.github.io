@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chapter 7, Problem 8: the left cosets of ⟨a⁵⟩ in ⟨a⟩ when |a| = 15</title><meta name="claude:search" content="A worked solution page for an abstract algebra exercise on cosets and Lagrange’s Theorem: the left cosets of ⟨a⁵⟩ in ⟨a⟩ when |a| = 15. It has an outline, a shortest proof in two styles, a short proof with reasons, and a folded step-by-step learning proof with notation lessons, like a tutor’s worked example."><style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+table.cmp td.l{text-align:left}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+.selfc{font-size:.95rem;color:#444;background:#fff;border:1px dashed #cfd5dd;border-radius:10px;padding:.45rem .9rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch7/index.html">Chapter 7</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 8</span></nav>
+<h1>Chapter 7, Problem 8</h1><p class="lead">Suppose that a has order 15. Find all of the left cosets of ⟨a⁵⟩ in ⟨a⟩. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.)</p><p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p><details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline"><li>Since a has order 15, the group ⟨a⟩ has exactly the 15 elements e, a, a², …, a¹⁴, and a¹⁵ = e (Theorem 4.1).</li><li>The subgroup ⟨a⁵⟩ is made of the powers of a⁵, which are e, a⁵ and a¹⁰, because the next power is a¹⁵ = e again.</li><li>Multiplying these three elements on the left by a, a², a³ and a⁴ shifts every exponent up by the same amount, which gives four more cosets of three elements each.</li><li>The five cosets ⟨a⁵⟩, a⟨a⁵⟩, a²⟨a⁵⟩, a³⟨a⁵⟩, a⁴⟨a⁵⟩ use all 15 elements, so they are all of them, matching Theorem 7.1 (Lagrange’s Theorem): 15/3 = 5.</li></ol></div></details><details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">What we find</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">All left cosets of H = ⟨a⁵⟩ in ⟨a⟩, with |a| = 15.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">The subgroup</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">⟨a⁵⟩ = {e, a⁵, a¹⁰}, since (a⁵)³ = a¹⁵ = e.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Coset 2</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a⟨a⁵⟩ = {a, a⁶, a¹¹}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Coset 3</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a²⟨a⁵⟩ = {a², a⁷, a¹²}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Coset 4</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a³⟨a⁵⟩ = {a³, a⁸, a¹³}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Coset 5</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a⁴⟨a⁵⟩ = {a⁴, a⁹, a¹⁴}.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">These five cosets hold all 15 elements e, a, …, a¹⁴, so they are all the left cosets. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Since |a| = 15, ⟨a⟩ = {e, a, …, a¹⁴} with these 15 elements distinct, and ⟨a⁵⟩ = {e, a⁵, a¹⁰}. Multiplying on the left by aⁱ adds i to each exponent, so aⁱ⟨a⁵⟩ = {aⁱ, aⁱ⁺⁵, aⁱ⁺¹⁰}. For i = 0, 1, 2, 3, 4 these five sets are disjoint and together contain all fifteen elements, so by properties 1 and 5 of the Lemma they are the left cosets of ⟨a⁵⟩ in ⟨a⟩. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> We keep the book’s a and e. We write H for ⟨a⁵⟩ in the learning proof only as a shorter name for the subgroup, as the book does for subgroups in this chapter. aⁱ (said "a to the i") is a power of a with the exponent i standing for 0, 1, 2, 3 or 4.</div></div></details><details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short"><p><em>The big group.</em> |a| = 15, so ⟨a⟩ = {e, a, a², …, a¹⁴}, these 15 elements are all different, and a¹⁵ = e [Theorem 4.1].</p><p><em>The subgroup.</em> (a⁵)¹ = a⁵, (a⁵)² = a¹⁰, (a⁵)³ = a¹⁵ = e. So ⟨a⁵⟩ = {e, a⁵, a¹⁰} [definition of ⟨a⁵⟩; Theorem 4.1].</p><p><em>Cosets.</em> a · {e, a⁵, a¹⁰} = {a, a⁶, a¹¹}, and so on, adding exponents [definition of aH; aⁱaʲ = aⁱ⁺ʲ]:</p><ul><li>e⟨a⁵⟩ = {e, a⁵, a¹⁰}</li><li>a⟨a⁵⟩ = {a, a⁶, a¹¹}</li><li>a²⟨a⁵⟩ = {a², a⁷, a¹²}</li><li>a³⟨a⁵⟩ = {a³, a⁸, a¹³}</li><li>a⁴⟨a⁵⟩ = {a⁴, a⁹, a¹⁴}</li></ul><p><em>No others.</em> Every element aʲ with 0 ≤ j ≤ 14 appears exactly once. Any coset contains its representative [Lemma, property 1] and so equals the one of these five that contains it [Lemma, property 5]. ∎</p><p><em>Check.</em> |⟨a⟩|/|⟨a⁵⟩| = 15/3 = 5 [Theorem 7.1, Lagrange’s Theorem].</p></div></div></details><details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li><strong>|a|</strong>, said "the order of a", is the smallest positive integer n with aⁿ = e, where e is the identity element (the "do nothing" element).</li><li><strong>⟨a⟩</strong>, said "the group generated by a" or "angle a", is the <strong>cyclic subgroup</strong> made of all powers of a: ⟨a⟩ = {aⁿ | n ∈ Z}.</li><li><strong>a⁵</strong>, said "a to the fifth", means a multiplied by itself 5 times: a · a · a · a · a.</li></ul><p><strong>What we’re given:</strong> an element a of some group, with |a| = 15.</p><p><strong>What we have to find:</strong> every left coset of the subgroup ⟨a⁵⟩ inside the group ⟨a⟩.</p><div class="note"><div class="nt">Notice</div><p>We don’t know what group a lives in, or what a "is". We don’t need to: everything follows from |a| = 15.</p></div></div></details><details class="sub2"><summary>Reading the notation (skip if you already get it)</summary><div class="cb"><p>This section has no new ideas, only practice reading the symbols.</p><div class="remind"><div class="rt">Definition: left coset (Chapter 7, page 144)</div><p>Let H be a subgroup of a group G, and let a be an element of G. The <strong>left coset of H containing a</strong> is</p><div class="math">aH = {ah | h ∈ H}</div><div class="read"><span>Read it as:</span> "a H is the set of all products a h, where h runs through the elements of H." In plain words: take every element of H, multiply it by a <strong>on the left</strong>, and collect the answers.</div><p>The element a is called the <strong>coset representative</strong> of aH: it is the element we used to build the coset.</p></div><div class="math">a²⟨a⁵⟩</div><div class="read"><span>Read it as:</span> "a squared times the group generated by a to the fifth": the left coset of ⟨a⁵⟩ containing a². We multiply a² on the left of every element of ⟨a⁵⟩.</div><div class="math">a² · a⁵ = a⁷</div><div class="read"><span>Read it as:</span> "a squared times a to the fifth is a to the seventh": multiplying powers of the same element adds the exponents (2 + 5 = 7).</div></div></details><details class="sub2"><summary>Step 1: list ⟨a⟩</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find all the left cosets of ⟨a⁵⟩ in ⟨a⟩, where a has order 15.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we list the big group.</li></ul></div><p class="goal"><strong>Goal:</strong> write out the elements of ⟨a⟩.</p><div class="remind"><div class="rt">The fact we need: Theorem 4.1 (Criterion for aⁱ = aʲ)</div><p>If a has finite order n, then ⟨a⟩ = {e, a, a², …, aⁿ⁻¹}, and aⁱ = aʲ if and only if n divides i − j. In plain words: the powers of a repeat every n steps, and the first n of them are all different.</p></div><div class="math">⟨a⟩ = {e, a, a², …, a¹⁴}</div><div class="read"><span>Read it as:</span> "the group generated by a is e, a, a squared, up to a to the fourteenth": 15 elements, all different.</div><div class="math">a¹⁵ = e</div><div class="read"><span>Read it as:</span> "a to the fifteenth is the identity", because |a| = 15.</div><p class="result"><strong>Result:</strong> ⟨a⟩ has the 15 elements e, a, …, a¹⁴, and any exponent can be reduced by taking away 15.</p></div></details><details class="sub2"><summary>Step 2: list the subgroup ⟨a⁵⟩</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find all the left cosets of ⟨a⁵⟩ in ⟨a⟩, where a has order 15.</li><li><strong>Done so far:</strong> Step 1 listed ⟨a⟩ = {e, a, …, a¹⁴}, with a¹⁵ = e.</li><li><strong>Now:</strong> we list the subgroup.</li></ul></div><p class="goal"><strong>Goal:</strong> write out the elements of ⟨a⁵⟩.</p><div class="blk"><div class="bt">Power 1</div><div class="math">(a⁵)¹ = a⁵</div></div><div class="blk"><div class="bt">Power 2</div><div class="math">(a⁵)² = a¹⁰</div><p class="because">5 + 5 = 10.</p></div><div class="blk"><div class="bt">Power 3</div><div class="math">(a⁵)³ = a¹⁵ = e</div><p class="because">5 + 5 + 5 = 15, and a¹⁵ = e by Step 1.</p></div><p>After that the powers repeat: (a⁵)⁴ = a⁵ again.</p><div class="math">⟨a⁵⟩ = {e, a⁵, a¹⁰}</div><div class="read"><span>Read it as:</span> "the group generated by a to the fifth has three elements: e, a to the fifth, a to the tenth."</div><p class="result"><strong>Result:</strong> ⟨a⁵⟩ = {e, a⁵, a¹⁰}. We call it H for short.</p></div></details><details class="sub2"><summary>Step 3: build the cosets</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find all the left cosets of ⟨a⁵⟩ in ⟨a⟩, where a has order 15.</li><li><strong>Done so far:</strong> Step 2 found H = ⟨a⁵⟩ = {e, a⁵, a¹⁰}.</li><li><strong>Now:</strong> we multiply H on the left by elements not used yet.</li></ul></div><p class="goal"><strong>Goal:</strong> find the left cosets until all 15 elements are used.</p><div class="remind"><div class="rt">Facts we need now: properties 1 and 5 of the Lemma "Properties of Cosets" (Chapter 7, page 145)</div><p><strong>Property 1:</strong> a coset contains its own representative. <strong>Property 5:</strong> two left cosets are either equal or share nothing. So to get a new coset we pick an element not used yet.</p></div><p><strong>Our choice.</strong> We pick the smallest power of a not used yet. That is a convenient rule, not a special one: any unused element would do.</p><div class="blk"><div class="bt">Multiplying by a</div><div class="math">aH = {a · e, a · a⁵, a · a¹⁰}</div><div class="math">= {a, a⁶, a¹¹}</div><p class="because">add 1 to each exponent: 0 + 1, 5 + 1, 10 + 1.</p></div><div class="blk"><div class="bt">Multiplying by a²</div><div class="math">a²H = {a² · e, a² · a⁵, a² · a¹⁰}</div><div class="math">= {a², a⁷, a¹²}</div><p class="because">add 2 to each exponent: 0 + 2, 5 + 2, 10 + 2.</p></div><div class="blk"><div class="bt">Multiplying by a³</div><div class="math">a³H = {a³ · e, a³ · a⁵, a³ · a¹⁰}</div><div class="math">= {a³, a⁸, a¹³}</div><p class="because">add 3 to each exponent: 0 + 3, 5 + 3, 10 + 3.</p></div><div class="blk"><div class="bt">Multiplying by a⁴</div><div class="math">a⁴H = {a⁴ · e, a⁴ · a⁵, a⁴ · a¹⁰}</div><div class="math">= {a⁴, a⁹, a¹⁴}</div><p class="because">add 4 to each exponent: 0 + 4, 5 + 4, 10 + 4.</p></div><p>Now every exponent 0 to 14 is used. What would a⁵H be? It is {a⁵, a¹⁰, a¹⁵} = {a⁵, a¹⁰, e} = H again, because a⁵ is in H (property 2 of the Lemma: aH = H exactly when a ∈ H).</p><table class="cmp"><tr><th>Coset</th><th>Elements</th></tr><tr><td>H</td><td>{e, a⁵, a¹⁰}</td></tr><tr><td>aH</td><td>{a, a⁶, a¹¹}</td></tr><tr><td>a²H</td><td>{a², a⁷, a¹²}</td></tr><tr><td>a³H</td><td>{a³, a⁸, a¹³}</td></tr><tr><td>a⁴H</td><td>{a⁴, a⁹, a¹⁴}</td></tr></table><div class="note"><div class="nt">The pattern</div><p>The coset of aʲ is decided by the remainder of j when divided by 5. For example a¹³ is in a³H, since 13 = 5 · 2 + 3.</p></div><div class="remind"><div class="rt">A check: Theorem 7.1 (Lagrange’s Theorem)</div><p>The number of left cosets is |⟨a⟩|/|⟨a⁵⟩| = 15/3 = 5, which matches.</p></div><p class="result"><strong>Result:</strong> the five cosets listed in the table.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">⟨a⁵⟩ = {e, a⁵, a¹⁰}; a⟨a⁵⟩ = {a, a⁶, a¹¹}; a²⟨a⁵⟩ = {a², a⁷, a¹²}; a³⟨a⁵⟩ = {a³, a⁸, a¹³}; a⁴⟨a⁵⟩ = {a⁴, a⁹, a¹⁴}</div><div class="read"><span>Read it as:</span> "There are five left cosets of ⟨a⁵⟩ in ⟨a⟩, each made of three powers of a whose exponents leave the same remainder when divided by five." ∎</div></div></div></details></body></html>

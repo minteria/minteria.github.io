@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 1: An isomorphism from Z to the even integers</title>
+<meta name="claude:search" content="A worked abstract algebra solution showing that doubling is an isomorphism from the integers to the even integers. It has an outline, a shortest proof, a short proof with reasons, and a folded step-by-step tutor-style proof. Gray math boxes with plain-English readings.">
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.ln{margin:.7rem 0 .1rem}
+.rs{margin:0 0 .6rem 1rem;color:#444;font-size:.97rem}
+.rs b{font-family:system-ui,sans-serif;font-size:.85rem;color:#555}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 1</span></nav>
+
+<h1>Chapter 6, Problem 1</h1>
+<p class="lead">Find an isomorphism from the group of integers under addition to the group of even integers under addition. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to find a function φ from Z, the integers under addition, to 2Z, the even integers under addition, and show that φ is an isomorphism.</li>
+<li>Our guess is to double every integer, so φ(k) = 2k.</li>
+<li>First we check that φ is a function from Z to 2Z: every integer k lands on exactly one even integer, 2k.</li>
+<li>Next we check that φ is one-to-one: if two integers double to the same number, they must be the same integer.</li>
+<li>Then we check that φ is onto: every even integer 2m is reached, because doubling m gives 2m.</li>
+<li>Finally we check that φ is operation-preserving: adding in Z and then doubling gives the same answer as doubling and then adding in 2Z, because 2(a + b) = 2a + 2b. Since φ passes all four checks, φ is an isomorphism, and Z ≈ 2Z.</li>
+</ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p>Let φ: Z → 2Z, φ(k) = 2k. Then φ is one-to-one, since 2a = 2b implies a = b. It is onto, since φ(m) = 2m for every 2m in 2Z. And φ(a + b) = 2a + 2b = φ(a) + φ(b). So φ is an isomorphism. ∎</p></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p>Define φ: Z → 2Z by φ(k) = 2k.</p><div class="read"><span>Read it as:</span> "φ sends each integer k to 2k."</div>
+<p><strong>Check 1, φ is a function into 2Z.</strong> For each integer k, 2k is a single number, and it's even by the definition of even. So φ(k) is in 2Z.</p>
+<p><strong>Check 2, φ is one-to-one.</strong> Suppose φ(a) = φ(b).</p>
+<ul><li>2a = 2b [definition of φ]</li><li>a = b [divide both sides by 2]</li></ul>
+<p><strong>Check 3, φ is onto.</strong> Let y be in 2Z. Then y = 2m for some integer m [definition of even].</p>
+<ul><li>φ(m) = 2m [definition of φ]</li><li>2m = y [how we chose m]</li></ul>
+<p><strong>Check 4, φ is operation-preserving.</strong> Both groups use +, so we need φ(a + b) = φ(a) + φ(b). Here the + inside φ is addition in Z, and the + outside is addition in 2Z.</p>
+<ul><li>φ(a + b) = 2(a + b) [definition of φ]</li><li>2(a + b) = 2a + 2b [distributive law]</li><li>2a + 2b = φ(a) + φ(b) [definition of φ]</li></ul>
+<p>So φ is a function from Z to 2Z that is one-to-one, onto and operation-preserving. Therefore φ is an isomorphism, and Z ≈ 2Z. ∎</p>
+</div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What we are given, and what we have to do</summary><div class="cb">
+<p><strong>What we're given</strong></p>
+<ul><li>Z = {…, −2, −1, 0, 1, 2, …}, all the integers, combined with +.</li>
+<li>2Z = {…, −4, −2, 0, 2, 4, …}, all the even integers, also combined with +.</li></ul>
+<p><strong>What we have to do:</strong> find a function φ from Z to 2Z that is an isomorphism, then show that it really is one.</p></div></details><details class="sub2"><summary>Start from something you already know</summary><div class="cb">
+<p>In linear algebra you met the map T(x) = 2x. It is a function, and it respects addition: T(x + y) = T(x) + T(y). We called that "linear."</p>
+<p>An isomorphism is the same idea for groups. It's a function that respects the group's operation, plus two more things: it never sends two inputs to the same output (one-to-one), and it reaches every possible output (onto).</p></div></details><details class="sub2"><summary>The idea in plain words</summary><div class="cb">
+<p>The even integers look just like the integers with every number doubled. So our guess is: double every integer.</p><div class="math">φ(k) = 2k</div><div class="read"><span>Read it as:</span> "φ takes an integer k and sends it to 2 times k."</div>
+<p>Some examples:</p><ul><li>φ(3) = 6</li><li>φ(−5) = −10</li><li>φ(0) = 0</li></ul></div></details><details class="sub2"><summary>What we have to check</summary><div class="cb">
+<p>To call φ an isomorphism, we check four things:</p>
+<ol><li><strong>φ is a function from Z to 2Z:</strong> every integer lands on exactly one even integer.</li>
+<li><strong>φ is one-to-one</strong> (the official word is <em>injective</em>): no two different integers land on the same even integer.</li>
+<li><strong>φ is onto</strong> (<em>surjective</em>): every even integer gets landed on.</li>
+<li><strong>φ is operation-preserving:</strong> adding first and then doubling gives the same answer as doubling first and then adding.</li></ol></div></details><details class="sub2"><summary>Check 1: φ is a function from Z to 2Z</summary><div class="cb">
+<p>Take k = 3. Then φ(3) = 2 · 3 = 6, and 6 is even, so it's in 2Z.</p>
+<p>The same works for any integer k. φ(k) = 2k is 2 times an integer, and "2 times an integer" is exactly what "even" means. So φ(k) is always in 2Z, and there is only one answer for each k.</p></div></details><details class="sub2"><summary>Check 2: φ is one-to-one (injective)</summary><div class="cb">
+<div class="formal"><div class="ft">Official definition</div><p>For all a and b in Z, if φ(a) = φ(b), then a = b.</p></div><div class="read"><span>Read it as:</span> "if two integers land on the same even number, they were the same integer to begin with."</div>
+<p><strong>Try it with a number first.</strong> Suppose two integers a and b both land on 14.</p><div class="math">φ(a) = 14 and φ(b) = 14</div><p class="rs"><b>Reason:</b> this is what we're supposing.</p><div class="math">2a = 14 and 2b = 14</div><p class="rs"><b>Reason:</b> φ(a) means 2a, and φ(b) means 2b.</p><div class="math">a = 7 and b = 7</div><p class="rs"><b>Reason:</b> divide both sides by 2.</p>
+<p>So a and b were both 7, the same integer. Nothing else lands on 14.</p>
+<p><strong>Now the general case.</strong> With 14 we saw only one integer lands there. Now we do it for any even number. Suppose two integers a and b land on the same even number.</p><div class="math">φ(a) = φ(b)</div><p class="rs"><b>Reason:</b> this is what we're supposing.</p><div class="read"><span>Read it as:</span> "a and b land in the same place."</div><div class="math">2a = 2b</div><p class="rs"><b>Reason:</b> φ(a) means 2a, and φ(b) means 2b.</p><div class="math">a = b</div><p class="rs"><b>Reason:</b> divide both sides by 2.</p><div class="read"><span>Read it as:</span> "a and b were the same integer all along."</div>
+<p>So φ passes check 2, one-to-one (injective). This is the same as in linear algebra: T(x) = 2x is one-to-one because 2x = 0 only when x = 0.</p></div></details><details class="sub2"><summary>Check 3: φ is onto (surjective)</summary><div class="cb">
+<div class="formal"><div class="ft">Official definition</div><p>For every y in 2Z, there is some k in Z with φ(k) = y.</p></div><div class="read"><span>Read it as:</span> "every even integer gets landed on by some integer."</div>
+<p><strong>Try it with a number first.</strong> Pick the even integer 14. Which integer lands on it?</p><div class="math">φ(k) = 14</div><p class="rs"><b>Reason:</b> this is what we're looking for.</p><div class="math">2k = 14</div><p class="rs"><b>Reason:</b> φ(k) means 2k.</p><div class="math">k = 7</div><p class="rs"><b>Reason:</b> divide both sides by 2.</p>
+<p>So 7 lands on 14, and 7 is an integer, so it's in Z.</p>
+<p><strong>Now any even integer.</strong> Every even integer can be written as 2m for some integer m. That's what "even" means.</p><div class="math">φ(m) = 2m</div><p class="rs"><b>Reason:</b> the rule for φ is "double it."</p><div class="read"><span>Read it as:</span> "the integer m lands exactly on the even number 2m."</div>
+<p>So every even integer is reached, and φ passes check 3, onto (surjective).</p></div></details><details class="sub2"><summary>Check 4: φ is operation-preserving</summary><div class="cb">
+<p><strong>Why we need this check at all.</strong> Checks 1 to 3 (φ is a function, φ is one-to-one, φ is onto) only show that φ pairs up the elements of Z with the elements of 2Z, one for one. A group is more than its elements, though. It also has a way of combining them, called its operation. For φ to be an isomorphism, the pairing has to respect that combining too.</p>
+<p><strong>How the definition is written in general.</strong> Each group has its own operation, and the two can be different. Some books show this with a symbol or subscript for each group:</p><div class="math">φ(a ∗ b) = φ(a) ⋄ φ(b)</div><div class="read"><span>Read it as:</span> "combine a and b using the first group's operation ∗, then send the result across with φ. You get the same answer as sending a and b across first, then combining them with the second group's operation ⋄."</div>
+<ul><li><strong>Left side, φ(a ∗ b):</strong> a and b are combined in the starting group (the domain). Only then does φ send the result across.</li>
+<li><strong>Right side, φ(a) ⋄ φ(b):</strong> φ sends a and b across first, and they are combined in the landing group (the codomain).</li></ul>
+<p>Gallian drops the symbols and writes φ(ab) = φ(a)φ(b). Writing two things side by side means "use whichever group's operation they live in." So the two sides really use different operations, even though they look the same on the page.</p>
+<p><strong>What that means here.</strong> In this problem both groups happen to use ordinary addition:</p>
+<ul><li>Z, the starting group, combines with +.</li><li>2Z, the landing group, also combines with +.</li></ul>
+<p>So ∗ and ⋄ are both +, and the definition becomes:</p><div class="math">φ(a + b) = φ(a) + φ(b)</div><div class="read"><span>Read it as:</span> "add first and then double, or double first and then add. The answers have to match."</div>
+<p>The first + adds two integers in Z. The second + adds two even integers in 2Z. They're both ordinary addition here, but in other problems the two operations can differ, such as multiplication on one side and addition on the other.</p>
+<p><strong>Try it with numbers first: a = 3 and b = 4.</strong></p>
+<p>Left side (add in Z, then cross with φ):</p><div class="math">φ(3 + 4) = φ(7)</div><p class="rs"><b>Reason:</b> add in Z first, and 3 + 4 = 7.</p><div class="math">φ(7) = 14</div><p class="rs"><b>Reason:</b> cross with φ, which doubles 7.</p>
+<p>Right side (cross with φ, then add in 2Z):</p><div class="math">φ(3) + φ(4) = 6 + 8</div><p class="rs"><b>Reason:</b> cross with φ first, which doubles 3 and doubles 4.</p><div class="math">6 + 8 = 14</div><p class="rs"><b>Reason:</b> add in 2Z.</p>
+<p>Both sides give 14.</p>
+<p><strong>Now for any integers a and b:</strong></p><div class="math">φ(a + b) = 2(a + b)</div><p class="rs"><b>Reason:</b> φ doubles whatever it's given, here a + b.</p><div class="math">2(a + b) = 2a + 2b</div><p class="rs"><b>Reason:</b> the distributive law.</p><div class="math">2a + 2b = φ(a) + φ(b)</div><p class="rs"><b>Reason:</b> 2a is φ(a), and 2b is φ(b).</p>
+<p>So φ(a + b) = φ(a) + φ(b), and φ passes check 4, operation-preserving.</p>
+<p>This is the same as the linear-map property T(x + y) = T(x) + T(y) from linear algebra, which also says "add first, then map" equals "map first, then add."</p></div></details><div class="concl"><p><strong>Conclusion.</strong> φ(k) = 2k passes all four checks. Check 1: it's a function from Z to 2Z. Check 2: it's one-to-one. Check 3: it's onto. Check 4: it's operation-preserving. So φ is an isomorphism, and we write Z ≈ 2Z.</p><div class="read"><span>Read it as:</span> "the integers and the even integers have the same structure. They're the same group with different names on the elements."</div></div></div></details>
+</body></html>

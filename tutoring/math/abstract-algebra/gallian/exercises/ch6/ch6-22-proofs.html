@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6, Problem 22: the fixed points of an automorphism form a subgroup</title>
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+</style><style>
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+</style><style>
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+</style><style>
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+</style></head><body>
+<nav style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:.9rem;color:#57606a;margin:0 0 1rem"><a style="color:#0b5cad;text-decoration:none" href="../../../../../../index.html">Home</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/index.html">Tutoring</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/index.html">Math</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/index.html">Abstract algebra</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/index.html">Gallian</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><a style="color:#0b5cad;text-decoration:none" href="../../../../../../tutoring/math/abstract-algebra/gallian/exercises/ch6/index.html">Chapter 6</a><span style="margin:0 .35rem;color:#9aa1a9">›</span><span aria-current="page">Problem 22</span></nav>
+
+<h1>Chapter 6, Problem 22</h1>
+<p class="lead">Let φ be an automorphism of a group G. Prove that H = {x ∈ G | φ(x) = x} is a subgroup of G. (Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed.)</p>
+<p class="howlink">New here? <a href="../how-to-use-these-pages.html">Read how these pages work.</a></p>
+<details class="card" open id="outline"><summary>The plan: an outline</summary><div class="cb"><ol class="outline">
+<li>We want to show that H, the set of elements x with φ(x) = x, is a subgroup of G, and we use the Two-Step Subgroup Test, which asks for three things: H is not empty, H is closed under the operation, and H is closed under taking inverses.</li>
+<li>H is not empty, because an automorphism sends the identity to the identity, so φ(e) = e and e is in H.</li>
+<li>If a and b are in H, then φ(ab) = φ(a)φ(b) = ab, because φ keeps the operation, so ab is in H.</li>
+<li>If a is in H, then φ(a⁻¹) = φ(a)⁻¹ = a⁻¹, because an automorphism sends inverses to inverses, so a⁻¹ is in H.</li>
+<li>All three conditions hold, so by the Two-Step Subgroup Test, H is a subgroup of G.</li></ol></div></details>
+<details class="card" open id="shortest"><summary>Shortest proof</summary><div class="cb"><p><strong>Style 1: laid out step by step.</strong> Each fact gets its own row, so it is easy to see what is being shown.</p><table style="border-collapse:collapse;margin:.3em 0 .8em"><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Test</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">Theorem 3.2 (Two-Step Subgroup Test).</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Not empty</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">φ(e) = e [Theorem 6.2, property 1], so e ∈ H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Closed under products</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a, b ∈ H ⇒ φ(ab) = φ(a)φ(b) = ab ⇒ ab ∈ H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">Closed under inverses</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">a ∈ H ⇒ φ(a⁻¹) = φ(a)⁻¹ = a⁻¹ [Theorem 6.2, property 2] ⇒ a⁻¹ ∈ H.</td></tr><tr><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top;font-weight:600;white-space:nowrap">So</td><td style="padding:.35em .8em;border-bottom:1px solid #e3e3e3;vertical-align:top">H is a subgroup of G. ∎</td></tr></table><p><strong>Style 2: written as a paragraph.</strong> The same proof, written the way a textbook or a mathematician usually would.</p><p>Since φ(e) = e by Theorem 6.2, e ∈ H, so H is nonempty. If a, b ∈ H, then φ(ab) = φ(a)φ(b) = ab, so ab ∈ H. If a ∈ H, then by Theorem 6.2, φ(a⁻¹) = φ(a)⁻¹ = a⁻¹, so a⁻¹ ∈ H. By the Two-Step Subgroup Test, H is a subgroup of G. ∎</p><p style="font-size:.95rem;color:#444"><strong>Why two styles.</strong> Both say exactly the same thing. Style 1 is easier to read and to check. Style 2 is how proofs usually look in books, so it helps to get used to reading it too.</p><div class="shortnote"><strong>A note on notation.</strong> H = {x ∈ G | φ(x) = x} is read "H is the set of x in G such that φ of x equals x". These are the elements that φ <strong>fixes</strong>, or leaves in place. e is the identity element of G. a⁻¹ is the inverse of a. ⇒ means "so" or "implies".</div></div></details>
+<details class="card" open id="short"><summary>Short proof, with a reason for each line</summary><div class="cb"><div class="short">
+<p><em>The tool.</em> Theorem 3.2 (Two-Step Subgroup Test): a nonempty subset of G is a subgroup if it is closed under the operation and under taking inverses.</p>
+<p><em>Not empty.</em></p>
+<ul><li>φ(e) = e [Theorem 6.2, property 1: an isomorphism sends the identity to the identity]</li>
+<li>so e ∈ H [definition of H]</li></ul>
+<p><em>Closed under the operation.</em> Let a, b ∈ H, so φ(a) = a and φ(b) = b.</p>
+<ul><li>φ(ab) = φ(a)φ(b) [φ keeps the operation]</li>
+<li>= ab [a and b are in H]</li>
+<li>so ab ∈ H</li></ul>
+<p><em>Closed under inverses.</em> Let a ∈ H, so φ(a) = a.</p>
+<ul><li>φ(a⁻¹) = φ(a)⁻¹ [Theorem 6.2, property 2 with n = −1]</li>
+<li>= a⁻¹ [a is in H]</li>
+<li>so a⁻¹ ∈ H</li></ul>
+<p>So H is a subgroup of G [Theorem 3.2]. ∎</p></div></div></details>
+<details class="card" id="learning"><summary>Learning proof: step by step, like a tutor</summary><div class="cb"><p>Tap any heading below to unfold it.</p><details class="sub2"><summary>What the notation means, and what we have to show</summary><div class="cb"><ul><li>An <strong>automorphism</strong> φ (the Greek letter phi, said "fee" or "fy") of G is a function from G to G that is one-to-one, onto, and keeps the operation: φ(ab) = φ(a)φ(b).</li>
+<li>φ <strong>fixes</strong> x, or leaves x in place, if φ(x) = x.</li>
+<li><strong>H = {x ∈ G | φ(x) = x}</strong> is read "H is the set of x in G such that φ of x equals x". The bar | means "such that". So H is the set of all elements that φ fixes.</li>
+<li>A <strong>subgroup</strong> of G is a subset that is itself a group under the same operation.</li></ul><p><strong>What we're given:</strong> a group G and an automorphism φ of G.</p>
+<p><strong>What we have to prove:</strong> H, the set of elements φ fixes, is a subgroup of G.</p></div></details><details class="sub2"><summary>Warm-up: the fixed elements of one automorphism of D₄ (skip if you like)</summary><div class="cb"><p>This section finds the fixed elements of one automorphism, so you can see the set before the proof. You can skip it.</p><div class="note"><div class="nt">Watch out for the letter H</div><p>On this page, H is the problem’s name for the set of fixed elements. In D₄, the book also has a flip called H. They are unrelated. In this warm-up we just say "the fixed elements".</p></div><p>The book’s Example 11 lists the inner automorphism φ<sub>R₉₀</sub>(x) = R₉₀xR₉₀⁻¹ of D₄, the symmetries of a square. Compare each input with its output:</p><table class="cmp"><tr><th>x</th><th>R₀</th><th>R₉₀</th><th>R₁₈₀</th><th>R₂₇₀</th><th>H</th><th>V</th><th>D</th><th>D′</th></tr><tr><td><strong>φ<sub>R₉₀</sub>(x)</strong></td><td>R₀</td><td>R₉₀</td><td>R₁₈₀</td><td>R₂₇₀</td><td>V</td><td>H</td><td>D′</td><td>D</td></tr><tr><td><strong>fixed?</strong></td><td>yes</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>no</td></tr></table><p>The fixed elements are R₀, R₉₀, R₁₈₀, R₂₇₀, the four rotations. And the rotations do form a subgroup: for example, R₉₀R₁₈₀ = R₂₇₀ is a rotation, and R₉₀⁻¹ = R₂₇₀ is a rotation. The proof below shows the fixed elements of <strong>any</strong> automorphism always form a subgroup.</p></div></details><details class="sub2"><summary>Step 1: choosing the test</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if φ is an automorphism of a group G, show that H = {x ∈ G | φ(x) = x}, the set of elements that φ leaves in place, is a subgroup of G.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we choose how to show H is a subgroup.</li></ul></div><p class="goal"><strong>Goal:</strong> pick a subgroup test, and list what it asks for.</p><div class="remind"><div class="rt">The tool: Theorem 3.2 (Two-Step Subgroup Test)</div><p>Let H be a nonempty subset of a group G. If ab is in H whenever a and b are in H (closed under the operation), and a⁻¹ is in H whenever a is in H (closed under inverses), then H is a subgroup of G.</p></div><p>So we have three jobs, which are:</p><ol><li>show H is not empty,</li><li>show H is closed under the operation,</li><li>show H is closed under inverses.</li></ol><p>For each job, the question is the same: does the new element still pass the test "φ leaves it in place"?</p><p class="result"><strong>Result:</strong> we will check the three conditions of the Two-Step Subgroup Test, which are: not empty, closed under the operation, closed under inverses.</p></div></details><details class="sub2"><summary>Step 2: H is not empty</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if φ is an automorphism of a group G, show that H = {x ∈ G | φ(x) = x}, the set of elements that φ leaves in place, is a subgroup of G.</li><li><strong>Done so far:</strong> Step 1: we use the Two-Step Subgroup Test.</li><li><strong>Now:</strong> the first job: H is not empty.</li></ul></div><p class="goal"><strong>Goal:</strong> find one element φ leaves in place.</p><div class="remind"><div class="rt">A fact we need: Theorem 6.2, property 1</div><p>An isomorphism sends the identity to the identity. An automorphism is an isomorphism, so φ(e) = e.</p></div><div class="math">φ(e) = e</div><div class="read"><span>Read it as:</span> "φ leaves the identity element in place", so e passes the test for H.</div><p class="result"><strong>Result:</strong> e ∈ H, so H is not empty.</p></div></details><details class="sub2"><summary>Step 3: H is closed under the operation</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if φ is an automorphism of a group G, show that H = {x ∈ G | φ(x) = x}, the set of elements that φ leaves in place, is a subgroup of G.</li><li><strong>Done so far:</strong> Step 2: e ∈ H.</li><li><strong>Now:</strong> the second job: closed under the operation.</li></ul></div><p class="goal"><strong>Goal:</strong> if a and b are in H, show ab is in H.</p><p>"a is in H" means φ(a) = a, and "b is in H" means φ(b) = b. We must show φ(ab) = ab.</p><div class="blk"><div class="bt">Move 1: φ keeps the operation</div><div class="math">φ(ab) = φ(a)φ(b)</div></div><div class="blk"><div class="bt">Move 2: a and b are fixed</div><div class="math">= ab</div><p class="because">φ(a) = a and φ(b) = b.</p></div><p class="result"><strong>Result:</strong> φ(ab) = ab, so ab ∈ H.</p></div></details><details class="sub2"><summary>Step 4: H is closed under inverses</summary><div class="cb"><div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> if φ is an automorphism of a group G, show that H = {x ∈ G | φ(x) = x}, the set of elements that φ leaves in place, is a subgroup of G.</li><li><strong>Done so far:</strong> Step 2: e ∈ H. Step 3: H is closed under the operation.</li><li><strong>Now:</strong> the third job: closed under inverses.</li></ul></div><p class="goal"><strong>Goal:</strong> if a is in H, show a⁻¹ is in H.</p><div class="remind"><div class="rt">A fact we need: Theorem 6.2, property 2</div><p>For every integer n, φ(aⁿ) = (φ(a))ⁿ. With n = −1 this says φ(a⁻¹) = φ(a)⁻¹: an isomorphism sends the inverse of a to the inverse of where a goes.</p></div><div class="blk"><div class="bt">Move 1: property 2 with n = −1</div><div class="math">φ(a⁻¹) = φ(a)⁻¹</div></div><div class="blk"><div class="bt">Move 2: a is fixed</div><div class="math">= a⁻¹</div><p class="because">φ(a) = a, so φ(a)⁻¹ is a⁻¹.</p></div><p class="result"><strong>Result:</strong> φ(a⁻¹) = a⁻¹, so a⁻¹ ∈ H.</p></div></details><div class="concl"><p><strong>Conclusion.</strong></p><div class="math">H = {x ∈ G | φ(x) = x} is a subgroup of G</div><div class="read"><span>Read it as:</span> "the elements an automorphism leaves in place include the identity, and are closed under products and inverses, so they form a subgroup." ∎</div></div></div></details>
+</body></html>
