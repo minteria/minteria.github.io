@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosets: a straight read</title>
+<!--
+  HOW TO EDIT: the words are plain HTML. Change the text between the tags, save, and reload.
+  See how-to-edit.txt for how to add a question of your own.
+-->
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+
+
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+
+
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+
+
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+
+
+table.mx{display:inline-table;border-collapse:collapse;vertical-align:middle;border-left:2px solid #333;border-right:2px solid #333;margin:0 .15em}
+table.mx td{padding:0 .35em;text-align:center;border:none}
+
+/* ---- added for these pages ---- */
+h2{font-family:system-ui,sans-serif;font-size:1.3rem;margin:2.2rem 0 .5rem}
+.cb h3{font-family:system-ui,sans-serif;font-size:1.02rem;margin:1.1rem 0 .3rem}
+.scroll{overflow-x:auto}
+table.cmp td{text-align:left}
+.nav{font-family:system-ui,sans-serif;font-size:.95rem}
+.pick,.order,.write{background:#fff;border:2px solid #1f6feb;border-radius:12px;padding:.7rem 1.1rem 1rem;margin:1.1rem 0}
+.pick>.q,.order>.q,.write>.q{font-weight:700;margin:.2rem 0 .6rem}
+.pick ul,.pick ol,.order ol{padding-left:1.4rem}
+.js .pick ul,.js .pick ol,.js .order ol{list-style:none;padding:0;margin:0}
+.js .reply{display:none}
+.choice{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#f6f8fa;border:1px solid #c4ccd5;border-radius:9px;padding:.55rem .9rem;margin:.45rem 0;cursor:pointer}
+.choice:hover{border-color:#1f6feb;background:#eef5ff}
+.choice.tried{border-style:dashed;border-color:#b08800;background:#fffaf0}
+.choice.yes{border:2px solid #1a7f37;background:#eaf7ee}
+.done .choice{cursor:default}
+.unsure .choice{font-style:italic;background:#fff}
+.say{border-radius:9px;padding:.5rem .9rem;margin:.6rem 0 0;background:#fff8e6;border:1px solid #ecd9a3}
+.say.good{background:#eaf7ee;border-color:#b7e1c1}
+.say:empty{display:none}
+.after{border-top:1px dashed #c4ccd5;margin-top:.9rem;padding-top:.2rem}
+.hid{display:none!important}
+.js .order ol.placed{margin:.2rem 0 .8rem;padding-left:1.7rem}.placed li{margin:.4rem 0}
+textarea{width:100%;min-height:9rem;font:inherit;border:1px solid #8b96a3;border-radius:8px;padding:.6rem;resize:vertical}
+.btn{font:600 .97rem system-ui,sans-serif;background:#1f6feb;color:#fff;border:1px solid #1f6feb;border-radius:8px;padding:.5rem 1rem;margin:.5rem .5rem 0 0;cursor:pointer}
+.btn.alt{background:#fff;color:#0b5cad}
+:focus-visible{outline:3px solid #b08800;outline-offset:2px}
+.menu{display:grid;gap:.8rem;margin:1rem 0}
+.menu a{display:block;background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;text-decoration:none;color:#1f2328}
+.menu a:hover{border-color:#1f6feb}
+.menu b{color:#0b5cad;font-family:system-ui,sans-serif}
+.slices{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0}
+.slices span{width:42px;height:36px;border-radius:5px;display:grid;place-items:center;color:#fff;font:600 .85rem system-ui}
+.s1{background:#1f6feb}.s2{background:#8250df}.slices .s3{background:#fff;color:#1f2328;border:2px dashed #a3381c}
+.tool{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;margin:1rem 0}
+.tool svg{display:block;width:100%;max-width:300px;margin:.3rem auto}
+.tool ul{list-style:none;padding:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+</style></head><body>
+<p class="nav"><a href="index.html">Back to the menu</a></p>
+<h1>Cosets: a straight read</h1>
+<p class="lead">Why some subgroup sizes are impossible. Goes with Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.</p>
+
+<p>This page is a straight read. Nothing is hidden, and there is nothing to fill in.</p>
+<h2>The question</h2>
+<p class="big"><strong>A group has 12 elements. Could it have a subgroup with exactly 5 elements?</strong></p>
+<p>Make a quick guess. By the end you will know the answer and the reason.</p>
+
+<h2>1. Two words to start with</h2>
+<p>A <strong>group</strong> is a set with an operation (a way to combine two elements) where four things are true:</p>
+<ul>
+<li><strong>Closed:</strong> combining two elements of the set gives an element of the set.</li>
+<li><strong>Associative:</strong> regrouping does not change the answer.</li>
+<li><strong>Identity:</strong> one element does nothing.</li>
+<li><strong>Inverses:</strong> every element has a partner that undoes it.</li>
+</ul>
+<p>A <strong>subgroup</strong> is a subset that is a group itself, with the same operation.</p>
+
+<h2>2. A group we can see</h2>
+<p>Picture a clock with the numbers 0 to 11. The operation is adding, and we wrap around when we pass 11. For example, 9 + 4 = 1. This group has 12 elements. It is called <strong>Z₁₂</strong>, and its identity is 0.</p>
+<p>Inside it is the subgroup</p>
+<div class="math">H = {0, 4, 8}</div>
+<p>H is just a name for this set. It is a subgroup because 0 is in it, adding any two of its elements keeps you inside it, and 4 and 8 undo each other.</p>
+
+<h2>3. Shifting H</h2>
+<p>Add 1 to every element of H. We get {1, 5, 9}. We write this new set as <strong>1 + H</strong>.</p>
+<div class="read"><span>Read it as:</span> "take everything in H and add 1 to it."</div>
+<p>Do the same with 2 and with 3. When we reach 4, we land back on H.</p>
+<div class="scroll"><table class="cmp"><tr><th>Set</th><th>Elements</th></tr>
+<tr><td>H (the same as 0 + H)</td><td>0, 4, 8</td></tr>
+<tr><td>1 + H</td><td>1, 5, 9</td></tr>
+<tr><td>2 + H</td><td>2, 6, 10</td></tr>
+<tr><td>3 + H</td><td>3, 7, 11</td></tr>
+<tr><td>4 + H</td><td>4, 8, 0, which is H again</td></tr></table></div><div class="note"><div class="nt">Vocabulary: coset</div><p>Each of these shifted sets is called a <strong>coset</strong> of H. H itself is one of them.</p></div>
+<p>You can watch the cosets fill in the clock:</p>
+<div class="tool" data-clock="0,4,8"></div>
+
+<h2>4. Three things to notice</h2>
+<ul>
+<li><strong>They cover everything.</strong> Every number on the clock is in some coset.</li>
+<li><strong>They do not overlap.</strong> No number is in two different cosets.</li>
+<li><strong>They are all the same size.</strong> Each one has 3 elements, just like H.</li>
+</ul>
+<p>So the cosets cut the group into equal slices, like a pizza. This is not special to the clock. It happens for every subgroup of every group. The <a href="answers.html#facts">answers page</a> has the proofs.</p>
+<div class="note"><div class="nt">Vocabulary: partition</div><p>When pieces cover a set and do not overlap, they <strong>partition</strong> it.</p></div>
+<h2>5. Back to the question</h2>
+<p>Suppose a group of 12 had a subgroup with 5 elements. Its cosets would cut the group into slices of 5.</p>
+<div class="slices" role="img" aria-label="Twelve boxes: five in the first slice, five in the second slice, two left over">
+<span class="s1">1st</span><span class="s1">1st</span><span class="s1">1st</span><span class="s1">1st</span><span class="s1">1st</span>
+<span class="s2">2nd</span><span class="s2">2nd</span><span class="s2">2nd</span><span class="s2">2nd</span><span class="s2">2nd</span>
+<span class="s3">?</span><span class="s3">?</span></div>
+<ul>
+<li>The subgroup is the first slice. It uses 5 elements, and 7 are left.</li>
+<li>The 7 must be covered, so there is a second slice. It uses 5 more, and 2 are left.</li>
+<li>The 2 must be covered too. But a slice has to have 5 elements, and there are only 2.</li>
+</ul>
+<p class="result"><strong>So the answer is no.</strong> We cannot cut 12 elements into equal slices of 5.</p>
+
+<h2>6. The theorem</h2>
+<p>The same slicing works for any finite group G and any subgroup H. We write <strong>|G|</strong> for the number of elements in G, and <strong>|H|</strong> for the number of elements in H.</p>
+<div class="math">|G| = (number of cosets) × |H|</div>
+<div class="read"><span>Read it as:</span> "the whole group is some number of equal slices."</div>
+<div class="concl"><p><strong>Lagrange's Theorem.</strong> If G is a finite group and H is a subgroup of G, then |H| divides |G|.</p></div>
+<div class="note"><div class="nt">Vocabulary: order and index</div><p>The number of elements in a group is its <strong>order</strong>. The number of cosets of H in G is the <strong>index</strong> of H in G. On the clock, the order of G is 12, the order of H is 3, and the index is 4.</p></div>
+<div class="remind"><div class="rt">Careful: the theorem goes one way</div><p>It tells you which sizes are <em>possible</em>. It does not promise a subgroup of each size. The book's Example 5 is a group of 12 elements with no subgroup of 6, even though 6 divides 12.</p></div>
+
+<h2>7. How the book writes it</h2>
+<p>We wrote + because the clock adds. For a general group, the book writes the two elements side by side, like multiplying. It is the same idea in different clothes.</p>
+<div class="scroll"><table class="cmp"><tr><th>In words</th><th>When the group adds</th><th>In general</th></tr>
+<tr><td>the identity</td><td>0</td><td>e</td></tr>
+<tr><td>the inverse of a</td><td>−a</td><td>a⁻¹</td></tr>
+<tr><td>a combined with b</td><td>a + b</td><td>ab</td></tr>
+<tr><td>a coset of H</td><td>a + H</td><td>aH</td></tr></table></div>
+<p>So <strong>aH</strong> means "take everything in H and put a on its left." It is called a <strong>left coset</strong>. The set <strong>Ha</strong>, with a on the right, is a <strong>right coset</strong>. When order matters in the group, aH and Ha can be different sets.</p>
+<p>That is the whole idea. The problems on the <a href="answers.html">answers page</a> are a good next step.</p>
+
+<script>
+/* Draws the clocks. No need to edit. */
+(function(){
+var COL=['#0b5c7d','#a34700','#5b3a9e','#2c6e2f','#a3215c','#5d5b12'];
+var CHOICES=[['0,1,2','{0, 1, 2}: not a subgroup'],['0,4,8','{0, 4, 8}'],['0,6','{0, 6}'],['0,3,6,9','{0, 3, 6, 9}'],['0,2,4,6,8,10','{0, 2, 4, 6, 8, 10}']];
+var key=function(s){return s.slice().sort(function(a,b){return a-b}).join(',')};
+document.querySelectorAll('[data-clock]').forEach(function(box){
+  var H=box.dataset.clock.split(',').map(Number),k=0;
+  box.innerHTML=(box.dataset.choose?'<label>Set: <select>'+CHOICES.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join('')+'</select></label>':'')+
+   '<svg viewBox="0 0 300 300" role="img" aria-label="Clock with the numbers 0 to 11"></svg><button class="btn" type="button">Shift by 1 more</button><button class="btn alt" type="button">Start over</button><ul aria-live="polite"></ul>';
+  var svg=box.querySelector('svg'),ul=box.querySelector('ul'),b=box.querySelectorAll('button'),sel=box.querySelector('select');
+  function draw(){
+    var seen=[],rows='',color={};
+    for(var i=0;i<=k;i++){
+      var s=H.map(function(h){return (h+i)%12}),name=i?i+' + H':'H',note='',c;
+      var same=seen.filter(function(t){return key(t.s)===key(s)})[0];
+      if(same){c=same.c;note=' (the same as '+same.name+')';}
+      else{
+        var hit=s.filter(function(x){return seen.some(function(t){return t.s.indexOf(x)>=0})});
+        if(hit.length)note=' (different from the others, but overlaps: '+hit.join(', ')+')';
+        c=COL[seen.length%COL.length];seen.push({s:s,name:name,c:c});
+      }
+      rows+='<li><span class="dot" style="background:'+c+'"></span><b>'+name+'</b> = {'+s.join(', ')+'}'+note+'</li>';
+      s.forEach(function(x){color[x]=c});
+      var cur=s;
+    }
+    var out='<circle cx="150" cy="150" r="115" fill="none" stroke="#c9d6df" stroke-width="2"/>';
+    for(var n=0;n<12;n++){
+      var a=n*Math.PI/6,x=150+115*Math.sin(a),y=150-115*Math.cos(a),on=cur.indexOf(n)>=0;
+      out+='<circle cx="'+x+'" cy="'+y+'" r="'+(on?23:17)+'" fill="'+(color[n]||'#fff')+'" stroke="'+(on?'#e0a100':(color[n]||'#8a99a5'))+'" stroke-width="'+(on?5:2)+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="600" fill="'+(color[n]?'#fff':'#1c2733')+'">'+n+'</text>';
+    }
+    out+='<text x="150" y="157" text-anchor="middle" font-size="21" font-weight="600" fill="#1c2733">'+(k?k+' + H':'H')+'</text>';
+    svg.innerHTML=out;ul.innerHTML=rows;b[0].disabled=k>=11;b[0].style.opacity=k>=11?.5:1;
+  }
+  b[0].onclick=function(){if(k<11){k++;draw()}};
+  b[1].onclick=function(){k=0;draw()};
+  if(sel)sel.onchange=function(){H=sel.value.split(',').map(Number);k=0;draw()};
+  draw();
+});
+})();
+</script>
+</body></html>

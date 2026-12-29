@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosets: find the mistake</title>
+<!--
+  HOW TO EDIT: the words are plain HTML. Change the text between the tags, save, and reload.
+  See how-to-edit.txt for how to add a question of your own.
+-->
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+
+
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+
+
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+
+
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+
+
+table.mx{display:inline-table;border-collapse:collapse;vertical-align:middle;border-left:2px solid #333;border-right:2px solid #333;margin:0 .15em}
+table.mx td{padding:0 .35em;text-align:center;border:none}
+
+/* ---- added for these pages ---- */
+h2{font-family:system-ui,sans-serif;font-size:1.3rem;margin:2.2rem 0 .5rem}
+.cb h3{font-family:system-ui,sans-serif;font-size:1.02rem;margin:1.1rem 0 .3rem}
+.scroll{overflow-x:auto}
+table.cmp td{text-align:left}
+.nav{font-family:system-ui,sans-serif;font-size:.95rem}
+.pick,.order,.write{background:#fff;border:2px solid #1f6feb;border-radius:12px;padding:.7rem 1.1rem 1rem;margin:1.1rem 0}
+.pick>.q,.order>.q,.write>.q{font-weight:700;margin:.2rem 0 .6rem}
+.pick ul,.pick ol,.order ol{padding-left:1.4rem}
+.js .pick ul,.js .pick ol,.js .order ol{list-style:none;padding:0;margin:0}
+.js .reply{display:none}
+.choice{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#f6f8fa;border:1px solid #c4ccd5;border-radius:9px;padding:.55rem .9rem;margin:.45rem 0;cursor:pointer}
+.choice:hover{border-color:#1f6feb;background:#eef5ff}
+.choice.tried{border-style:dashed;border-color:#b08800;background:#fffaf0}
+.choice.yes{border:2px solid #1a7f37;background:#eaf7ee}
+.done .choice{cursor:default}
+.unsure .choice{font-style:italic;background:#fff}
+.say{border-radius:9px;padding:.5rem .9rem;margin:.6rem 0 0;background:#fff8e6;border:1px solid #ecd9a3}
+.say.good{background:#eaf7ee;border-color:#b7e1c1}
+.say:empty{display:none}
+.after{border-top:1px dashed #c4ccd5;margin-top:.9rem;padding-top:.2rem}
+.hid{display:none!important}
+.js .order ol.placed{margin:.2rem 0 .8rem;padding-left:1.7rem}.placed li{margin:.4rem 0}
+textarea{width:100%;min-height:9rem;font:inherit;border:1px solid #8b96a3;border-radius:8px;padding:.6rem;resize:vertical}
+.btn{font:600 .97rem system-ui,sans-serif;background:#1f6feb;color:#fff;border:1px solid #1f6feb;border-radius:8px;padding:.5rem 1rem;margin:.5rem .5rem 0 0;cursor:pointer}
+.btn.alt{background:#fff;color:#0b5cad}
+:focus-visible{outline:3px solid #b08800;outline-offset:2px}
+.menu{display:grid;gap:.8rem;margin:1rem 0}
+.menu a{display:block;background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;text-decoration:none;color:#1f2328}
+.menu a:hover{border-color:#1f6feb}
+.menu b{color:#0b5cad;font-family:system-ui,sans-serif}
+.slices{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0}
+.slices span{width:42px;height:36px;border-radius:5px;display:grid;place-items:center;color:#fff;font:600 .85rem system-ui}
+.s1{background:#1f6feb}.s2{background:#8250df}.slices .s3{background:#fff;color:#1f2328;border:2px dashed #a3381c}
+.tool{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;margin:1rem 0}
+.tool svg{display:block;width:100%;max-width:300px;margin:.3rem auto}
+.tool ul{list-style:none;padding:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+</style></head><body>
+<p class="nav"><a href="index.html">Back to the menu</a></p>
+<h1>Cosets: find the mistake</h1>
+<p class="lead">Six short arguments to judge. Goes with Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.</p>
+
+<p>Each argument below tries to prove something. <strong>Tap the first line that does not work</strong>, or say that nothing is wrong. At least one of them is completely correct.</p>
+<p>These are mistakes that sensible people make. At the bottom is a list of what you picked. It stays on your screen unless you choose to send it, and it disappears if you reload the page.</p>
+
+<details class="card" open><summary>Facts you may use</summary><div class="cb">
+<ul><li><strong>Closed:</strong> if <em>both</em> pieces are in a subgroup, their product is in it too.</li><li><strong>gH</strong> is the set you get by putting g on the left of everything in H.</li><li><strong>H ∩ K</strong> is the set of elements that are in both H and K.</li><li><strong>|H|</strong> is the number of elements in H.</li><li><strong>Lagrange's Theorem:</strong> if H is a subgroup of a finite group G, then |H| divides |G|.</li></ul>
+</div></details>
+
+<h2>1. A subgroup of 6</h2>
+<div class="formal"><p><strong>Claim:</strong> every group with 12 elements has a subgroup with 6 elements.</p></div>
+
+<div class="pick" data-name="Argument 1: A subgroup of 6">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li><strong>Line 1.</strong> 6 divides 12.
+    <span class="reply">That is true: 12 = 6 × 2. Keep looking.</span></li>
+  <li><strong>Line 2.</strong> Lagrange's Theorem connects the size of a subgroup with dividing the size of the group.
+    <span class="reply">That is a fair description. The trouble comes from how it gets used.</span></li>
+  <li class="right"><strong>Line 3.</strong> So by Lagrange's Theorem, there is a subgroup with 6 elements.
+    <span class="reply">Yes, this is the line.</span></li>
+  <li>Nothing is wrong. Every line works.
+    <span class="reply">The claim is actually false: A₄ is a group of 12 with no subgroup of 6. So one of the lines has to fail.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Read the theorem again. What does it start with, and what does it give you?</span></li>
+</ul>
+<div class="after"><p><strong>What went wrong:</strong> Lagrange's Theorem starts with a subgroup and tells you about its size. This argument starts with a size and claims there is a subgroup. That runs the theorem backward.</p><p>The backward version is called the <strong>converse</strong>, and here it is false. The book's Example 5 shows that A₄ has 12 elements and no subgroup of 6.</p><p><strong>A true version:</strong> <em>if</em> there is a subgroup of 6, its size is allowed.</p></div>
+</div>
+
+<h2>2. Is gh in H?</h2>
+<div class="formal"><p><strong>Given:</strong> H is a subgroup of G, g is in G, and h is in H.</p><p><strong>Claim:</strong> gh is in H.</p></div>
+
+<div class="pick" data-name="Argument 2: Is gh in H?">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li><strong>Line 1.</strong> h is in H.
+    <span class="reply">That is given, so it is fine.</span></li>
+  <li><strong>Line 2.</strong> H is a subgroup, so H is closed.
+    <span class="reply">True. Every subgroup is closed. Now, is it used correctly?</span></li>
+  <li class="right"><strong>Line 3.</strong> So gh is in H.
+    <span class="reply">Yes, this is the line.</span></li>
+  <li>Nothing is wrong. Every line works.
+    <span class="reply">Suppose H contains only the identity e, and g is some other element. Then gh = ge = g. Is that in H?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">What does "closed" need before you can use it? Check each piece.</span></li>
+</ul>
+<div class="after"><p><strong>What went wrong:</strong> closed needs <em>both</em> pieces to be in H. We know h is in H, but g is only in G.</p><p><strong>What is true:</strong> gh is in <strong>gH</strong>, because gH is g times everything in H.</p><p><strong>A habit that helps:</strong> each time you write "closed," point to both pieces and ask whether they are both in the set.</p></div>
+</div>
+
+<h2>3. How big is the overlap?</h2>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of a finite group G, with |H| = 12 and |K| = 35.</p><p><strong>Claim:</strong> |H ∩ K| is either 1 or 420.</p></div>
+
+<div class="pick" data-name="Argument 3: How big is the overlap?">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li><strong>Line 1.</strong> By Lagrange's Theorem, 12 divides |G| and 35 divides |G|.
+    <span class="reply">That is correct. H and K are both subgroups of G.</span></li>
+  <li><strong>Line 2.</strong> 12 and 35 have no common factor except 1, so 12 × 35 = 420 divides |G|.
+    <span class="reply">That is correct too. Now ask what it is a fact <em>about</em>.</span></li>
+  <li class="right"><strong>Line 3.</strong> So |H ∩ K| is either 1 or 420.
+    <span class="reply">Yes, this is the line.</span></li>
+  <li>Nothing is wrong. Every line works.
+    <span class="reply">Could H ∩ K have 420 elements, when H has only 12?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">For each line, ask: which set is this a fact about?</span></li>
+</ul>
+<div class="after"><p><strong>What went wrong:</strong> lines 1 and 2 are about the size of <strong>G</strong>. They say nothing about H ∩ K. And H ∩ K is inside H, so it can never have more than 12 elements.</p><p><strong>The repair:</strong> H ∩ K is a subgroup of H, and H is a group too. So point Lagrange at H, and |H ∩ K| divides 12. Then point it at K, and |H ∩ K| divides 35. Only 1 divides both, so |H ∩ K| = 1.</p></div>
+</div>
+
+<h2>4. Is H ∩ K a subgroup?</h2>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of a finite group G, with |H| = 12 and |K| = 35.</p><p><strong>Claim:</strong> H ∩ K is a subgroup.</p></div>
+
+<div class="pick" data-name="Argument 4: Is H ∩ K a subgroup?">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li class="right"><strong>Line 1.</strong> By Lagrange's Theorem, |H ∩ K| divides 12 and divides 35.
+    <span class="reply">Yes, this is the line.</span></li>
+  <li><strong>Line 2.</strong> Only 1 divides both 12 and 35, so H ∩ K has one element.
+    <span class="reply">This does follow from the line before it. Is the line before it allowed?</span></li>
+  <li><strong>Line 3.</strong> The identity e is in both H and K, so H ∩ K = {e}.
+    <span class="reply">If H ∩ K has one element, this is right. Look earlier.</span></li>
+  <li><strong>Line 4.</strong> {e} is a subgroup, so H ∩ K is a subgroup.
+    <span class="reply">{e} is a subgroup, so this line is fine by itself. Look earlier.</span></li>
+  <li>Nothing is wrong. Every line works.
+    <span class="reply">Every line is true, and that makes this one hard. But is each line <em>allowed</em> yet? Check what the theorem in line 1 needs.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">What does Lagrange's Theorem need to know about a set before you can use it?</span></li>
+</ul>
+<div class="after"><p><strong>What went wrong:</strong> Lagrange's Theorem only works on <em>subgroups</em>. So line 1 already uses the fact that H ∩ K is a subgroup, and that is what we are trying to prove.</p><p>This is called <strong>circular reasoning</strong>. It is sneaky because every line is <em>true</em>. The problem is that line 1 depends on the ending.</p><p><strong>The repair:</strong> check it directly. e is in both. If a and b are in both, then ab is in H because H is closed, and in K because K is closed. If a is in both, then a⁻¹ is in both.</p></div>
+</div>
+
+<h2>5. A subgroup of 8</h2>
+<div class="formal"><p><strong>Claim:</strong> a group with 12 elements cannot have a subgroup with 8 elements.</p></div>
+
+<div class="pick" data-name="Argument 5: A subgroup of 8">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li><strong>Line 1.</strong> Suppose there is a subgroup H with |H| = 8.
+    <span class="reply">That is allowed. We suppose it to see whether it leads to trouble.</span></li>
+  <li><strong>Line 2.</strong> By Lagrange's Theorem, 8 divides 12.
+    <span class="reply">This follows. H is a subgroup, so its size must divide the size of the group.</span></li>
+  <li><strong>Line 3.</strong> But 8 does not divide 12.
+    <span class="reply">True: 12 ÷ 8 is not a whole number.</span></li>
+  <li><strong>Line 4.</strong> So there is no such subgroup.
+    <span class="reply">This follows. Supposing there was one led to something false.</span></li>
+  <li class="right">Nothing is wrong. Every line works.
+    <span class="reply">Yes. Every line follows from the ones before it.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Take one line at a time. For each one, ask: is this given, or does it follow from what came before?</span></li>
+</ul>
+<div class="after"><p><strong>This one is correct.</strong> It supposes something, reaches something false, and so the thing it supposed must be false. That is called <strong>proof by contradiction</strong>.</p><p>Compare it with argument 1. Both use Lagrange. This one starts with a <em>subgroup</em> and uses its size, which is the direction the theorem goes.</p></div>
+</div>
+
+<h2>6. Two names</h2>
+<div class="formal"><p><strong>Given:</strong> G is all the integers, and the operation is adding. H is all the multiples of 4: {0, ±4, ±8, ...}. Since the group adds, a coset is written with +, so 5 + H means "add 5 to everything in H."</p><p><strong>Claim:</strong> 1 + H and 5 + H are different cosets.</p></div>
+
+<div class="pick" data-name="Argument 6: Two names">
+<p class="q">Tap the first line that does not work.</p>
+<ul>
+  <li><strong>Line 1.</strong> 1 + H contains 1, and 5 + H contains 5.
+    <span class="reply">True. 0 is in H, so 1 + 0 and 5 + 0 are there.</span></li>
+  <li><strong>Line 2.</strong> 1 and 5 are different numbers.
+    <span class="reply">True. But does that settle it?</span></li>
+  <li class="right"><strong>Line 3.</strong> So 1 + H and 5 + H are different cosets.
+    <span class="reply">Yes, this is the line.</span></li>
+  <li>Nothing is wrong. Every line works.
+    <span class="reply">Write out a few elements: 1 + H has 1, 5, 9, ... and 5 + H has 5, 9, 13, ... and also 5 − 4. What is that?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Write out a few elements of each coset. What do you see?</span></li>
+</ul>
+<div class="after"><p><strong>What went wrong:</strong> different <em>names</em> can belong to the same coset. Here 5 = 1 + 4, and 4 is in H, so 5 is in 1 + H too. Two cosets that share an element are the same coset.</p><p><strong>The shortcut:</strong> subtract the names. If the answer is in H, it is the same coset. Here 5 − 1 = 4, which is in H.</p></div>
+</div>
+
+<h2>What you picked</h2>
+<p>If you want to, copy this and send it to your tutor.</p>
+<textarea id="summary" readonly aria-label="What you picked"></textarea>
+<button class="btn" id="copy" type="button">Copy my list</button>
+
+<script>
+/* Runs the questions. You do not need to edit this. */
+(function(){
+document.body.classList.add('js');
+var log=[],$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function text(el){var c=el.cloneNode(true);$('.reply',c).forEach(function(r){r.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
+function entry(el){var e={name:el.dataset.name||text(el.querySelector('.q')),picks:[],done:false};log.push(e);return e}
+function gate(){
+  $('.steps').forEach(function(s){var shut=false;[].forEach.call(s.children,function(c){
+    c.classList.toggle('hid',shut);
+    if(!shut&&c.matches('.pick,.order,.write')&&!c.classList.contains('done'))shut=true;});});
+  show();
+}
+function finish(el,e){e.done=true;el.classList.add('done');var a=el.querySelector('.after');if(a)a.classList.remove('hid');gate()}
+$('.pick').forEach(function(p){
+  var e=entry(p),after=p.querySelector('.after'),say=document.createElement('div');
+  if(after)after.classList.add('hid');
+  say.className='say';say.setAttribute('aria-live','polite');
+  var lists=$('ul,ol',p).filter(function(l){return !after||!after.contains(l)});
+  lists[lists.length-1].after(say);
+  lists.forEach(function(l){[].forEach.call(l.children,function(li){
+    var r=li.querySelector('.reply'),msg=r?r.innerHTML:'',b=document.createElement('button');
+    if(r)r.remove();
+    b.type='button';b.className='choice';b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);
+    b.onclick=function(){
+      if(e.done)return;
+      e.picks.push(text(b));say.innerHTML=msg;
+      if(li.classList.contains('right')){b.classList.add('yes');say.className='say good';finish(p,e)}
+      else{b.classList.add('tried');say.className='say';show()}
+    };});});
+});
+$('.order').forEach(function(o){
+  var e=entry(o),ol=o.querySelector('ol'),after=o.querySelector('.after'),items=[].slice.call(ol.children);
+  if(after)after.classList.add('hid');
+  var placed=document.createElement('ol'),say=document.createElement('div');
+  placed.className='placed';placed.style.listStyle='decimal';say.className='say';say.setAttribute('aria-live','polite');
+  ol.before(placed);ol.after(say);
+  var left=items.map(function(li,i){return i});
+  var mix=[4,1,6,3,0,7,2,5,9,8].filter(function(i){return i<items.length});
+  mix.forEach(function(i){
+    var li=items[i],b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);ol.appendChild(li);
+    b.onclick=function(){
+      if(i===left[0]){left.shift();var n=document.createElement('li');n.innerHTML=b.innerHTML;placed.appendChild(n);li.remove();
+        say.className='say good';say.textContent=left.length?'Yes. What comes next?':'That is the whole proof, in order.';
+        if(!left.length)finish(o,e);}
+      else{e.picks.push('too early: '+text(b));b.classList.add('tried');say.className='say';
+        say.textContent='Not yet. Is there something this line needs that has not been said so far?';show()}
+    };});
+});
+$('.write').forEach(function(w){
+  var e=entry(w),after=w.querySelector('.after'),t=document.createElement('textarea'),say=document.createElement('div');
+  after.classList.add('hid');t.setAttribute('aria-label','Your proof');say.className='say';say.setAttribute('aria-live','polite');
+  var a=document.createElement('button'),b=document.createElement('button');
+  a.type=b.type='button';a.className='btn';b.className='btn alt';a.textContent='I wrote mine. Compare.';b.textContent='I wrote it on paper. Compare.';
+  after.before(t,a,b,say);
+  function go(x){if(e.done)return;e.picks=[x];finish(w,e)}
+  a.onclick=function(){if(t.value.trim().length<20){say.textContent='Write at least a first line. "Let a and b be in..." is a fine start.';return}say.textContent='';go('wrote: '+t.value.trim())};
+  b.onclick=function(){say.textContent='';go('wrote it on paper')};
+});
+var box=document.getElementById('summary');
+function show(){
+  if(!box)return;
+  var lines=log.filter(function(e){return e.picks.length||e.done}).map(function(e){
+    return '- '+e.name+'\n    '+(e.picks.length?e.picks.join('  >  '):'in order the first time')+(e.done?'':'  (not finished)')});
+  box.value=lines.length?document.title+'\n\n'+lines.join('\n'):'Nothing picked yet.';
+}
+var c=document.getElementById('copy');
+if(c)c.onclick=function(){
+  var ok=function(){c.textContent='Copied'};
+  function old(){box.select();try{if(document.execCommand('copy')){ok();return}}catch(x){}c.textContent='Select the text above and copy it'}
+  if(navigator.clipboard)navigator.clipboard.writeText(box.value).then(ok,old);else old();
+};
+gate();
+})();
+</script>
+</body></html>

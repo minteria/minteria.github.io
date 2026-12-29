@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosets and Lagrange: problems and answers</title>
+<!--
+  HOW TO EDIT: the words are plain HTML. Change the text between the tags, save, and reload.
+  See how-to-edit.txt for how to add a question of your own.
+-->
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+
+
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+
+
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+
+
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+
+
+table.mx{display:inline-table;border-collapse:collapse;vertical-align:middle;border-left:2px solid #333;border-right:2px solid #333;margin:0 .15em}
+table.mx td{padding:0 .35em;text-align:center;border:none}
+
+/* ---- added for these pages ---- */
+h2{font-family:system-ui,sans-serif;font-size:1.3rem;margin:2.2rem 0 .5rem}
+.cb h3{font-family:system-ui,sans-serif;font-size:1.02rem;margin:1.1rem 0 .3rem}
+.scroll{overflow-x:auto}
+table.cmp td{text-align:left}
+.nav{font-family:system-ui,sans-serif;font-size:.95rem}
+.pick,.order,.write{background:#fff;border:2px solid #1f6feb;border-radius:12px;padding:.7rem 1.1rem 1rem;margin:1.1rem 0}
+.pick>.q,.order>.q,.write>.q{font-weight:700;margin:.2rem 0 .6rem}
+.pick ul,.pick ol,.order ol{padding-left:1.4rem}
+.js .pick ul,.js .pick ol,.js .order ol{list-style:none;padding:0;margin:0}
+.js .reply{display:none}
+.choice{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#f6f8fa;border:1px solid #c4ccd5;border-radius:9px;padding:.55rem .9rem;margin:.45rem 0;cursor:pointer}
+.choice:hover{border-color:#1f6feb;background:#eef5ff}
+.choice.tried{border-style:dashed;border-color:#b08800;background:#fffaf0}
+.choice.yes{border:2px solid #1a7f37;background:#eaf7ee}
+.done .choice{cursor:default}
+.unsure .choice{font-style:italic;background:#fff}
+.say{border-radius:9px;padding:.5rem .9rem;margin:.6rem 0 0;background:#fff8e6;border:1px solid #ecd9a3}
+.say.good{background:#eaf7ee;border-color:#b7e1c1}
+.say:empty{display:none}
+.after{border-top:1px dashed #c4ccd5;margin-top:.9rem;padding-top:.2rem}
+.hid{display:none!important}
+.js .order ol.placed{margin:.2rem 0 .8rem;padding-left:1.7rem}.placed li{margin:.4rem 0}
+textarea{width:100%;min-height:9rem;font:inherit;border:1px solid #8b96a3;border-radius:8px;padding:.6rem;resize:vertical}
+.btn{font:600 .97rem system-ui,sans-serif;background:#1f6feb;color:#fff;border:1px solid #1f6feb;border-radius:8px;padding:.5rem 1rem;margin:.5rem .5rem 0 0;cursor:pointer}
+.btn.alt{background:#fff;color:#0b5cad}
+:focus-visible{outline:3px solid #b08800;outline-offset:2px}
+.menu{display:grid;gap:.8rem;margin:1rem 0}
+.menu a{display:block;background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;text-decoration:none;color:#1f2328}
+.menu a:hover{border-color:#1f6feb}
+.menu b{color:#0b5cad;font-family:system-ui,sans-serif}
+.slices{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0}
+.slices span{width:42px;height:36px;border-radius:5px;display:grid;place-items:center;color:#fff;font:600 .85rem system-ui}
+.s1{background:#1f6feb}.s2{background:#8250df}.slices .s3{background:#fff;color:#1f2328;border:2px dashed #a3381c}
+.tool{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;margin:1rem 0}
+.tool svg{display:block;width:100%;max-width:300px;margin:.3rem auto}
+.tool ul{list-style:none;padding:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+</style></head><body>
+<p class="nav"><a href="index.html">Back to the menu</a></p>
+<h1>Cosets and Lagrange: problems and answers</h1>
+<p class="lead">Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.</p>
+
+<p>Try each problem first. Everything here stays closed until you open it. Most problems have a hint and then the answer written in more than one style, so use the one that helps.</p>
+<nav class="toc"><h2>Problems</h2><ul>
+<li><a href="#e3">Exercise 3</a>: find all the cosets of the multiples of 3</li>
+<li><a href="#e5">Exercise 5</a>: are these the same coset?</li>
+<li><a href="#e6">Exercise 6</a>: find all the cosets of the multiples of n</li>
+<li><a href="#e11">Exercise 11</a>: g(H ∩ K) = gH ∩ gK</li>
+<li><a href="#e15">Exercise 15</a>: possible sizes in a group of 60</li>
+<li><a href="#e22">Exercise 22</a>: the overlap of two subgroups</li></ul>
+<h2>Facts from the chapter</h2><ul>
+<li><a href="#f1">If a is in H, then aH = H</a></li><li><a href="#f2">All cosets are the same size</a></li><li><a href="#f3">Cosets cover the group</a></li><li><a href="#f4">Cosets do not overlap</a></li><li><a href="#f5">Lagrange's Theorem</a></li></ul></nav>
+<div class="note"><div class="nt">Notation</div><p>In Exercises 3, 5 and 6 the group is the integers with adding, so a coset is written <strong>a + H</strong>: add a to everything in H. In a general group we write <strong>aH</strong>: put a on the left of everything in H. The identity is 0 when we add, and e in general. The symbol ∈ means "is in."</p></div>
+<h2 id="e3">Exercise 3</h2>
+<div class="formal"><p>H is all the multiples of 3: {0, ±3, ±6, ±9, ...}. Find all the left cosets of H in the integers.</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Write out 0 + H, then 1 + H, then 2 + H. Keep going until one repeats.</p>
+</div></details>
+
+<details class="card"><summary>Answer, step by step</summary><div class="cb">
+<p>Add 0, 1, 2 and 3 to everything in H:</p><div class="scroll"><table class="cmp"><tr><th>Coset</th><th>Elements</th></tr>
+<tr><td>0 + H</td><td>..., −3, 0, 3, 6, ...</td></tr>
+<tr><td>1 + H</td><td>..., −2, 1, 4, 7, ...</td></tr>
+<tr><td>2 + H</td><td>..., −1, 2, 5, 8, ...</td></tr>
+<tr><td>3 + H</td><td>..., 0, 3, 6, 9, ..., which is H again</td></tr></table></div><p><strong>Did we get them all?</strong> Yes. Every integer leaves a remainder of 0, 1 or 2 when you divide by 3, so every integer is already in one of the first three.</p><p><strong>Are they really different?</strong> Yes. No integer has two different remainders, so nothing is in two of them.</p><p class="result"><strong>Result:</strong> there are three cosets: H, 1 + H and 2 + H.</p><p>The group is infinite, and H is infinite, but there are only 3 cosets.</p>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Every integer can be written as 3q + r with r = 0, 1 or 2. Since 3q ∈ H, it lies in r + H. An integer has only one such remainder, so these cosets are disjoint. So the left cosets are H, 1 + H and 2 + H. ∎</p></div>
+</div></details>
+
+<h2 id="e5">Exercise 5</h2>
+<div class="formal"><p>H is all the multiples of 3, as in Exercise 3. Decide whether these are the same coset.</p><p>a. 11 + H and 17 + H<br>b. −1 + H and 5 + H<br>c. 7 + H and 23 + H</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>You do not have to write the cosets out. Subtract the two names. Is the answer in H?</p>
+</div></details>
+
+<details class="card"><summary>Answer, step by step</summary><div class="cb">
+<p><strong>The test.</strong> Two names give the same coset exactly when their difference is in H. In the book this is Property 6 on page 145, aH = bH if and only if a⁻¹b ∈ H. When the group adds, a⁻¹b becomes −a + b, which is b − a.</p><p><strong>Why it works.</strong> If b − a is in H, then b = a + (something in H). So b is in a + H. It is also in b + H, and two cosets that share an element are the same.</p><div class="scroll"><table class="cmp"><tr><th></th><th>Subtract</th><th>In H?</th><th>So</th></tr>
+<tr><td>a</td><td>17 − 11 = 6</td><td>yes, 6 is a multiple of 3</td><td><strong>same</strong></td></tr>
+<tr><td>b</td><td>5 − (−1) = 6</td><td>yes, 6 is a multiple of 3</td><td><strong>same</strong></td></tr>
+<tr><td>c</td><td>23 − 7 = 16</td><td>no, 16 is not a multiple of 3</td><td><strong>different</strong></td></tr></table></div><p><strong>Another way to check:</strong> walk in steps of 3. From 11 you go 11, 14, 17, and you land on 17.</p><div class="remind"><div class="rt">Careful</div><p>The answer depends on H. Write down "H = multiples of 3" before you start, so you do not use an H from another problem.</p></div>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>For cosets of H in the integers, a + H = b + H if and only if b − a ∈ H.</p><p>a. 17 − 11 = 6 ∈ H, so they are the same.<br>b. 5 − (−1) = 6 ∈ H, so they are the same.<br>c. 23 − 7 = 16 ∉ H, so they are not the same.</p></div><p>The symbol ∉ means "is not in."</p>
+</div></details>
+
+<h2 id="e6">Exercise 6</h2>
+<div class="formal"><p>Let n be a positive integer, and let H be all the multiples of n: {0, ±n, ±2n, ±3n, ...}. Find all the left cosets of H in the integers. How many are there?</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Pretend n is 3. Then pretend it is 5. What is the pattern?</p>
+</div></details>
+
+<details class="card"><summary>Answer, step by step</summary><div class="cb">
+<p>Start at H and keep adding 1: H, 1 + H, 2 + H, and so on. After n steps we reach n + H. But n is in H, so n + H is H again.</p><div class="scroll"><table class="cmp"><tr><th>Check</th><th>Because</th></tr>
+<tr><td>Every integer is in one of these.</td><td>Divide it by n. The remainder r is one of 0, 1, ..., n − 1, and the integer is in r + H.</td></tr>
+<tr><td>They are all different.</td><td>Take two different names from 0, 1, ..., n − 1. Their difference is smaller than n and is not 0, so it is not a multiple of n.</td></tr></table></div><p class="result"><strong>Result:</strong> there are <strong>n</strong> cosets: H, 1 + H, 2 + H, ..., (n − 1) + H.</p>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>By the division algorithm, every integer a can be written as a = qn + r with 0 ≤ r &lt; n. Since qn ∈ H, a + H = r + H. If 0 ≤ r &lt; s &lt; n, then 0 &lt; s − r &lt; n, so s − r ∉ H and r + H ≠ s + H. So there are exactly n left cosets: H, 1 + H, ..., (n − 1) + H. ∎</p></div>
+</div></details>
+
+<h2 id="e11">Exercise 11</h2>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of G, and g is in G.</p><p><strong>To prove:</strong> g(H ∩ K) = gH ∩ gK</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Both sides are sets. To show two sets are equal, show that each one is a subset of the other. That gives you two small jobs. Start each job with "Take any element of..."</p>
+</div></details>
+
+<details class="card"><summary>The plan: an outline</summary><div class="cb">
+<ol class="outline"><li>Both sides are sets, so we show that each one is a subset of the other.</li>
+<li>Job 1: an element of g(H ∩ K) looks like gh, with h in both H and K. So it is in gH and in gK.</li>
+<li>Job 2: an element of gH ∩ gK can be written as gh, with h in H, and also as gk, with k in K.</li>
+<li>The h and k might be different, but gh = gk, so cancelling g gives h = k.</li>
+<li>So h is in both H and K, and gh is in g(H ∩ K).</li></ol>
+</div></details>
+
+<details class="card"><summary>Shortest proof</summary><div class="cb">
+<p><strong>Style 1: laid out step by step.</strong></p>
+<div class="scroll"><table class="cmp"><tr><td style="font-weight:600">Job 1</td><td>x ∈ g(H ∩ K) means x = gh with h ∈ H and h ∈ K. So x ∈ gH and x ∈ gK.</td></tr>
+<tr><td style="font-weight:600">Job 2</td><td>y ∈ gH ∩ gK means y = gh = gk with h ∈ H and k ∈ K. Cancel g: h = k. So h ∈ H ∩ K, and y ∈ g(H ∩ K).</td></tr>
+<tr><td style="font-weight:600">So</td><td>each set is a subset of the other, and they are equal. ∎</td></tr></table></div>
+<p><strong>Style 2: written as a paragraph.</strong> This is how you would turn it in.</p>
+<div class="plain"><p>Let x ∈ g(H ∩ K). Then x = gh for some h ∈ H ∩ K. Since h ∈ H, x ∈ gH. Since h ∈ K, x ∈ gK. So x ∈ gH ∩ gK. Conversely, let y ∈ gH ∩ gK. Then y = gh for some h ∈ H, and y = gk for some k ∈ K. So gh = gk, and by left cancellation, h = k. So h ∈ H ∩ K, and y = gh ∈ g(H ∩ K). So g(H ∩ K) = gH ∩ gK. ∎</p></div>
+</div></details>
+
+<details class="card"><summary>Short proof, with a reason for each line</summary><div class="cb">
+<p><strong>Job 1: g(H ∩ K) ⊆ gH ∩ gK</strong></p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Let x be in g(H ∩ K).</td><td>we start with any element of the left side</td></tr>
+<tr><td>x = gh, with h in H ∩ K</td><td>that is how g(H ∩ K) is made</td></tr>
+<tr><td>h is in H, and h is in K</td><td>the meaning of ∩</td></tr>
+<tr><td>x is in gH</td><td>h is in H</td></tr>
+<tr><td>x is in gK</td><td>h is in K</td></tr>
+<tr><td>x is in gH ∩ gK</td><td>it is in both</td></tr></table></div><p><strong>Job 2: gH ∩ gK ⊆ g(H ∩ K)</strong></p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Let y be in gH ∩ gK.</td><td>we start with any element of the right side</td></tr>
+<tr><td>y = gh, with h in H</td><td>y is in gH</td></tr>
+<tr><td>y = gk, with k in K</td><td>y is in gK</td></tr>
+<tr><td>gh = gk</td><td>both equal y</td></tr>
+<tr><td>h = k</td><td>left cancellation: multiply on the left by g⁻¹</td></tr>
+<tr><td>h is in H ∩ K</td><td>h is in H, and h = k is in K</td></tr>
+<tr><td>y is in g(H ∩ K)</td><td>y = gh</td></tr></table></div><p>Each set is a subset of the other, so they are equal. ∎</p>
+</div></details>
+
+<details class="card"><summary>Learning proof: step by step, like a tutor</summary><div class="cb">
+<p>Tap any heading below to unfold it.</p>
+<details class="sub2"><summary>What the notation means, and what we have to prove</summary><div class="cb">
+<ul><li><strong>gH</strong> is the set you get by putting g on the left of everything in H. It is a left coset.</li><li><strong>H ∩ K</strong> is the set of elements that are in both H and K.</li><li><strong>A ⊆ B</strong>, said "A is a subset of B," means everything in A is also in B.</li></ul><p><strong>The claim in plain words.</strong> The left side finds the overlap first, then multiplies by g. The right side multiplies both sets by g first, then finds the overlap. We have to show that you get the same set.</p><p><strong>How do you show two sets are equal?</strong> Show that everything in the first is in the second, and everything in the second is in the first. This is called <strong>double inclusion</strong>.</p><p><strong>From a set to a sentence.</strong> The notation describes whole sets, but a proof follows one element. So we translate:</p><div class="scroll"><table class="cmp"><tr><th>If you see</th><th>You may write</th></tr>
+<tr><td>x is in H ∩ K</td><td>x is in H, and x is in K</td></tr>
+<tr><td>x is in gH</td><td>x = gh for some h in H</td></tr>
+<tr><td>x is in g(H ∩ K)</td><td>x = gh for some h in both H and K</td></tr></table></div>
+</div></details>
+
+<details class="sub2"><summary>Job 1: everything in g(H ∩ K) is in gH ∩ gK</summary><div class="cb">
+<div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that g(H ∩ K) and gH ∩ gK are the same set.</li><li><strong>Done so far:</strong> nothing yet.</li><li><strong>Now:</strong> we take one element from the left side and follow it to the right side.</li></ul></div><p>Take any element of g(H ∩ K) and call it x. We do not say which one, so whatever we show is true for all of them.</p><p><strong>Unpack.</strong> x is g times something in H ∩ K. Call that something h:</p><div class="math">x = gh</div><p>h is in H ∩ K, so we know two things: h is in H, and h is in K.</p><p><strong>Work with H.</strong> h is in H, and gH is g times everything in H. So gh is in gH.</p><div class="remind"><div class="rt">A tempting wrong turn</div><p>It is easy to write "gh is in H because H is closed." But closed needs both pieces to be in H, and g is only in G. We do not need gh to be in H anyway. We need it to be in gH.</p></div><p><strong>Work with K.</strong> h is in K too. So, for the same reason, gh is in gK.</p><p><strong>Repack.</strong> x is in gH and in gK, so x is in gH ∩ gK.</p><p class="result"><strong>Result:</strong> g(H ∩ K) ⊆ gH ∩ gK.</p>
+</div></details>
+
+<details class="sub2"><summary>Job 2: everything in gH ∩ gK is in g(H ∩ K)</summary><div class="cb">
+<div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> show that g(H ∩ K) and gH ∩ gK are the same set.</li><li><strong>Done so far:</strong> Job 1, the first direction.</li><li><strong>Now:</strong> we go the other way.</li></ul></div><p>Take any element of gH ∩ gK. We call it y, a new letter, because it is a new element.</p><p><strong>Unpack.</strong> y is in gH, so y = gh for some h in H. And y is in gK, so y is g times something in K. We cannot call that one h again, because nobody has told us it is the same element. So we call it k:</p><div class="math">y = gh, with h in H</div><div class="math">y = gk, with k in K</div><div class="try"><div class="tt">We are stuck here</div><p>We want y to be g times something in <em>both</em> H and K. We have h, which is in H, and k, which is in K. But they might be different elements. What connects them?</p></div><p><strong>Work.</strong> Both products equal y, so they equal each other:</p><div class="math">gh = gk</div><p>The g is in the way. G is a group, so g has an inverse, g⁻¹. We multiply both sides by g⁻¹ on the left, right next to the g:</p><div class="math">h = k</div><div class="read"><span>Read it as:</span> "h and k were the same element all along."</div><div class="note"><div class="nt">Vocabulary: left cancellation</div><p>Removing the same element from the left of both sides is called <strong>left cancellation</strong>. It works in every group, because every element has an inverse.</p></div><p><strong>Repack.</strong> h is in H. And h is the same element as k, which is in K. So h is in H ∩ K. And y = gh, so y is g times something in H ∩ K.</p><p class="result"><strong>Result:</strong> gH ∩ gK ⊆ g(H ∩ K).</p>
+</div></details>
+<div class="concl"><p><strong>Conclusion.</strong> Each set is a subset of the other, so g(H ∩ K) = gH ∩ gK. ∎</p></div><div class="note"><div class="nt">Look back: what did we use?</div><p>We used that g has an inverse. We never used that H and K are subgroups. So this is true for any two subsets of G. It is a good habit to check which givens you really needed.</p></div>
+</div></details>
+
+<h2 id="e15">Exercise 15</h2>
+<div class="formal"><p>G is a group with 60 elements. What are the possible orders (sizes) of the subgroups of G?</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Which theorem connects the size of a subgroup to the size of the group?</p>
+</div></details>
+
+<details class="card"><summary>Answer, step by step</summary><div class="cb">
+<p>Lagrange's Theorem says that the size of a subgroup divides the size of the group. So we need every number that divides 60.</p><p><strong>How to be sure you have them all.</strong> List them in pairs that multiply to 60, and stop when the numbers start to repeat:</p><div class="scroll"><table class="cmp"><tr><th>Number</th><th>Its partner</th></tr>
+<tr><td>1</td><td>60</td></tr>
+<tr><td>2</td><td>30</td></tr>
+<tr><td>3</td><td>20</td></tr>
+<tr><td>4</td><td>15</td></tr>
+<tr><td>5</td><td>12</td></tr>
+<tr><td>6</td><td>10</td></tr></table></div><p>7, 8 and 9 do not divide 60, and 10 is already on the list. So we are done.</p><p class="result"><strong>Result:</strong> 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 and 60.</p><div class="remind"><div class="rt">Careful: "possible" is an important word</div><p>Being on the list does not promise that G has a subgroup of that size. The group A₅ has 60 elements but no subgroup of 30. (That is Exercise 51.)</p></div>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>By Lagrange's Theorem, the order of a subgroup of G must divide |G| = 60. So the possible orders are 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30 and 60.</p></div>
+</div></details>
+
+<h2 id="e22">Exercise 22</h2>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of a group G, with |H| = 12 and |K| = 35.</p><p><strong>Find:</strong> |H ∩ K|. Then generalize.</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>H ∩ K is inside G. But what else is it inside? Lagrange's Theorem works in any finite group, not only in G.</p>
+</div></details>
+
+<details class="card"><summary>The plan: an outline</summary><div class="cb">
+<ol class="outline"><li>H ∩ K is a subgroup of H, and it is also a subgroup of K.</li>
+<li>Lagrange's Theorem, used in H, says |H ∩ K| divides 12.</li>
+<li>Lagrange's Theorem, used in K, says |H ∩ K| divides 35.</li>
+<li>The only positive number that divides both 12 and 35 is 1.</li></ol>
+</div></details>
+
+<details class="card"><summary>Shortest answer</summary><div class="cb">
+<p><strong>Style 1: laid out step by step.</strong></p>
+<div class="scroll"><table class="cmp"><tr><td style="font-weight:600">H ∩ K is a subgroup</td><td>of H and of K</td></tr>
+<tr><td style="font-weight:600">So by Lagrange</td><td>|H ∩ K| divides 12 and divides 35</td></tr>
+<tr><td style="font-weight:600">So</td><td>|H ∩ K| = 1</td></tr>
+<tr><td style="font-weight:600">In general</td><td>if |H| and |K| are relatively prime, then H ∩ K = {e}</td></tr></table></div>
+<p><strong>Style 2: written as a paragraph.</strong> This is how you would turn it in.</p>
+<div class="plain"><p>H ∩ K is a subgroup of both H and K. By Lagrange's Theorem, |H ∩ K| divides |H| = 12 and |K| = 35. Since 12 and 35 are relatively prime, |H ∩ K| = 1. In general, if H and K are finite subgroups whose orders are relatively prime, the same argument shows that H ∩ K = {e}. ∎</p></div>
+</div></details>
+
+<details class="card"><summary>Learning proof: step by step, like a tutor</summary><div class="cb">
+<p>Tap any heading below to unfold it.</p>
+<details class="sub2"><summary>What we know, and what we want</summary><div class="cb">
+<p>H ∩ K is the set of elements that are in both H and K. |H ∩ K| is how many there are.</p><p>H and K are both subgroups, so both contain the identity e. So H ∩ K has <strong>at least 1</strong> element.</p>
+</div></details>
+
+<details class="sub2"><summary>Step 1: check that H ∩ K is a subgroup</summary><div class="cb">
+<div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find how many elements are in H ∩ K.</li><li><strong>Done so far:</strong> H ∩ K contains e.</li><li><strong>Now:</strong> we want to use Lagrange's Theorem, and it only works on subgroups. So we check that first.</li></ul></div><div class="scroll"><table class="cmp"><tr><th>Check</th><th>Why it works</th></tr>
+<tr><td><strong>Identity</strong></td><td>e is in H and e is in K, so e is in H ∩ K.</td></tr>
+<tr><td><strong>Closed</strong></td><td>Let a and b be in H ∩ K. Both are in H, and H is closed, so ab is in H. Both are in K, and K is closed, so ab is in K. So ab is in H ∩ K.</td></tr>
+<tr><td><strong>Inverses</strong></td><td>Let a be in H ∩ K. Then a is in H, so a⁻¹ is in H. And a is in K, so a⁻¹ is in K. So a⁻¹ is in H ∩ K.</td></tr></table></div><div class="remind"><div class="rt">A tempting wrong turn</div><p>It is easy to say "H ∩ K is only {e}, and {e} is a subgroup." But we find that out <em>later</em>, using Lagrange, and Lagrange needs H ∩ K to be a subgroup first. That would be <strong>circular reasoning</strong>.</p></div>
+</div></details>
+
+<details class="sub2"><summary>Step 2: use Lagrange's Theorem in the right group</summary><div class="cb">
+<div class="where"><div class="wt">Where we are</div><ul><li><strong>The problem:</strong> find how many elements are in H ∩ K.</li><li><strong>Done so far:</strong> H ∩ K is a subgroup.</li><li><strong>Now:</strong> we find its size.</li></ul></div><p><strong>Try the obvious thing.</strong> Use Lagrange in G. It says 12 divides |G| and 35 divides |G|.</p><div class="try"><div class="tt">We are stuck here</div><p>Those are facts about the size of G. They do not tell us about H ∩ K.</p></div><p><strong>Look again at where H ∩ K lives.</strong> Everything in H ∩ K is in H. So H ∩ K is a subgroup <em>of H</em>. And H is a group too, with 12 elements. So Lagrange, used in H, says:</p><div class="math">|H ∩ K| divides 12</div><p>H ∩ K is also a subgroup of K, which has 35 elements. So Lagrange, used in K, says:</p><div class="math">|H ∩ K| divides 35</div>
+</div></details>
+
+<details class="sub2"><summary>Step 3: put the two facts together</summary><div class="cb">
+<div class="scroll"><table class="cmp"><tr><th>Number</th><th>What divides it</th></tr>
+<tr><td>12</td><td>1, 2, 3, 4, 6, 12</td></tr>
+<tr><td>35</td><td>1, 5, 7, 35</td></tr></table></div><p>The only number on both lists is 1.</p><p class="result"><strong>Result:</strong> |H ∩ K| = 1. Since e is in there, H ∩ K = {e}.</p><div class="note"><div class="nt">Vocabulary: relatively prime</div><p>Two numbers whose only common factor is 1 are <strong>relatively prime</strong>, or coprime.</p></div>
+</div></details>
+
+<details class="sub2"><summary>Step 4: generalize</summary><div class="cb">
+<p>What was special about 12 and 35? Not their size. Only that they are relatively prime. So:</p><div class="concl"><p>If H and K are finite subgroups of G, and |H| and |K| are relatively prime, then H ∩ K = {e}.</p></div><p>The proof is the same: |H ∩ K| divides both numbers, so it must be 1.</p>
+</div></details>
+
+</div></details>
+
+<h2 id="facts">Facts from the chapter</h2>
+<p>These are what make Lagrange's Theorem work. In all of them, H is a subgroup of a group G, and a and b are elements of G.</p>
+
+<h2 id="f1">If a is in H, then aH = H</h2>
+<div class="formal"><p><strong>Given:</strong> H is a subgroup of G, and a is in H.</p><p><strong>To prove:</strong> aH = H</p><p>In words: multiplying H by one of its own elements gives you H back. (Part of Property 2 in the book.)</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Two sets, so two jobs. For the second job, ask what you would have to multiply a by to get y.</p>
+</div></details>
+
+<details class="card"><summary>Short proof, with a reason for each line</summary><div class="cb">
+<p><strong>Job 1: aH ⊆ H</strong></p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Let x be in aH, so x = ah with h in H.</td><td>the meaning of aH</td></tr>
+<tr><td>x is in H</td><td>a and h are <em>both</em> in H, and H is closed</td></tr></table></div><p><strong>Job 2: H ⊆ aH</strong></p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Let y be in H.</td><td>any element of H</td></tr>
+<tr><td>a⁻¹ is in H</td><td>H has inverses</td></tr>
+<tr><td>a⁻¹y is in H</td><td>H is closed</td></tr>
+<tr><td>y = a(a⁻¹y)</td><td>a and a⁻¹ undo each other</td></tr>
+<tr><td>y is in aH</td><td>it is a times something in H</td></tr></table></div><p>So aH = H. ∎</p>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Let a ∈ H. If x ∈ aH, then x = ah for some h ∈ H, and x ∈ H since H is closed. If y ∈ H, then a⁻¹y ∈ H since H is a subgroup, and y = a(a⁻¹y) ∈ aH. So aH = H. ∎</p></div>
+</div></details>
+
+<h2 id="f2">All cosets are the same size</h2>
+<div class="formal"><p><strong>Given:</strong> H is a finite subgroup of G, and a is in G.</p><p><strong>To prove:</strong> |aH| = |H|</p><p>(This gives Property 7 in the book.)</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>We make aH by multiplying each element of H by a. What is the only way aH could end up with fewer elements than H?</p>
+</div></details>
+
+<details class="card"><summary>Short proof, with a reason for each line</summary><div class="cb">
+<p>The only danger is that two different elements of H land on the same element of aH. We show that this cannot happen.</p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Suppose ah = ah′, with h and h′ in H.</td><td>two elements of H land in the same place (h′, said "h prime," is just a second name)</td></tr>
+<tr><td>h = h′</td><td>left cancellation: multiply on the left by a⁻¹</td></tr>
+<tr><td>Different elements of H land in different places.</td><td>if they land together, they were the same</td></tr>
+<tr><td>|aH| = |H|</td><td>nothing is lost, and everything in aH comes from some h</td></tr></table></div><div class="note"><div class="nt">Vocabulary: one-to-one and onto</div><p>"Different inputs land in different places" is called <strong>one-to-one</strong>. "Everything gets landed on" is called <strong>onto</strong>.</p></div>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Define a map from H to aH by h → ah. It is onto by the definition of aH. If ah = ah′, then h = h′ by left cancellation, so it is one-to-one. So |aH| = |H|. ∎</p></div>
+</div></details>
+
+<h2 id="f3">Cosets cover the group</h2>
+<div class="formal"><p><strong>Given:</strong> H is a subgroup of G, and a is in G.</p><p><strong>To prove:</strong> a is in some coset of H.</p><p>(Property 1 in the book.)</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Which element is in every subgroup?</p>
+</div></details>
+
+<details class="card"><summary>Answer</summary><div class="cb">
+<p>H is a subgroup, so the identity e is in H. And a = ae. So a is a times something in H, which means <strong>a is in aH</strong>.</p><p>This works for every a in G, so nothing is left out. ∎</p>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Since e ∈ H, a = ae ∈ aH. ∎</p></div>
+</div></details>
+
+<h2 id="f4">Cosets do not overlap</h2>
+<div class="formal"><p><strong>Given:</strong> H is a subgroup of G, and the cosets aH and bH share an element c.</p><p><strong>To prove:</strong> aH = bH</p><p>In words: two cosets are either exactly the same or have nothing in common. (Property 5 in the book.)</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>c is in both cosets. Can you show that aH is the same set as cH? Then do the same for bH.</p>
+</div></details>
+
+<details class="card"><summary>Short proof, with a reason for each line</summary><div class="cb">
+<div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>c = ah for some h in H</td><td>c is in aH</td></tr>
+<tr><td>cH = (ah)H</td><td>replace c with ah</td></tr>
+<tr><td>(ah)H = a(hH)</td><td>regroup (associativity)</td></tr>
+<tr><td>hH = H</td><td>h is in H, and multiplying H by one of its own elements gives H back (Property 2)</td></tr>
+<tr><td>So cH = aH</td><td>put the lines together</td></tr>
+<tr><td>cH = bH</td><td>the same steps, because c is in bH too</td></tr>
+<tr><td>aH = bH</td><td>both are equal to cH</td></tr></table></div><p>∎</p>
+</div></details>
+
+<details class="card"><summary>Learning proof: step by step, like a tutor</summary><div class="cb">
+<p>Tap any heading below to unfold it.</p>
+<details class="sub2"><summary>The idea</summary><div class="cb">
+<p>A coset can have many names. If c is in aH, then cH is just another name for aH. So if c is in <em>both</em> aH and bH, then cH is a name for both of them. One name for both means they are the same set.</p>
+</div></details>
+
+<details class="sub2"><summary>Step 1: if c is in aH, then cH = aH</summary><div class="cb">
+<p><strong>Unpack.</strong> c is in aH, so c is a times something in H. Call it h:</p><div class="math">c = ah</div><p>Now look at cH, and replace c with ah:</p><div class="math">cH = (ah)H</div><p>Regrouping does not change anything (associativity):</p><div class="math">cH = a(hH)</div><div class="try"><div class="tt">We are stuck here</div><p>We want this to be aH. It would be, if hH were just H. Is it?</p></div><p><strong>Yes, because h is in H.</strong> Take hH, which is h times everything in H.</p><ul><li>Everything in hH is in H, because h and the other element are both in H, and H is closed.</li><li>Everything in H is in hH. Take y in H. Then y = h(h⁻¹y), and h⁻¹y is in H, because H has inverses and is closed.</li></ul><p>So hH = H, and:</p><div class="math">cH = aH</div>
+</div></details>
+
+<details class="sub2"><summary>Step 2: use c in both cosets</summary><div class="cb">
+<p>c is in aH, so Step 1 gives cH = aH.</p><p>c is also in bH. Step 1 works for any coset that contains c, so cH = bH.</p><p>aH and bH are both equal to cH, so they are equal to each other.</p><p class="result"><strong>Result:</strong> aH = bH.</p><div class="note"><div class="nt">Vocabulary: disjoint</div><p>Sets with nothing in common are <strong>disjoint</strong>. So two cosets of H are either identical or disjoint.</p></div>
+</div></details>
+
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Suppose c ∈ aH ∩ bH. Then c = ah for some h ∈ H, so cH = (ah)H = a(hH) = aH, since hH = H. Similarly, cH = bH. So aH = bH. ∎</p></div>
+</div></details>
+
+<h2 id="f5">Lagrange's Theorem</h2>
+<div class="formal"><p><strong>Given:</strong> G is a finite group, and H is a subgroup of G.</p><p><strong>To prove:</strong> |H| divides |G|</p></div>
+
+<details class="card"><summary>Hint</summary><div class="cb">
+<p>Think of the cosets of H as slices of G. What do you know about the slices?</p>
+</div></details>
+
+<details class="card"><summary>The plan: an outline</summary><div class="cb">
+<ol class="outline"><li>The cosets of H cover G.</li>
+<li>They do not overlap.</li>
+<li>They all have |H| elements.</li>
+<li>So |G| is a whole number of slices, each with |H| elements.</li></ol>
+</div></details>
+
+<details class="card"><summary>Short proof, with a reason for each line</summary><div class="cb">
+<p>G is finite, so there are finitely many different cosets. Let r be how many there are.</p><div class="scroll"><table class="cmp"><tr><th>Line</th><th>Because</th></tr>
+<tr><td>Every element of G is in some coset.</td><td>a is in aH, because e is in H (Property 1)</td></tr>
+<tr><td>No element is in two different cosets.</td><td>cosets that share an element are the same (Property 5)</td></tr>
+<tr><td>Each coset has |H| elements.</td><td>all cosets are the same size, and H is one of them (Property 7)</td></tr>
+<tr><td>|G| = r × |H|</td><td>count G one slice at a time</td></tr>
+<tr><td>|H| divides |G|</td><td>r is a whole number</td></tr></table></div><p>∎</p>
+</div></details>
+
+<details class="card"><summary>As you would turn it in</summary><div class="cb">
+<div class="plain"><p>Let a₁H, a₂H, ..., aᵣH be the distinct left cosets of H in G. Each a ∈ G lies in aH, so these cosets cover G. Distinct cosets are disjoint, so |G| = |a₁H| + |a₂H| + ... + |aᵣH|. Each has |H| elements, so |G| = r|H|. So |H| divides |G|. ∎</p></div><div class="note"><div class="nt">Extra</div><p>The proof also tells you the number of cosets: r = |G| ÷ |H|. This is called the <strong>index</strong> of H in G.</p></div>
+</div></details>
+
+
+</body></html>

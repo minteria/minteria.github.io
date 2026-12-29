@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosets: choose the next step</title>
+<!--
+  HOW TO EDIT: the words are plain HTML. Change the text between the tags, save, and reload.
+  See how-to-edit.txt for how to add a question of your own.
+-->
+<style>
+:root{--d:#1f6feb;--p:#8250df;--s:#1a7f37}
+*{box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;max-width:50rem;margin:0 auto;padding:1.5rem 1.1rem 4rem;line-height:1.6;color:#1f2328;background:#f6f7f9}
+h1{font-size:1.7rem;margin:.2rem 0} .lead{color:#555;margin-top:.2rem}
+.toc{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:1rem 1.3rem;margin:1.2rem 0}
+.toc h2{font-size:1.05rem;margin:.2rem 0 .5rem;font-family:system-ui,sans-serif}
+.toc ol{margin:.2rem 0;padding-left:1.3rem} .toc ol ol{font-size:.93rem}
+a{color:#0b5cad}
+.part{margin-top:2.5rem}
+.parthead{background:#24292f;color:#fff;border-radius:12px;padding:.9rem 1.2rem;margin-bottom:1rem}
+.parthead h2{margin:0;font-size:1.3rem} .parthead p{margin:.3rem 0 0;color:#d0d7de;font-size:.95rem}
+details.card{background:#fff;border:1px solid #dde1e6;border-radius:12px;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+details.card>summary{cursor:pointer;list-style:none;padding:.8rem 1.2rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1.08rem;border-bottom:1px solid #eef0f2}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▾";display:inline-block;width:1.1rem;color:#888;transition:transform .15s}
+details.card:not([open])>summary::before{transform:rotate(-90deg)}
+details.card:not([open])>summary{border-bottom:none}
+.cb{padding:.4rem 1.3rem 1rem}
+.sub{border-top:1px dashed #dde1e6;margin-top:1rem;padding-top:.4rem}
+.sub:first-child{border-top:none;margin-top:0}
+.sub h4{font-family:system-ui,sans-serif;font-size:1rem;margin:.6rem 0 .3rem;color:#333}
+.math{font-family:'Cambria Math','STIX Two Math','Latin Modern Math',Georgia,serif;font-size:1.15rem;text-align:center;background:#f3f5f8;border-radius:8px;padding:.55rem .8rem;margin:.6rem 0;overflow-x:auto}
+.read{background:#fff8e6;border-left:4px solid #e3b341;border-radius:6px;padding:.45rem .8rem;margin:.5rem 0;font-style:italic}
+.read span{font-style:normal;font-weight:700;font-family:system-ui,sans-serif;font-size:.85rem;color:#7d5a00}
+.note{background:#f0f6ff;border:1px solid #cfe0f7;border-radius:8px;padding:.5rem .9rem;margin:.7rem 0}
+.note .nt{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem;color:#0b4a8f;margin-bottom:.1rem}
+.note p{margin:.3rem 0}
+.step{border:1px solid #e1e4e8;border-radius:10px;padding:.5rem .9rem .6rem;margin:.8rem 0;background:#fcfcfd}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.2rem}
+.sn{font-family:system-ui,sans-serif;font-weight:700;background:#24292f;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+.st{flex:1 1 16rem}
+.badge{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:650;border-radius:999px;padding:.12rem .6rem;color:#fff;white-space:nowrap}
+.bd{background:var(--d)} .bp{background:var(--p)} .bs{background:var(--s)}
+.legend{list-style:none;padding:0} .legend li{margin:.35rem 0}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.6rem;margin:.6rem 0}
+.case{border:1px solid #e1e4e8;border-radius:8px;padding:.4rem .7rem;background:#fff}
+.case .ch{font-family:system-ui,sans-serif;font-weight:650;font-size:.9rem}
+.case p{margin:.3rem 0}
+.concl{background:#eaf7ee;border:1px solid #b7e1c1;border-radius:12px;padding:.7rem 1.2rem;margin:1.2rem 0}
+.plain{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.6rem 1.3rem}
+li{margin:.2rem 0}
+
+.try{background:#fff3f0;border:2px solid #f0a58f;border-radius:10px;padding:.5rem 1rem;margin:1rem 0}
+.try .tt{font-family:system-ui,sans-serif;font-weight:700;color:#a3381c;font-size:.92rem}
+.ans{background:#f4fbf6;border:1px solid #b7e1c1;border-radius:10px;padding:.5rem 1rem;margin:.6rem 0 1rem}
+.ans .at{font-family:system-ui,sans-serif;font-weight:700;color:#1a7f37;font-size:.92rem}
+.formal{background:#f6f0ff;border:1px solid #d8c7f5;border-radius:10px;padding:.5rem 1rem;margin:.8rem 0}
+.formal .ft{font-family:system-ui,sans-serif;font-weight:700;color:#5a32a3;font-size:.92rem}
+.why{background:#eef7ff;border-left:4px solid #1f6feb;border-radius:6px;padding:.4rem .8rem;margin:.5rem 0}
+.why b{font-family:system-ui,sans-serif;font-size:.85rem;color:#0b4a8f}
+details.step{padding:0;background:#fcfcfd}
+details.step>summary{cursor:pointer;list-style:none;padding:.5rem .9rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+details.step>summary::-webkit-details-marker{display:none}
+details.step>summary::before{content:"▾";color:#888;width:.9rem;display:inline-block;transition:transform .15s}
+details.step:not([open])>summary::before{transform:rotate(-90deg)}
+details.step>.sb{padding:0 .9rem .6rem}
+details.sub2{border:1px solid #e6e9ee;border-radius:10px;margin:.9rem 0;background:#fff}
+details.sub2>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#24292f;background:#f6f8fa;border-radius:10px}
+details.sub2>summary::-webkit-details-marker{display:none}
+details.sub2>summary::before{content:"▾";color:#888;width:1rem;display:inline-block;transition:transform .15s}
+details.sub2:not([open])>summary::before{transform:rotate(-90deg)}
+details.sub2>.sb{padding:.2rem .9rem .7rem}
+.intro{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.3rem;margin:1rem 0}
+.twoproofs{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.8rem;margin:.6rem 0}
+.tp{border-radius:10px;padding:.6rem .9rem}
+.tp1{background:#f0f6ff;border:1px solid #cfe0f7} .tp2{background:#f4f4f4;border:1px solid #d7d7d7}
+.tp h3{margin:.1rem 0 .3rem;font-family:system-ui,sans-serif;font-size:1rem}
+.tp p{margin:.3rem 0;font-size:.95rem}
+
+table.ct{border-collapse:collapse;margin:.6rem auto;font-family:'Cambria Math',Georgia,serif;background:#fff}
+table.ct td,table.ct th{border:1px solid #cfd5dd;padding:.25rem .6rem;text-align:center}
+table.ct th{background:#f3f5f8;font-weight:650}
+.refs{font-size:.9rem;color:#444}
+
+.chain{border-left:3px solid #8250df;margin:.7rem 0;padding:.1rem 0 .1rem .8rem}
+.cl{margin:.55rem 0}
+.cl .lt{font-weight:650;font-size:.95rem}
+.cl .math{margin:.3rem 0}
+.cl .rs{font-size:.93rem;color:#333;background:#f5f0ff;border-radius:6px;padding:.25rem .55rem}
+.cl .rs b{color:#6639ba}
+
+ol.outline{margin:.2rem 0 .2rem 1.2rem;padding:0}ol.outline li{margin:.45rem 0;line-height:1.5}
+
+details.detour{border:2px dashed #c9a227;border-radius:10px;margin:1rem 0;background:#fffcf0}
+details.detour>summary{cursor:pointer;list-style:none;padding:.55rem .9rem;font-family:system-ui,sans-serif;font-weight:650;font-size:1rem;color:#6b5200}
+details.detour>summary::-webkit-details-marker{display:none}
+details.detour>summary::before{content:"▾";color:#a08000;width:1rem;display:inline-block;transition:transform .15s}
+details.detour:not([open])>summary::before{transform:rotate(-90deg)}
+details.detour>.sb{padding:.2rem .9rem .7rem}
+.back{background:#fff;border:1px solid #e0c96a;border-radius:8px;padding:.4rem .8rem;margin:.6rem 0 0;font-family:system-ui,sans-serif;font-size:.92rem}
+.story{font-size:1.02rem}
+
+
+.howlink{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:.5rem 1rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+ol.outline li{margin:.45rem 0}
+.short p{margin:.35rem 0}
+.short ul{margin:.2rem 0 .6rem}
+.blk{border-left:3px solid #c9d3de;padding:.15rem 0 .15rem .8rem;margin:.8rem 0}
+.blk .bt{font-family:system-ui,sans-serif;font-weight:600;font-size:.95rem;margin-bottom:.15rem}
+.blk .because{margin:.1rem 0;color:#444}
+.blk .side{margin:.1rem 0;color:#2f5d8a;font-size:.95rem}
+.blk .side b{font-family:system-ui,sans-serif;font-size:.85rem}
+.remind{background:#fff8e6;border:1px solid #ecd9a3;border-radius:10px;padding:.6rem .9rem;margin:1rem 0}
+.remind .rt{font-family:system-ui,sans-serif;font-weight:600;margin-bottom:.3rem}
+table.cmp{border-collapse:collapse;margin:.6rem 0}
+table.cmp th,table.cmp td{border:1px solid #d5dbe1;padding:.3rem .9rem;text-align:center}
+table.cmp th{background:#f2f4f7;font-family:system-ui,sans-serif}
+.shortnote{margin-top:.8rem;padding-top:.5rem;border-top:1px dashed #d5dbe1;font-size:.97rem;color:#333}
+
+
+.goal,.result{font-family:system-ui,sans-serif;font-size:.97rem;margin:.6rem 0;padding:.35rem .7rem;border-radius:8px}
+.goal{background:#eef4fb;border-left:4px solid #5b8fc7}
+.result{background:#eef8f0;border-left:4px solid #5aa06b}
+table.cmp td.l{text-align:left}
+
+
+.where{background:#f4f1fb;border:1px solid #d6cdef;border-radius:10px;padding:.5rem .9rem;margin:1rem 0;font-family:system-ui,sans-serif;font-size:.95rem}
+.where .wt{font-weight:600;margin-bottom:.2rem}
+.where ul{margin:.2rem 0}
+
+
+table.mx{display:inline-table;border-collapse:collapse;vertical-align:middle;border-left:2px solid #333;border-right:2px solid #333;margin:0 .15em}
+table.mx td{padding:0 .35em;text-align:center;border:none}
+
+/* ---- added for these pages ---- */
+h2{font-family:system-ui,sans-serif;font-size:1.3rem;margin:2.2rem 0 .5rem}
+.cb h3{font-family:system-ui,sans-serif;font-size:1.02rem;margin:1.1rem 0 .3rem}
+.scroll{overflow-x:auto}
+table.cmp td{text-align:left}
+.nav{font-family:system-ui,sans-serif;font-size:.95rem}
+.pick,.order,.write{background:#fff;border:2px solid #1f6feb;border-radius:12px;padding:.7rem 1.1rem 1rem;margin:1.1rem 0}
+.pick>.q,.order>.q,.write>.q{font-weight:700;margin:.2rem 0 .6rem}
+.pick ul,.pick ol,.order ol{padding-left:1.4rem}
+.js .pick ul,.js .pick ol,.js .order ol{list-style:none;padding:0;margin:0}
+.js .reply{display:none}
+.choice{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#f6f8fa;border:1px solid #c4ccd5;border-radius:9px;padding:.55rem .9rem;margin:.45rem 0;cursor:pointer}
+.choice:hover{border-color:#1f6feb;background:#eef5ff}
+.choice.tried{border-style:dashed;border-color:#b08800;background:#fffaf0}
+.choice.yes{border:2px solid #1a7f37;background:#eaf7ee}
+.done .choice{cursor:default}
+.unsure .choice{font-style:italic;background:#fff}
+.say{border-radius:9px;padding:.5rem .9rem;margin:.6rem 0 0;background:#fff8e6;border:1px solid #ecd9a3}
+.say.good{background:#eaf7ee;border-color:#b7e1c1}
+.say:empty{display:none}
+.after{border-top:1px dashed #c4ccd5;margin-top:.9rem;padding-top:.2rem}
+.hid{display:none!important}
+.js .order ol.placed{margin:.2rem 0 .8rem;padding-left:1.7rem}.placed li{margin:.4rem 0}
+textarea{width:100%;min-height:9rem;font:inherit;border:1px solid #8b96a3;border-radius:8px;padding:.6rem;resize:vertical}
+.btn{font:600 .97rem system-ui,sans-serif;background:#1f6feb;color:#fff;border:1px solid #1f6feb;border-radius:8px;padding:.5rem 1rem;margin:.5rem .5rem 0 0;cursor:pointer}
+.btn.alt{background:#fff;color:#0b5cad}
+:focus-visible{outline:3px solid #b08800;outline-offset:2px}
+.menu{display:grid;gap:.8rem;margin:1rem 0}
+.menu a{display:block;background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;text-decoration:none;color:#1f2328}
+.menu a:hover{border-color:#1f6feb}
+.menu b{color:#0b5cad;font-family:system-ui,sans-serif}
+.slices{display:flex;flex-wrap:wrap;gap:5px;margin:.8rem 0}
+.slices span{width:42px;height:36px;border-radius:5px;display:grid;place-items:center;color:#fff;font:600 .85rem system-ui}
+.s1{background:#1f6feb}.s2{background:#8250df}.slices .s3{background:#fff;color:#1f2328;border:2px dashed #a3381c}
+.tool{background:#fff;border:1px solid #dde1e6;border-radius:12px;padding:.8rem 1.2rem;margin:1rem 0}
+.tool svg{display:block;width:100%;max-width:300px;margin:.3rem auto}
+.tool ul{list-style:none;padding:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px}
+</style></head><body>
+<p class="nav"><a href="index.html">Back to the menu</a></p>
+<h1>Cosets: choose the next step</h1>
+<p class="lead">How to start a proof when the page is blank. Goes with Gallian, <em>Contemporary Abstract Algebra</em>, 8th ed., Chapter 7.</p>
+
+<p>Pick an answer, and the next step opens. <strong>A guess is fine.</strong> A wrong pick tells you something useful, and you can try again. "I'm not sure" gives you a hint. There is no score.</p>
+<p>At the bottom is a list of what you picked, with a button to copy it. It stays on your screen, and nobody sees it unless you choose to send it. It disappears if you reload the page.</p>
+
+<details class="card" open><summary>The notation we will use</summary><div class="cb">
+<p>G is a group, H and K are subgroups of G, and g is one element of G.</p><div class="scroll"><table class="cmp"><tr><th>You see</th><th>It means</th></tr>
+<tr><td>gh</td><td>g combined with h, with g on the left</td></tr>
+<tr><td>gH</td><td>the set you get by putting g on the left of everything in H (a left coset)</td></tr>
+<tr><td>H ∩ K</td><td>the elements that are in both H and K, said "H intersect K"</td></tr>
+<tr><td>g⁻¹</td><td>the inverse of g, which undoes g</td></tr>
+<tr><td>A ⊆ B</td><td>everything in A is also in B, said "A is a subset of B"</td></tr></table></div>
+</div></details>
+
+<h2>Part 1. Turning a set into a sentence</h2>
+<p>A symbol like gH names a whole <em>set</em>. But a proof talks about <em>one element</em> at a time. So the first skill is turning "x is in this set" into a sentence about x. If you already do this easily, skip to Part 2.</p>
+<div class="steps">
+<div class="pick" data-name="Part 1: x is in H ∩ K">
+<p class="q">x is in H ∩ K. What does that tell you?</p>
+<ul>
+  <li>x is in H, or x is in K, but maybe not both
+    <span class="reply">That describes the <em>union</em>, H ∪ K. The symbol ∩ is stricter. How many of the two sets must x be in?</span></li>
+  <li class="right">x is in H, and x is in K
+    <span class="reply">Yes. "In both" gives you two facts, and you can use them one at a time.</span></li>
+  <li>H and K are the same set
+    <span class="reply">They can be very different sets. We only know about this one element, x. Which sets is x in?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Read ∩ as "in both." So x is in both H and K. Which choice says that?</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 1: x is in gH">
+<p class="q">x is in gH. What does that tell you?</p>
+<ul>
+  <li>x is in H
+    <span class="reply">That would be true if g were in H too. We only know that g is in G. What was done to each element of H to make gH?</span></li>
+  <li>x = gh for every h in H
+    <span class="reply">x is only one element, so it cannot equal all of those products at once. It came from one h. Which word says "at least one"?</span></li>
+  <li class="right">x = gh for some h in H
+    <span class="reply">Yes. x was made by putting g on the left of <em>some</em> element of H. We do not know which one, so we give it a name: h.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">gH is made by taking each element of H and putting g on its left. So if x is in there, how was x made?</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 1: x is in g(H ∩ K)">
+<p class="q">x is in g(H ∩ K). What does that tell you?</p>
+<ul>
+  <li class="right">x = gh for some h that is in both H and K
+    <span class="reply">Yes. Do the brackets first: H ∩ K is the set, and x is g times something from it.</span></li>
+  <li>x is in both H and K
+    <span class="reply">That is what "x is in H ∩ K" would say. Here something was done to each element of H ∩ K first. What was it?</span></li>
+  <li>x = gh for some h in H
+    <span class="reply">True, but it leaves out something useful. The h came from H ∩ K. What else do we know about h?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Cover up the brackets for a moment: x is in g(something). So x = g times an element of that something. Now uncover it.</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 1: going the other way">
+<p class="q">Now go backward. You know that h is in H. What can you say about gh?</p>
+<ul>
+  <li>gh is in H, because H is closed
+    <span class="reply">This is the most common slip in the chapter. "Closed" needs <em>both</em> pieces to be in H. We know h is, but g is only in G.</span></li>
+  <li class="right">gh is in gH
+    <span class="reply">Yes, and you do not need a theorem. gH is <em>made</em> of g times things in H, and h is in H.</span></li>
+  <li>Nothing, because we do not know which element h is
+    <span class="reply">We do not need to know which one. Look at how gH is made. Does gh fit?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Say out loud what gH is: "g times everything in H." Is gh one of those things?</span></li>
+</ul>
+<div class="after"><p><strong>Keep this table.</strong> It works in both directions, and it starts almost every coset proof.</p><div class="scroll"><table class="cmp"><tr><th>If you see</th><th>You may write</th></tr>
+<tr><td>x is in H ∩ K</td><td>x is in H and x is in K</td></tr>
+<tr><td>x is in gH</td><td>x = gh for some h in H</td></tr>
+<tr><td>x is in g(H ∩ K)</td><td>x = gh for some h in both H and K</td></tr></table></div></div>
+</div>
+</div>
+<h2>Part 2. A whole proof, one choice at a time</h2>
+<p>This is Chapter 7, Exercise 11.</p>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of a group G, and g is an element of G.</p>
+<p><strong>To prove:</strong> g(H ∩ K) = gH ∩ gK</p></div>
+<p>In words: <strong>overlap first and then multiply by g</strong>, or <strong>multiply both by g first and then overlap</strong>. The claim is that you get the same thing either way.</p>
+<div class="steps">
+<div class="pick" data-name="Part 2: what kind of thing">
+<p class="q">What kind of thing is on each side of the equals sign?</p>
+<ul>
+  <li>A number
+    <span class="reply">We are not counting anything here. gH is a collection of elements. What do we call that?</span></li>
+  <li>An element of G
+    <span class="reply">gh, with a small h, would be an element. But H ∩ K and gH have many elements in them.</span></li>
+  <li class="right">A set
+    <span class="reply">Yes. So "=" here means "exactly the same elements."</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Look at the capital letters. H is a subgroup, which is a collection of elements.</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 2: how to show two sets are equal">
+<p class="q">So how can you show that two sets are equal?</p>
+<ul>
+  <li>Show that they have the same number of elements
+    <span class="reply">{1, 2} and {3, 4} both have two elements, but they are not the same set. We need more than the size.</span></li>
+  <li class="right">Show that each one is a subset of the other
+    <span class="reply">Yes. If everything on the left is on the right, and everything on the right is on the left, they must match exactly.</span></li>
+  <li>Find one element that is in both
+    <span class="reply">Then they would overlap, but they could still be different sets. We need to know about <em>every</em> element.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Suppose two friends have the same playlist. You could check that every song on hers is on his. Would that be enough? What else would you check?</span></li>
+</ul>
+<div class="after"><p>This is called <strong>double inclusion</strong>. It gives us two small jobs:</p><ul><li><strong>Job 1:</strong> everything in g(H ∩ K) is also in gH ∩ gK.</li><li><strong>Job 2:</strong> everything in gH ∩ gK is also in g(H ∩ K).</li></ul></div>
+</div>
+
+<div class="pick" data-name="Part 2: starting Job 1">
+<p class="q">Job 1 says that everything in g(H ∩ K) is also in gH ∩ gK. How do we start?</p>
+<ul>
+  <li class="right">Take any element x of g(H ∩ K)
+    <span class="reply">Yes. We do not say which one. If it works for an x we know nothing special about, it works for all of them.</span></li>
+  <li>Take any element x of gH
+    <span class="reply">That is not the set we start from. Job 1 is about everything in g(H ∩ K).</span></li>
+  <li>Assume g(H ∩ K) = gH ∩ gK
+    <span class="reply">That is what we are trying to prove. If we assume it, we go in a circle.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">To show "every student in this room is taking math," you would pick any student <em>in this room</em> and check. Which set is our room?</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 2: unpack x">
+<p class="q">x is in g(H ∩ K). What can you write down?</p>
+<ul>
+  <li>x is in H ∩ K
+    <span class="reply">Something was done to H ∩ K first. What does the g in front do?</span></li>
+  <li>x = gh, where g is in H
+    <span class="reply">The letters are getting mixed up. g is one fixed element of G, and we were never told that it is in H. Which one comes from H ∩ K?</span></li>
+  <li class="right">x = gh, where h is in H ∩ K
+    <span class="reply">Yes. And since h is in H ∩ K, we have two facts: h is in H, and h is in K.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">This is from the table: x = g times something. Where does the something come from?</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 2: why is gh in gH">
+<p class="q">We want x to be in gH. We know x = gh and h is in H. Why is gh in gH?</p>
+<ul>
+  <li>Because H is closed
+    <span class="reply">Closed would need g to be in H as well, and we do not know that. Luckily, we do not need gh to be in H. We need it to be in <em>gH</em>.</span></li>
+  <li>Because G is closed
+    <span class="reply">That tells us gh is in G. It is true, but G is everything. We need the smaller set gH.</span></li>
+  <li class="right">Because gH is g times everything in H, and h is in H
+    <span class="reply">Yes. It is there because of how gH is made.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Ask what gH is made of. Is gh one of the things you would make?</span></li>
+</ul>
+<div class="after"><p>h is also in K. So for the same reason, gh is in gK.</p><p class="result"><strong>Job 1 is done.</strong> x is in gH and x is in gK, so x is in gH ∩ gK.</p></div>
+</div>
+
+<div class="pick" data-name="Part 2: starting Job 2">
+<p class="q">Now Job 2, the other direction. Take any y in gH ∩ gK. What can you write down?</p>
+<ul>
+  <li>y = gh, where h is in H ∩ K
+    <span class="reply">That is where we want to <em>end up</em>. All we know so far is that y is in gH and y is in gK. Unpack those separately.</span></li>
+  <li class="right">y = gh for some h in H, and y = gk for some k in K
+    <span class="reply">Yes. We use two different letters, because nobody has told us they are the same element.</span></li>
+  <li>y is in H, and y is in K
+    <span class="reply">y is in gH and gK, not in H and K. What do elements of gH look like?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">Start with ∩, which says "in both." So y is in gH, and y is in gK. Now use the table on each one.</span></li>
+</ul>
+<div class="after"><div class="try"><div class="tt">We are stuck here</div><p>We want one element that is in both H and K. But we have two: h, which is in H, and k, which is in K. They might be different. What do we know that connects them?</p></div></div>
+</div>
+
+<div class="pick" data-name="Part 2: getting unstuck">
+<p class="q">y = gh and y = gk, so gh = gk. What can we do with that?</p>
+<ul>
+  <li>Multiply both sides on the right by g⁻¹
+    <span class="reply">That gives ghg⁻¹ = gkg⁻¹, and the g on the left is still there. The g⁻¹ has to be next to the g to undo it. Which side is that?</span></li>
+  <li>Conclude that H = K
+    <span class="reply">We only know about one element from each set, not about the whole sets.</span></li>
+  <li class="right">Multiply both sides on the left by g⁻¹, so h = k
+    <span class="reply">Yes. g⁻¹ exists because G is a group. This is called <strong>left cancellation</strong>.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">The g is in the way. What undoes g? And which side of g does it need to be on?</span></li>
+</ul>
+</div>
+
+<div class="pick" data-name="Part 2: finishing">
+<p class="q">h = k. How does that finish Job 2?</p>
+<ul>
+  <li class="right">h is in both H and K, so y = gh is in g(H ∩ K)
+    <span class="reply">Yes. h was in H from the start, and now we know it is in K too, because it is the same element as k.</span></li>
+  <li>y is in H ∩ K
+    <span class="reply">It is h that is in H ∩ K. What is y?</span></li>
+  <li>H and K have the same elements
+    <span class="reply">We learned something about one element, h. What do we now know about h?</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">h is in H, and k is in K, and h and k are the same element. So which sets is h in?</span></li>
+</ul>
+<div class="after"><p class="result"><strong>Job 2 is done.</strong> Each set is inside the other, so they are equal. ∎</p>
+<h3>Look back at what you did</h3>
+<p>Both jobs used the same move: <strong>unpack</strong> the set into a sentence about one element, <strong>work</strong> with each fact, then <strong>repack</strong> it into the set you want.</p>
+<div class="concl"><p><strong>The whole proof, as you would turn it in</strong></p>
+<p>Let x ∈ g(H ∩ K). Then x = gh for some h ∈ H ∩ K. Since h ∈ H, x ∈ gH. Since h ∈ K, x ∈ gK. So x ∈ gH ∩ gK.</p>
+<p>Now let y ∈ gH ∩ gK. Then y = gh for some h ∈ H, and y = gk for some k ∈ K. So gh = gk, and by left cancellation, h = k. So h ∈ H ∩ K, and y = gh ∈ g(H ∩ K).</p>
+<p>Each set is a subset of the other, so g(H ∩ K) = gH ∩ gK. ∎</p></div>
+<p>The symbol ∈ means "is in."</p></div>
+</div>
+</div>
+<h2>Part 3. Put the proof in order</h2>
+<p>This one has the same shape: two sets, two jobs.</p>
+<div class="formal"><p><strong>Given:</strong> H is a subgroup of G, and a is an element <em>of H</em>.</p><p><strong>To prove:</strong> aH = H</p></div>
+<p>In words: multiplying H by one of its own elements gives you H back.</p>
+<div class="steps">
+<div class="order" data-name="Part 3: put the proof in order">
+<p class="q">Tap the line that comes first, then the one after it, and keep going.</p>
+<ol>
+<li><strong>Job 1.</strong> Take any x in aH. We want to show that x is in H.</li>
+<li>Then x = ah for some h in H.</li>
+<li>a and h are both in H, and H is closed. So x = ah is in H.</li>
+<li><strong>Job 2.</strong> Take any y in H. We want to show that y is in aH.</li>
+<li>H has inverses, so a⁻¹ is in H. And H is closed, so a⁻¹y is in H.</li>
+<li>a(a⁻¹y) = y. So y is a times something in H, which means y is in aH.</li>
+<li>Each set is a subset of the other, so aH = H. ∎</li>
+</ol>
+<div class="after"><p><strong>This time "closed" was allowed.</strong> Why here, and not in Part 2? Because a is <em>in H</em>. Both pieces were in the set.</p>
+<p><strong>Where did a⁻¹y come from?</strong> We wanted y = a · (something in H). Undo the a, and the something has to be a⁻¹y. People usually work that out on scratch paper first, and then write it down as if they knew it all along.</p></div>
+</div>
+</div>
+
+<h2>Part 4. Now you write one</h2>
+<div class="formal"><p><strong>Given:</strong> H and K are subgroups of G.</p><p><strong>To prove:</strong> H ∩ K is a subgroup of G.</p></div>
+<p>There are three things to check: the identity e is in H ∩ K, H ∩ K is closed, and H ∩ K has inverses. The move is the same as before: unpack, work with each one, repack.</p>
+<p>If the page looks blank, write this first: "Let a and b be in H ∩ K. Then..."</p>
+<div class="steps">
+<div class="write" data-name="Part 4: H ∩ K is a subgroup">
+<p class="q">Write it here or on paper. It does not have to be neat.</p>
+<div class="after">
+<h3>One way to write it</h3>
+<p><strong>Identity.</strong> H and K are subgroups, so e is in H and e is in K. So e is in H ∩ K.</p>
+<p><strong>Closed.</strong> Let a and b be in H ∩ K. Then a and b are both in H, and H is closed, so ab is in H. Also, a and b are both in K, and K is closed, so ab is in K. So ab is in H ∩ K.</p>
+<p><strong>Inverses.</strong> Let a be in H ∩ K. Then a is in H, so a⁻¹ is in H. And a is in K, so a⁻¹ is in K. So a⁻¹ is in H ∩ K.</p>
+<p>So H ∩ K is a subgroup of G. ∎</p>
+<h3>Check yours</h3>
+<ul><li>Did you say where a and b come from before you used them?</li><li>Did you work with H and K separately?</li><li>Each time you wrote "closed," were <em>both</em> pieces in that set?</li><li>Did you say at the end that the result is in H ∩ K?</li></ul>
+</div>
+</div>
+</div>
+
+<h2>What you picked</h2>
+<p>Look for the places where you changed your mind. Those are the ones worth talking about. If you want to, copy this and send it to your tutor.</p>
+<textarea id="summary" readonly aria-label="What you picked"></textarea>
+<button class="btn" id="copy" type="button">Copy my list</button>
+
+<script>
+/* Runs the questions. You do not need to edit this. */
+(function(){
+document.body.classList.add('js');
+var log=[],$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+function text(el){var c=el.cloneNode(true);$('.reply',c).forEach(function(r){r.remove()});return c.textContent.replace(/\s+/g,' ').trim()}
+function entry(el){var e={name:el.dataset.name||text(el.querySelector('.q')),picks:[],done:false};log.push(e);return e}
+function gate(){
+  $('.steps').forEach(function(s){var shut=false;[].forEach.call(s.children,function(c){
+    c.classList.toggle('hid',shut);
+    if(!shut&&c.matches('.pick,.order,.write')&&!c.classList.contains('done'))shut=true;});});
+  show();
+}
+function finish(el,e){e.done=true;el.classList.add('done');var a=el.querySelector('.after');if(a)a.classList.remove('hid');gate()}
+$('.pick').forEach(function(p){
+  var e=entry(p),after=p.querySelector('.after'),say=document.createElement('div');
+  if(after)after.classList.add('hid');
+  say.className='say';say.setAttribute('aria-live','polite');
+  var lists=$('ul,ol',p).filter(function(l){return !after||!after.contains(l)});
+  lists[lists.length-1].after(say);
+  lists.forEach(function(l){[].forEach.call(l.children,function(li){
+    var r=li.querySelector('.reply'),msg=r?r.innerHTML:'',b=document.createElement('button');
+    if(r)r.remove();
+    b.type='button';b.className='choice';b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);
+    b.onclick=function(){
+      if(e.done)return;
+      e.picks.push(text(b));say.innerHTML=msg;
+      if(li.classList.contains('right')){b.classList.add('yes');say.className='say good';finish(p,e)}
+      else{b.classList.add('tried');say.className='say';show()}
+    };});});
+});
+$('.order').forEach(function(o){
+  var e=entry(o),ol=o.querySelector('ol'),after=o.querySelector('.after'),items=[].slice.call(ol.children);
+  if(after)after.classList.add('hid');
+  var placed=document.createElement('ol'),say=document.createElement('div');
+  placed.className='placed';placed.style.listStyle='decimal';say.className='say';say.setAttribute('aria-live','polite');
+  ol.before(placed);ol.after(say);
+  var left=items.map(function(li,i){return i});
+  var mix=[4,1,6,3,0,7,2,5,9,8].filter(function(i){return i<items.length});
+  mix.forEach(function(i){
+    var li=items[i],b=document.createElement('button');b.type='button';b.className='choice';b.innerHTML=li.innerHTML;li.innerHTML='';li.appendChild(b);ol.appendChild(li);
+    b.onclick=function(){
+      if(i===left[0]){left.shift();var n=document.createElement('li');n.innerHTML=b.innerHTML;placed.appendChild(n);li.remove();
+        say.className='say good';say.textContent=left.length?'Yes. What comes next?':'That is the whole proof, in order.';
+        if(!left.length)finish(o,e);}
+      else{e.picks.push('too early: '+text(b));b.classList.add('tried');say.className='say';
+        say.textContent='Not yet. Is there something this line needs that has not been said so far?';show()}
+    };});
+});
+$('.write').forEach(function(w){
+  var e=entry(w),after=w.querySelector('.after'),t=document.createElement('textarea'),say=document.createElement('div');
+  after.classList.add('hid');t.setAttribute('aria-label','Your proof');say.className='say';say.setAttribute('aria-live','polite');
+  var a=document.createElement('button'),b=document.createElement('button');
+  a.type=b.type='button';a.className='btn';b.className='btn alt';a.textContent='I wrote mine. Compare.';b.textContent='I wrote it on paper. Compare.';
+  after.before(t,a,b,say);
+  function go(x){if(e.done)return;e.picks=[x];finish(w,e)}
+  a.onclick=function(){if(t.value.trim().length<20){say.textContent='Write at least a first line. "Let a and b be in..." is a fine start.';return}say.textContent='';go('wrote: '+t.value.trim())};
+  b.onclick=function(){say.textContent='';go('wrote it on paper')};
+});
+var box=document.getElementById('summary');
+function show(){
+  if(!box)return;
+  var lines=log.filter(function(e){return e.picks.length||e.done}).map(function(e){
+    return '- '+e.name+'\n    '+(e.picks.length?e.picks.join('  >  '):'in order the first time')+(e.done?'':'  (not finished)')});
+  box.value=lines.length?document.title+'\n\n'+lines.join('\n'):'Nothing picked yet.';
+}
+var c=document.getElementById('copy');
+if(c)c.onclick=function(){
+  var ok=function(){c.textContent='Copied'};
+  function old(){box.select();try{if(document.execCommand('copy')){ok();return}}catch(x){}c.textContent='Select the text above and copy it'}
+  if(navigator.clipboard)navigator.clipboard.writeText(box.value).then(ok,old);else old();
+};
+gate();
+})();
+</script>
+</body></html>

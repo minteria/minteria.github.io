@@ -1,0 +1,55 @@
+HOW TO EDIT THESE PAGES
+
+Every page is one self-contained .html file. Open it in a text editor, change
+the words between the tags, save, and reload the page in your browser.
+Keep all the files in the same folder so the links between them work.
+
+To link to them from your site:
+  <a href="cosets-lagrange/index.html">Chapter 7: Cosets</a>
+
+
+ADD A MULTIPLE CHOICE QUESTION (pages B and C)
+
+Copy this, and change the words:
+
+<div class="pick" data-name="Short name for the list at the bottom">
+<p class="q">Your question?</p>
+<ul>
+  <li>A wrong choice
+    <span class="reply">What to say if they pick it.</span></li>
+  <li class="right">The right choice
+    <span class="reply">Why it is right.</span></li>
+  <li class="unsure">I'm not sure
+    <span class="reply">A hint.</span></li>
+</ul>
+<div class="after">Anything to show once they get it right. You can leave this out.</div>
+</div>
+
+  - class="right" marks the right choice. Every question needs one.
+  - On page B, a question inside <div class="steps"> hides everything after it
+    (in that same div) until the right choice is picked.
+
+
+ADD A "PUT IT IN ORDER" QUESTION (page B)
+
+Write the lines in the CORRECT order. The page mixes them up for you.
+Use 10 lines or fewer.
+
+<div class="order" data-name="Short name">
+<p class="q">Tap the lines in order.</p>
+<ol>
+<li>First line</li>
+<li>Second line</li>
+</ol>
+<div class="after">Shown at the end.</div>
+</div>
+
+
+ADD A FOLD-UP CARD (answers page)
+
+<details class="card"><summary>Title</summary><div class="cb">
+Your text
+</div></details>
+
+
+You never need to change anything between <script> and </script>.
